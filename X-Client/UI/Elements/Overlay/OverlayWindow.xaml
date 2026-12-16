@@ -1,0 +1,34 @@
+<Window x:Class="XClient.UI.Elements.Overlay.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="X-Client Overlay"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        IsHitTestVisible="False"
+        WindowStartupLocation="Manual"
+        Left="-10000"
+        SizeToContent="WidthAndHeight">
+    <!-- fixed colours, since it's on top of a game and not part of the theme -->
+    <Border Background="#B0101010" CornerRadius="6" Padding="10,6">
+        <ItemsControl x:Name="Rows" Grid.IsSharedSizeScope="True" Focusable="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Value" MinWidth="78" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Margin="0,0,12,0" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" Foreground="#FFFF6B81" Text="{Binding Label, Mode=OneWay}" />
+                        <TextBlock Grid.Column="1" TextAlignment="Right" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" Foreground="White" Typography.NumeralAlignment="Tabular" Text="{Binding Value, Mode=OneWay}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Border>
+</Window>

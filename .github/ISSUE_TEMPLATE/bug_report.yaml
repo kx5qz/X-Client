@@ -1,0 +1,36 @@
+name: Bug Report
+title: "[BUG] "
+description: Something isn't working right
+body:
+  - type: input
+    id: version
+    attributes:
+      label: X-Client Version
+      description: "Which version of X-Client are you on?"
+      placeholder: "v1.0.1"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What went wrong?
+      description: Tell us what happened in as much detail as you can. Screenshots help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: repro-steps
+    attributes:
+      label: How do we make it happen?
+      description: List the steps from start to finish, including any FastFlags you added and settings you changed.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+  - type: textarea
+    id: log
+    attributes:
+      label: X-Client Log
+      description: If you got an X-Client Exception error, upload your log file here. If not, leave it as it is.
+      value: "N/A"
+      render: text

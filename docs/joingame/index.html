@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join game</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #141414; color: #f2f2f2; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { text-align: center; padding: 24px; }
+h1 { margin: 0 0 8px; font-size: 24px; }
+p { margin: 0 0 24px; color: #a8a8a8; }
+a { display: inline-block; padding: 10px 28px; border-radius: 6px; background: #c62828; color: #fff; text-decoration: none; font-weight: 600; }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Opening Roblox</h1>
+<p id="text">If nothing happens, press Join.</p>
+<a id="join" hidden>Join</a>
+<noscript><p>Turn on JavaScript to use this link.</p></noscript>
+</main>
+<script>
+const query = new URLSearchParams(location.search);
+const rules = {
+  placeId: /^\d{1,20}$/,
+  gameInstanceId: /^[0-9a-f-]{36}$/i,
+  accessCode: /^[\w-]{1,128}$/,
+  launchData: /^[\s\S]{1,4096}$/
+};
+const link = Object.keys(rules)
+  .filter(name => rules[name].test(query.get(name) || ""))
+  .map(name => name + "=" + encodeURIComponent(query.get(name)))
+  .join("&");
+
+if (link.startsWith("placeId=")) {
+  const join = document.getElementById("join");
+  join.href = "roblox://experiences/start?" + link;
+  join.hidden = false;
+  location.href = join.href;
+} else {
+  document.getElementById("title").textContent = "This link doesn't work";
+  document.getElementById("text").textContent = "Ask for a new invite and try again.";
+}
+</script>
+</body>
+</html>

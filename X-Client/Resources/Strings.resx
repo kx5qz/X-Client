@@ -1,0 +1,2672 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Bootstrapper.AutoUpdateFailed" xml:space="preserve">
+    <value>X-Client couldn't update itself to version {0}. Grab it from the website and run it to update manually.</value>
+  </data>
+  <data name="Bootstrapper.ConfirmLaunch" xml:space="preserve">
+    <value>Roblox is already running, and opening another one will close it. Launch anyway?</value>
+  </data>
+  <data name="Dialog.Connectivity.RobloxDown" xml:space="preserve">
+    <value>Roblox might be down right now. See {0} for more info.</value>
+  </data>
+  <data name="Dialog.Connectivity.BadConnection" xml:space="preserve">
+    <value>Couldn't connect. This is usually a bad internet connection or a firewall. If your internet is fine, check that your antivirus isn't blocking X-Client.</value>
+  </data>
+  <data name="Bootstrapper.FirstRunUninstall" xml:space="preserve">
+    <value>X-Client isn't installed yet, so there's nothing to uninstall.</value>
+  </data>
+  <data name="Bootstrapper.NotEnoughSpace" xml:space="preserve">
+    <value>There isn't enough disk space to install Roblox. Free some up and try again.</value>
+  </data>
+  <data name="Bootstrapper.Status.ApplyingModifications" xml:space="preserve">
+    <value>Applying your mods...</value>
+  </data>
+  <data name="Bootstrapper.Status.Configuring" xml:space="preserve">
+    <value>Configuring {product}...</value>
+  </data>
+  <data name="Bootstrapper.Status.Connecting" xml:space="preserve">
+    <value>Connecting to Roblox...</value>
+  </data>
+  <data name="Bootstrapper.Status.Installing" xml:space="preserve">
+    <value>Installing {product}...</value>
+  </data>
+  <data name="Bootstrapper.Status.InstallingWebView2" xml:space="preserve">
+    <value>Installing WebView2, one moment...</value>
+  </data>
+  <data name="Bootstrapper.Status.Starting" xml:space="preserve">
+    <value>Starting {product}...</value>
+    <comment>"Starting Roblox" or "Starting Roblox Studio"</comment>
+  </data>
+  <data name="Bootstrapper.Status.Upgrading" xml:space="preserve">
+    <value>Upgrading {product}...</value>
+  </data>
+  <data name="Bootstrapper.Status.WaitingOtherInstances" xml:space="preserve">
+    <value>Waiting for other instances...</value>
+  </data>
+  <data name="Bootstrapper.StylePreview.ImageCancel" xml:space="preserve">
+    <value>Style preview. Click the X at the top right to close.</value>
+    <comment>Text for style previews that use an X button. Currently only applies to Byfron</comment>
+  </data>
+  <data name="Bootstrapper.StylePreview.TextCancel" xml:space="preserve">
+    <value>Style preview. Click Cancel to close.</value>
+    <comment>Text for style previews that use text button that says "Cancel"</comment>
+  </data>
+  <data name="Bootstrapper.SuccessfullyUninstalled" xml:space="preserve">
+    <value>X-Client has been uninstalled</value>
+  </data>
+  <data name="Bootstrapper.Uninstall.RobloxRunning" xml:space="preserve">
+    <value>Roblox needs to be closed before X-Client can be uninstalled. Close it now?</value>
+  </data>
+  <data name="Bootstrapper.WMFNotFound" xml:space="preserve">
+    <value>Roblox needs Windows Media Foundation, and your PC doesn't seem to have it. This is common on N editions of Windows. Install it first, then launch Roblox.</value>
+  </data>
+  <data name="Common.AddSingle" xml:space="preserve">
+    <value>Add single</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common.DiscordRichPresence" xml:space="preserve">
+    <value>Discord Rich Presence</value>
+  </data>
+  <data name="Common.ImportJson" xml:space="preserve">
+    <value>Import JSON</value>
+  </data>
+  <data name="Common.OpenLogFile" xml:space="preserve">
+    <value>Open log file</value>
+  </data>
+  <data name="Common.Miscellaneous" xml:space="preserve">
+    <value>Miscellaneous</value>
+  </data>
+  <data name="Common.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Common.New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common.Presets" xml:space="preserve">
+    <value>Presets</value>
+  </data>
+  <data name="Common.Reset" xml:space="preserve">
+    <value>Reset</value>
+    <comment>In the context of resetting something to a default value</comment>
+  </data>
+  <data name="Common.Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Common.Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="ContextMenu.CloseRoblox" xml:space="preserve">
+    <value>Close Roblox</value>
+  </data>
+  <data name="ContextMenu.CloseRobloxMessage" xml:space="preserve">
+    <value>Close Roblox? It'll force quit.</value>
+  </data>
+  <data name="ContextMenu.CopyDeeplinkInvite" xml:space="preserve">
+    <value>Copy invite deeplink</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.CopyInstanceId" xml:space="preserve">
+    <value>Copy Instance ID</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.InstanceId" xml:space="preserve">
+    <value>Instance ID</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Uptime" xml:space="preserve">
+    <value>Uptime</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Notification.Text" xml:space="preserve">
+    <value>Location: {0}
+Click for more info</value>
+  </data>
+  <data name="ContextMenu.ServerDetails.Notification.Text" xml:space="preserve">
+    <value>Location: {0}
+Uptime: {1}</value>
+    <comment>since we dont have crowdin for X-Client we will just change the string name to not have old translated strings</comment>
+  </data>
+  <data name="ContextMenu.ServerInformation.Notification.Title.Public" xml:space="preserve">
+    <value>Connected to public server</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Title" xml:space="preserve">
+    <value>Server information</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Dialog.AddFastFlag.Title" xml:space="preserve">
+    <value>Add Fast Flag</value>
+  </data>
+  <data name="Dialog.Connectivity.MoreInfo" xml:space="preserve">
+    <value>More info:</value>
+  </data>
+  <data name="Dialog.Connectivity.Title" xml:space="preserve">
+    <value>Connectivity error</value>
+  </data>
+  <data name="Dialog.Connectivity.UnableToConnect" xml:space="preserve">
+    <value>X-Client couldn't connect to {0}</value>
+    <comment>{0} is the name of a service (i.e. Roblox, GitHub)</comment>
+  </data>
+  <data name="Dialog.Exception.CopyLogContents" xml:space="preserve">
+    <value>Copy log contents</value>
+  </data>
+  <data name="Dialog.Exception.Info.1" xml:space="preserve">
+    <value>X-Client ran into a problem</value>
+  </data>
+  <data name="Dialog.Exception.Info.2" xml:space="preserve">
+    <value>If this keeps happening, report it through a [GitHub issue]({1}) and attach the log file that was created.</value>
+  </data>
+  <data name="Dialog.Exception.Title" xml:space="preserve">
+    <value>X-Client Exception</value>
+  </data>
+  <data name="Common.Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Enums.BootstrapperIcon.IconEarly2015" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Enums.BootstrapperIcon.IconLate2015" xml:space="preserve">
+    <value>Late 2015</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.ByfronDialog" xml:space="preserve">
+    <value>Fake Byfron (2023)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.ClassicFluentDialog" xml:space="preserve">
+    <value>X-Client (Classic)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.FluentAeroDialog" xml:space="preserve">
+    <value>X-Client (Glass)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.LegacyDialog2008" xml:space="preserve">
+    <value>Legacy (2008 - 2011)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.LegacyDialog2011" xml:space="preserve">
+    <value>Legacy (2011 - 2014)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.ProgressDialog" xml:space="preserve">
+    <value>Roblox (2014~2025)</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.VistaDialog" xml:space="preserve">
+    <value>Vista (2008 - 2011)</value>
+  </data>
+  <data name="Enums.CursorType.From2006" xml:space="preserve">
+    <value>2006 (Cartoony)</value>
+  </data>
+  <data name="Enums.CursorType.From2013" xml:space="preserve">
+    <value>2013 (Angular)</value>
+  </data>
+  <data name="Enums.EmojiType.Catmoji" xml:space="preserve">
+    <value>Catmoji</value>
+  </data>
+  <data name="Enums.EmojiType.Default" xml:space="preserve">
+    <value>Default (Twemoji)</value>
+  </data>
+  <data name="Enums.EmojiType.Windows10" xml:space="preserve">
+    <value>Windows 10</value>
+  </data>
+  <data name="Enums.EmojiType.Windows11" xml:space="preserve">
+    <value>Windows 11</value>
+  </data>
+  <data name="Enums.EmojiType.Windows8" xml:space="preserve">
+    <value>Windows 8</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V1" xml:space="preserve">
+    <value>2015 (V1)</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V2" xml:space="preserve">
+    <value>2020 (V2)</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4" xml:space="preserve">
+    <value>2023 (V4)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Default" xml:space="preserve">
+    <value>Chosen by game</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Future" xml:space="preserve">
+    <value>Future (Phase 3)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.ShadowMap" xml:space="preserve">
+    <value>Shadow Map (Phase 2)</value>
+  </data>
+  <data name="Enums.FlagPresets.LightingMode.Voxel" xml:space="preserve">
+    <value>Voxel (Phase 1)</value>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D10" xml:space="preserve">
+    <value>Direct3D 10</value>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.D3D11" xml:space="preserve">
+    <value>Direct3D 11</value>
+  </data>
+  <data name="Enums.ServerType.Private" xml:space="preserve">
+    <value>Private server</value>
+  </data>
+  <data name="Enums.ServerType.Public" xml:space="preserve">
+    <value>Public server</value>
+  </data>
+  <data name="Enums.ServerType.Reserved" xml:space="preserve">
+    <value>Reserved server</value>
+  </data>
+  <data name="Enums.Theme.Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Enums.Theme.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="InstallChecker.Updated" xml:space="preserve">
+    <value>X-Client has been updated to v{0}</value>
+  </data>
+  <data name="InstallChecker.VersionDifferentThanInstalled" xml:space="preserve">
+    <value>This isn't the same version of X-Client as the one you have installed.
+Update the installed one?</value>
+  </data>
+  <data name="Menu.About.Contributors" xml:space="preserve">
+    <value>Contributors</value>
+  </data>
+  <data name="Menu.About.Contributors.Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Menu.About.Contributors.Description" xml:space="preserve">
+    <value>The people whose code and ideas are in X-Client.</value>
+  </data>
+  <data name="Menu.About.Contributors.FeatureIdeas" xml:space="preserve">
+    <value>Feature Ideas</value>
+  </data>
+  <data name="Menu.About.Contributors.SpecialThanks" xml:space="preserve">
+    <value>Special Thanks</value>
+  </data>
+  <data name="Menu.About.Description" xml:space="preserve">
+    <value>A custom bootstrapper for Roblox.</value>
+  </data>
+  <data name="Menu.About.GithubRepository" xml:space="preserve">
+    <value>GitHub repository</value>
+  </data>
+  <data name="Menu.About.HelpInformation" xml:space="preserve">
+    <value>Help and info</value>
+  </data>
+  <data name="Menu.About.Licenses" xml:space="preserve">
+    <value>Licenses</value>
+  </data>
+  <data name="Menu.About.Licenses.BSD2" xml:space="preserve">
+    <value>BSD 2-Clause License</value>
+  </data>
+  <data name="Menu.About.Licenses.MIT" xml:space="preserve">
+    <value>MIT License</value>
+  </data>
+  <data name="Menu.About.ReportIssue" xml:space="preserve">
+    <value>Report an issue</value>
+  </data>
+  <data name="Menu.About.Title" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Menu.About.Version" xml:space="preserve">
+    <value>Version {0}</value>
+    <comment>{0} is replaced with the version, i.e. "Version 2.8.0"</comment>
+  </data>
+  <data name="Menu.AllFiles" xml:space="preserve">
+    <value>All files</value>
+  </data>
+  <data name="Menu.AlreadyRunning.Caption" xml:space="preserve">
+    <value>Some changes won't apply until you close every open Roblox window.</value>
+  </data>
+  <data name="Menu.AlreadyRunning.Title" xml:space="preserve">
+    <value>X-Client is already running</value>
+  </data>
+  <data name="Menu.Appearance.Bootstrapper.Description" xml:space="preserve">
+    <value>What you see while Roblox starts. You can make it look different, retro, or even just like Roblox.</value>
+  </data>
+  <data name="Menu.Appearance.Bootstrapper.Title" xml:space="preserve">
+    <value>Loading window</value>
+  </data>
+  <data name="Menu.Appearance.Customisation.Description" xml:space="preserve">
+    <value>A few other things you can change.</value>
+  </data>
+  <data name="Menu.Appearance.Customisation.Title" xml:space="preserve">
+    <value>Customisation</value>
+  </data>
+  <data name="Menu.Appearance.CustomisationIcon.Description" xml:space="preserve">
+    <value>Needs to be a multi-size .ico file, from 16px to 128px. Set Icon to 'Custom' to use it.</value>
+  </data>
+  <data name="Menu.Appearance.CustomisationIcon.Title" xml:space="preserve">
+    <value>Custom Icon</value>
+  </data>
+  <data name="Menu.Appearance.CustomisationTitle.Description" xml:space="preserve">
+    <value>The text at the top of it.</value>
+  </data>
+  <data name="Menu.Appearance.CustomisationTitle.Title" xml:space="preserve">
+    <value>Loading window title</value>
+  </data>
+  <data name="Menu.Appearance.Description" xml:space="preserve">
+    <value>Make X-Client look how you want.</value>
+  </data>
+  <data name="Menu.Appearance.Global.Theme.Title" xml:space="preserve">
+    <value>Global Theme</value>
+  </data>
+  <data name="Menu.Appearance.Icon.Description" xml:space="preserve">
+    <value>The icon it uses.</value>
+  </data>
+  <data name="Menu.Appearance.Icon.Title" xml:space="preserve">
+    <value>Loading window icon</value>
+  </data>
+  <data name="Menu.Appearance.Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Menu.Appearance.Style.Description" xml:space="preserve">
+    <value>Pick how it looks. Dark theme doesn't apply to Legacy or Vista.</value>
+  </data>
+  <data name="Menu.Appearance.Style.Title" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Menu.Appearance.Title" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Menu.Behaviour.ConfirmLaunches.Description" xml:space="preserve">
+    <value>So you don't accidentally close the game you're already in.</value>
+  </data>
+  <data name="Menu.Behaviour.ConfirmLaunches.Title" xml:space="preserve">
+    <value>Ask before opening another Roblox</value>
+  </data>
+  <data name="Menu.Behaviour.Description" xml:space="preserve">
+    <value>What X-Client does when you hit play.</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxReinstall.Description" xml:space="preserve">
+    <value>Roblox reinstalls fresh next launch.</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxReinstall.Title" xml:space="preserve">
+    <value>Force a Roblox reinstall</value>
+  </data>
+  <data name="Menu.Behaviour.Title" xml:space="preserve">
+    <value>Launching</value>
+  </data>
+  <data name="Menu.FastFlagEditor.AddNew" xml:space="preserve">
+    <value>Add new</value>
+  </data>
+  <data name="Menu.FastFlagEditor.AlreadyExists" xml:space="preserve">
+    <value>There's already an entry for this flag.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Menu.FastFlagEditor.BannerText" xml:space="preserve">
+    <value>The wrong flags can make Roblox unstable or act strangely.</value>
+    <comment>The element that this string is rendered in *cannot be wrapped* and may be truncated when displayed if too long. If so, try and paraphrase a shortened version.</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.BannerTitle" xml:space="preserve">
+    <value>Go easy with these.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ConflictingImport" xml:space="preserve">
+    <value>Some of these flags already have values. Replace them with the imported ones?
+
+{0} flags overlap:
+{1}</value>
+    <comment>{0} is a number, {1} is a comma-separated list</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.DeleteSelected" xml:space="preserve">
+    <value>Delete selected</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Description" xml:space="preserve">
+    <value>Double-click a name or value to change it.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ExportJson" xml:space="preserve">
+    <value>Export JSON</value>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidCharacter" xml:space="preserve">
+    <value>'{0}' isn't valid. Names can only have letters, numbers and underscores.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidJSON" xml:space="preserve">
+    <value>That JSON doesn't look right. Double check it and try again.
+
+More info:
+{0}</value>
+    <comment>{0} is an exception message</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidPrefix" xml:space="preserve">
+    <value>'{0}' isn't valid. Names have to start with FFlag, DFInt and so on.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.JsonCopiedToClipboard" xml:space="preserve">
+    <value>Copied to clipboard.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.LargeConfig" xml:space="preserve">
+    <value>That's a lot of flags. Only import ones you understand, and don't paste in lists other people made. They're very likely to cause stability issues and change things you didn't expect.
+
+Import anyway?</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ShowPresetFlags" xml:space="preserve">
+    <value>Show preset flags</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Title" xml:space="preserve">
+    <value>Fast Flag Editor</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Back" xml:space="preserve">
+    <value>Go back</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Continue" xml:space="preserve">
+    <value>I know what I'm doing</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Header" xml:space="preserve">
+    <value>Do you know what you're doing?</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Warning.Text" xml:space="preserve">
+    <value>Fast Flags are powerful and were only meant for Roblox engineers. They can be useful, but setting them by hand can seriously affect how stable Roblox is. If you're not sure what you're doing, don't use the editor.
+
+Don't import big "flag lists" that promise better performance either. They cause the same problems, and you won't know what they changed. If that's why you're here, go back.</value>
+  </data>
+  <data name="Menu.FastFlags.Description" xml:space="preserve">
+    <value>Tweak how Roblox's engine works under the hood.</value>
+  </data>
+  <data name="Menu.FastFlags.Editor.Description" xml:space="preserve">
+    <value>See every flag Roblox still allows, what it does, and set it yourself.</value>
+    <comment>Title is Menu.FastFlagEditor.Title</comment>
+  </data>
+  <data name="Menu.FastFlags.Help.Description" xml:space="preserve">
+    <value>What Fast Flags are, what these presets do and how to use them.</value>
+    <comment>Title is Common.Help</comment>
+  </data>
+  <data name="Menu.FastFlags.Presets.D3DExclusiveFullscreenInfo" xml:space="preserve">
+    <value>Exclusive full screen with Alt+Enter is on by default for Direct3D.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FixDisplayScaling.Description" xml:space="preserve">
+    <value>Roblox lowers your quality based on how Windows scales your display. This stops that.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FixDisplayScaling.Title" xml:space="preserve">
+    <value>Keep full quality with display scaling</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.RenderingMode.Title" xml:space="preserve">
+    <value>Rendering mode</value>
+  </data>
+  <data name="Menu.FastFlags.Title" xml:space="preserve">
+    <value>FastFlags</value>
+  </data>
+  <data name="Menu.FontFiles" xml:space="preserve">
+    <value>Font files</value>
+  </data>
+  <data name="Menu.IconFiles" xml:space="preserve">
+    <value>Icon files</value>
+  </data>
+  <data name="Menu.InstallLocation.CantInstall" xml:space="preserve">
+    <value>X-Client can't be installed here. Pick another folder, or click reset to use the default one.</value>
+  </data>
+  <data name="Menu.InstallLocation.NotEmpty" xml:space="preserve">
+    <value>That folder already has files in it. It's strongly recommended to give X-Client a folder of its own.
+
+Here's a suggestion:
+{0}
+
+Use that one instead?
+Picking 'No' ignores this warning and installs to the folder you chose.</value>
+    <comment>{0} is a file path</comment>
+  </data>
+  <data name="Menu.InstallLocation.NotSet" xml:space="preserve">
+    <value>Pick where to install it first</value>
+  </data>
+  <data name="Menu.InstallLocation.NoWritePerms" xml:space="preserve">
+    <value>X-Client isn't allowed to write to that folder. Pick another one.</value>
+  </data>
+  <data name="Menu.Integrations.AllowActivityJoining.Description" xml:space="preserve">
+    <value>Anyone can join your game from your Discord profile.</value>
+  </data>
+  <data name="Menu.Integrations.AllowActivityJoining.Title" xml:space="preserve">
+    <value>Allow activity joining</value>
+  </data>
+  <data name="Menu.Integrations.DiscordInvites.Title" xml:space="preserve">
+    <value>Allow Discord invites</value>
+  </data>
+  <data name="Menu.Integrations.DiscordInvites.Description" xml:space="preserve">
+    <value>Lets friends join you through Discord. Works in public servers and private servers you joined from the website.</value>
+  </data>
+  <data name="Dialog.DiscordInvites.JoinRequest" xml:space="preserve">
+    <value>{0} wants to join your game.</value>
+  </data>
+  <data name="Menu.Integrations.ShowAccountOnProfile.Description" xml:space="preserve">
+    <value>Shows the Roblox account you're playing with on your Discord profile.</value>
+  </data>
+  <data name="Menu.Integrations.ShowAccountOnProfile.Title" xml:space="preserve">
+    <value>Show Roblox account</value>
+  </data>
+  <data name="Menu.Integrations.Custom.AppLocation" xml:space="preserve">
+    <value>Application Location</value>
+  </data>
+  <data name="Menu.Integrations.Custom.AutoClose" xml:space="preserve">
+    <value>Auto close when Roblox closes</value>
+  </data>
+  <data name="Menu.Integrations.Custom.Description" xml:space="preserve">
+    <value>Have other programs open with Roblox.</value>
+  </data>
+  <data name="Menu.Integrations.Custom.LaunchArgs" xml:space="preserve">
+    <value>Launch Arguments</value>
+  </data>
+  <data name="Menu.Integrations.Custom.LaunchArgs.Placeholder" xml:space="preserve">
+    <value>Roblox is running!</value>
+  </data>
+  <data name="Menu.Integrations.Custom.NewIntegration" xml:space="preserve">
+    <value>New Integration</value>
+  </data>
+  <data name="Menu.Integrations.Custom.NoneSelected" xml:space="preserve">
+    <value>Nothing selected. Pick one or add a new one.</value>
+  </data>
+  <data name="Menu.Integrations.Custom.Title" xml:space="preserve">
+    <value>Custom integrations</value>
+  </data>
+  <data name="Menu.Integrations.Description" xml:space="preserve">
+    <value>Extras that run while you play.</value>
+  </data>
+  <data name="Menu.Integrations.DesktopApp.Description" xml:space="preserve">
+    <value>Leaving a game closes Roblox fully instead of dropping you back in the app. This can break a few things.</value>
+  </data>
+  <data name="Menu.Integrations.DesktopApp.Title" xml:space="preserve">
+    <value>Don't exit to desktop app</value>
+  </data>
+  <data name="Menu.Integrations.RequiresActivityTracking" xml:space="preserve">
+    <value>Needs the Discord desktop app open.</value>
+  </data>
+  <data name="Menu.Integrations.ShowGameActivity.Description" xml:space="preserve">
+    <value>Shows what you're playing on your Discord profile.</value>
+  </data>
+  <data name="Menu.Integrations.ShowGameActivity.Title" xml:space="preserve">
+    <value>Show game activity</value>
+  </data>
+  <data name="Menu.Integrations.QueryServerLocation.Description" xml:space="preserve">
+    <value>See where your server is via [rovalra.com]({0}). Sends some server info over.</value>
+  </data>
+  <data name="Menu.Integrations.QueryServerLocation.Title" xml:space="preserve">
+    <value>Query server details</value>
+  </data>
+  <data name="Menu.Integrations.Title" xml:space="preserve">
+    <value>Integrations</value>
+  </data>
+  <data name="Menu.Mods.Description" xml:space="preserve">
+    <value>Swap Roblox's files out for your own.</value>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Choose" xml:space="preserve">
+    <value>Choose font...</value>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Description" xml:space="preserve">
+    <value>You can change the size under In-game settings.</value>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Invalid" xml:space="preserve">
+    <value>That doesn't look like a valid font file.</value>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Remove" xml:space="preserve">
+    <value>Remove applied font</value>
+  </data>
+  <data name="Menu.Mods.Misc.CustomFont.Title" xml:space="preserve">
+    <value>Use custom font</value>
+  </data>
+  <data name="Menu.Mods.OpenModsFolder.Description" xml:space="preserve">
+    <value>Drop your mods in here.</value>
+  </data>
+  <data name="Menu.Mods.OpenModsFolder.Title" xml:space="preserve">
+    <value>Open Mods Folder</value>
+  </data>
+  <data name="Menu.Mods.Presets.EmojiType.Description" xml:space="preserve">
+    <value>Which emoji Roblox uses.</value>
+  </data>
+  <data name="Menu.Mods.Presets.EmojiType.Title" xml:space="preserve">
+    <value>Preferred emoji type</value>
+  </data>
+  <data name="Menu.Mods.Presets.MouseCursor.Description" xml:space="preserve">
+    <value>Swap in one of two classic Roblox cursors.</value>
+  </data>
+  <data name="Menu.Mods.Presets.MouseCursor.Title" xml:space="preserve">
+    <value>Mouse cursor</value>
+  </data>
+  <data name="Menu.Mods.Presets.OldAvatarEditor.Description" xml:space="preserve">
+    <value>Brings back the avatar editor background from before 2020.</value>
+  </data>
+  <data name="Menu.Mods.Presets.OldAvatarEditor.Title" xml:space="preserve">
+    <value>Use old avatar editor background</value>
+  </data>
+  <data name="Menu.Mods.Presets.OldCharacterSounds.Description" xml:space="preserve">
+    <value>Brings back the character sounds from before 2014, or close to it.</value>
+  </data>
+  <data name="Menu.Mods.Presets.OldCharacterSounds.Title" xml:space="preserve">
+    <value>Emulate old character sounds</value>
+  </data>
+  <data name="Menu.Mods.Title" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+  <data name="Menu.MoreInfo" xml:space="preserve">
+    <value>Click for more info on this option.</value>
+  </data>
+  <data name="Menu.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Menu.SettingsSaved.Message" xml:space="preserve">
+    <value>Kicks in next time you launch Roblox.</value>
+  </data>
+  <data name="Menu.SettingsSaved.Title" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="Menu.Title" xml:space="preserve">
+    <value>X-Client Settings</value>
+  </data>
+  <data name="Dialog.LanguageSelector.Header" xml:space="preserve">
+    <value>Pick your language</value>
+  </data>
+  <data name="Dialog.LanguageSelector.Subtext" xml:space="preserve">
+    <value>Pick a language before you install.
+Some text might not be translated yet.</value>
+  </data>
+  <data name="Menu.Appearance.Language.Title" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Menu.Appearance.Language.Description" xml:space="preserve">
+    <value>Restart to apply. Some text might not be translated yet.</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxLanguage.Title" xml:space="preserve">
+    <value>Allow languages Roblox doesn't support</value>
+  </data>
+  <data name="Menu.Behaviour.ForceRobloxLanguage.Description" xml:space="preserve">
+    <value>Only works for games launched from the website.</value>
+  </data>
+  <data name="Enums.FlagPresets.InGameMenuVersion.V4Chrome" xml:space="preserve">
+    <value>2023 (V4 + New UI)</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Categories.Rendering" xml:space="preserve">
+    <value>Rendering and Graphics</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Categories.UserInterface" xml:space="preserve">
+    <value>User Interface and Layout</value>
+  </data>
+  <data name="Menu.FastFlags.ManagerEnabled.Title" xml:space="preserve">
+    <value>Let X-Client manage Fast Flags</value>
+  </data>
+  <data name="Menu.FastFlags.ManagerEnabled.Description" xml:space="preserve">
+    <value>Turn this off and nothing here gets applied to Roblox.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.MSAA.Title" xml:space="preserve">
+    <value>Anti-aliasing quality (MSAA)</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.FullscreenTitlebar.Description" xml:space="preserve">
+    <value>Stops it from popping up when your mouse touches the top of the screen.</value>
+  </data>
+  <data name="Dialog.Connectivity.UnableToDownload" xml:space="preserve">
+    <value>X-Client couldn't download Roblox</value>
+  </data>
+  <data name="Dialog.Connectivity.UnableToDownloadReason" xml:space="preserve">
+    <value>Roblox can't be downloaded right now. Try again later, and if it keeps happening, report it here: {0}</value>
+    <comment>{0} is a URL</comment>
+  </data>
+  <data name="Common.ImportFromFile" xml:space="preserve">
+    <value>Import from file</value>
+  </data>
+  <data name="FileTypes.JSONFiles" xml:space="preserve">
+    <value>JSON files</value>
+    <comment>Shown in the open file dialog, where the file type selection dropdown is, e.g. "JSON files (*.json)"</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidBoolValue" xml:space="preserve">
+    <value>The value for '{0}' isn't valid. It has to be 'True' or 'False'.</value>
+    <comment>Do not translate 'True' and 'False', those must stay in English</comment>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidNumberValue" xml:space="preserve">
+    <value>The value for '{0}' isn't valid. It has to be a number.</value>
+  </data>
+  <data name="Logger.NoWriteMode" xml:space="preserve">
+    <value>There won't be a log file this time, because X-Client can't write to the folder at '{0}'</value>
+  </data>
+  <data name="Common.Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Common.Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Common.SystemDefault" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="Menu.FastFlagEditor.InvalidPlaceFilter" xml:space="preserve">
+    <value>The place filter for '{0}' isn't formatted correctly.</value>
+  </data>
+  <data name="Installer.Title" xml:space="preserve">
+    <value>X-Client Installer</value>
+  </data>
+  <data name="Installer.Welcome.Title" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="Installer.Install.Title" xml:space="preserve">
+    <value>Install</value>
+    <comment>Refers to "Install" as a verb</comment>
+  </data>
+  <data name="Installer.Completion.Title" xml:space="preserve">
+    <value>All done</value>
+  </data>
+  <data name="Common.Navigation.Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Common.Navigation.Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+	<data name="Installer.Welcome.MainText" xml:space="preserve">
+    <value>Thanks for downloading X-Client.
+
+The only official places to get it are {0} and {1}, so make sure yours came from one of them.
+
+Installing is quick, and you can change any setting afterwards.</value>
+    <comment>{0} and {1} are URLs</comment>
+  </data>
+  <data name="Installer.Welcome.NextToContinue" xml:space="preserve">
+    <value>Click 'Next' to continue.</value>
+  </data>
+  <data name="Installer.Welcome.UpdateNotice" xml:space="preserve">
+    <value>You're about to install version {0} of X-Client, but {1} is out. Download that one instead?</value>
+  </data>
+  <data name="Installer.Install.Location.Title" xml:space="preserve">
+    <value>Where to install it</value>
+  </data>
+  <data name="Installer.Install.Location.Text" xml:space="preserve">
+    <value>Roblox gets installed here too. Change it if you keep your games on another drive. Otherwise it's fine as it is.</value>
+  </data>
+  <data name="Installer.Install.Location.DataFound" xml:space="preserve">
+    <value>Found your old data. Your mods and settings will be restored.</value>
+  </data>
+  <data name="Common.Shortcuts" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="Common.Shortcuts.Desktop" xml:space="preserve">
+    <value>Desktop icon</value>
+  </data>
+  <data name="Common.Shortcuts.StartMenu" xml:space="preserve">
+    <value>Start Menu icon</value>
+  </data>
+  <data name="Installer.Completion.Text" xml:space="preserve">
+    <value>X-Client is installed.
+
+Roblox isn't installed yet. That happens the first time you launch it with X-Client, so you may want to look through the settings first.
+
+Don't use the "Roblox Player" shortcut, because it skips X-Client. If X-Client doesn't show up when you launch from the website, launch Roblox with X-Client once from your desktop to fix it.
+
+What would you like to do?</value>
+  </data>
+  <data name="Installer.Completion.Settings.Title" xml:space="preserve">
+    <value>Open X-Client's settings</value>
+  </data>
+  <data name="Installer.Completion.Settings.Description" xml:space="preserve">
+    <value>See what you can change</value>
+  </data>
+  <data name="Installer.Completion.Launch.Title" xml:space="preserve">
+    <value>Install and launch Roblox</value>
+  </data>
+  <data name="Installer.Completion.Launch.Description" xml:space="preserve">
+    <value>Opens the desktop app once everything's done</value>
+  </data>
+  <data name="Uninstaller.Title" xml:space="preserve">
+    <value>Uninstall X-Client</value>
+  </data>
+  <data name="Uninstaller.Text" xml:space="preserve">
+    <value>This removes X-Client from your PC and sets the default Roblox launcher back up if it's still installed.
+
+If you're doing this because something isn't working, you can [report it]({0}) first.
+
+Some files may be left behind in the X-Client folder, and you may need to delete those yourself.
+
+X-Client is installed at "{1}".</value>
+  </data>
+  <data name="Uninstaller.KeepData.Label" xml:space="preserve">
+    <value>Keep my settings and mods</value>
+  </data>
+  <data name="Uninstaller.KeepData.Description" xml:space="preserve">
+    <value>They stay where X-Client was installed and come back if you reinstall.</value>
+  </data>
+  <data name="Uninstaller.Uninstall" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="LaunchMenu.LaunchRoblox" xml:space="preserve">
+    <value>Launch Roblox</value>
+  </data>
+  <data name="LaunchMenu.ConfigureSettings" xml:space="preserve">
+    <value>Configure settings</value>
+  </data>
+  <data name="LaunchMenu.Wiki.Title" xml:space="preserve">
+    <value>Having an issue?</value>
+  </data>
+  <data name="LaunchMenu.Wiki.Description" xml:space="preserve">
+    <value>See the Wiki for help</value>
+  </data>
+  <data name="Bootstrapper.WebView2NotFound" xml:space="preserve">
+    <value>You don't have the WebView2 runtime. Some parts of Roblox, like the desktop app, won't work properly without it. Download it now?</value>
+  </data>
+  <data name="Dialog.CannotCreateShortcuts" xml:space="preserve">
+    <value>X-Client couldn't create the Desktop and Start menu shortcuts. You can try again later in the settings.</value>
+  </data>
+  <data name="Dialog.Exception.Info.2.Alt" xml:space="preserve">
+    <value>If this keeps happening, report it on GitHub and attach the log file that was created.</value>
+    <comment>"fork" in general means "a variation of" or "a different version of". You can alternatively write the first sentence as "...to the maintainers of this version."</comment>
+  </data>
+  <data name="Installer.Install.Shortcuts.Description" xml:space="preserve">
+    <value>These open a menu where you pick what to start. You can add shortcuts for specific things later in the settings.</value>
+  </data>
+  <data name="Menu.Shortcuts.Description" xml:space="preserve">
+    <value>Quick ways to get into X-Client and your games.</value>
+  </data>
+  <data name="Menu.Shortcuts.General.Title" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Menu.Shortcuts.General.Description" xml:space="preserve">
+    <value>These open the launch menu where you pick what to start.</value>
+  </data>
+  <data name="Menu.Shortcuts.Function.Title" xml:space="preserve">
+    <value>Function</value>
+  </data>
+  <data name="Menu.Shortcuts.Function.Description" xml:space="preserve">
+    <value>Shortcuts for specific stuff. They all go on your desktop.</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Notification.Title.Private" xml:space="preserve">
+    <value>Connected to private server</value>
+  </data>
+  <data name="ContextMenu.ServerInformation.Notification.Title.Reserved" xml:space="preserve">
+    <value>Connected to reserved server</value>
+  </data>
+  <data name="Menu.Mods.Presets.EmojiType.Error" xml:space="preserve">
+    <value>Couldn't apply the emoji mod right now.</value>
+  </data>
+  <data name="Dialog.AlreadyRunning.Installer" xml:space="preserve">
+    <value>Wait for the installation to finish first.</value>
+  </data>
+  <data name="Dialog.AlreadyRunning.Uninstaller" xml:space="preserve">
+    <value>Wait for the uninstall to finish first.</value>
+  </data>
+  <data name="About.Licenses.Title" xml:space="preserve">
+    <value>Licenses</value>
+    <comment>Referring to code licenses; see https://opensource.org/licenses for example</comment>
+  </data>
+  <data name="About.Translators.Title" xml:space="preserve">
+    <value>Translators</value>
+  </data>
+  <data name="Menu.UnsavedChanges" xml:space="preserve">
+    <value>You have unsaved changes. Close without saving?</value>
+  </data>
+  <data name="InstallChecker.VersionLessThanInstalled" xml:space="preserve">
+    <value>This version of X-Client is older than the one you have installed.
+Things may break and your settings may change, so a reinstall is recommended.
+Continue anyway?</value>
+  </data>
+  <data name="Dialog.PlayerError.FailedLaunch" xml:space="preserve">
+    <value>Roblox didn't launch.</value>
+  </data>
+  <data name="Dialog.PlayerError.Crash" xml:space="preserve">
+    <value>Roblox crashed.</value>
+  </data>
+  <data name="Dialog.PlayerError.HelpInformation" xml:space="preserve">
+    <value>See if Roblox works with [the original launcher]({1}). If it doesn't, X-Client isn't the problem. If it does, [open an issue]({0}).</value>
+  </data>
+  <data name="Common.NetworkError" xml:space="preserve">
+    <value>Couldn't load this because of a network error.</value>
+  </data>
+  <data name="Common.Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="About.Supporters.Title" xml:space="preserve">
+    <value>X-Client supporters</value>
+  </data>
+  <data name="About.Supporters.Description" xml:space="preserve">
+    <value>Everyone who's supported X-Client through Ko-fi. Thank you all!
+Ranked by how much they've given overall.</value>
+  </data>
+  <data name="JsonManager.SettingsLoadFailed" xml:space="preserve">
+    <value>Your settings couldn't be loaded, so they've been reset to the defaults.</value>
+  </data>
+  <data name="JsonManager.FastFlagsLoadFailed" xml:space="preserve">
+    <value>Your Fast Flags couldn't be loaded, so they've been reset to the defaults.</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Title" xml:space="preserve">
+    <value>Game history</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Rejoin" xml:space="preserve">
+    <value>Rejoin</value>
+  </data>
+  <data name="ActivityWatcher.RichPresenceLoadFailed" xml:space="preserve">
+    <value>Couldn't load this game's info, so it won't show on your Discord profile.</value>
+  </data>
+  <data name="ContextMenu.GameHistory.Description" xml:space="preserve">
+    <value>Only tracks this session. Games show up after you leave or teleport. Some servers can't be rejoined.</value>
+  </data>
+  <data name="ActivityWatcher.LocationQueryFailed" xml:space="preserve">
+    <value>Couldn't get the server's location. You may be joining games too quickly.</value>
+  </data>
+  <data name="Dialog.Connectivity.TryAgainLater" xml:space="preserve">
+    <value>Try again later.</value>
+  </data>
+  <data name="Dialog.Connectivity.RobloxUpgradeSkip" xml:space="preserve">
+    <value>X-Client won't check for Roblox updates or apply mod changes this time.</value>
+  </data>
+  <data name="Dialog.Connectivity.RobloxUpgradeNeeded" xml:space="preserve">
+    <value>Roblox needs to be installed or updated first, so X-Client can't continue.</value>
+  </data>
+  <data name="Installer.Install.CannotOverwrite" xml:space="preserve">
+    <value>X-Client is already installed here, and the installer can't replace the old file.
+
+Delete X-Client.exe from the install folder yourself or restart your PC, then try again.</value>
+  </data>
+  <data name="Common.NotAvailable" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="Menu.Mods.Misc.CompatibilitySettings.Title" xml:space="preserve">
+    <value>Manage compatibility settings</value>
+  </data>
+  <data name="Menu.Mods.Misc.CompatibilitySettings.Description" xml:space="preserve">
+    <value>Change things like DPI scaling and [fullscreen optimizations]({0}).</value>
+  </data>
+  <data name="Common.RobloxNotInstalled" xml:space="preserve">
+    <value>Roblox isn't installed yet. Launch it with X-Client once, then try this again.</value>
+  </data>
+  <data name="Installer.ShouldCancel" xml:space="preserve">
+    <value>Cancel the installation?</value>
+  </data>
+  <data name="Bootstrapper.JsonManagerSaveFailed" xml:space="preserve">
+    <value>Couldn't save {0}: {1}</value>
+  </data>
+  <data name="Dialog.IconLoadFailed" xml:space="preserve">
+    <value>Couldn't load that icon.
+
+{0}</value>
+    <comment>{0} is an exception message</comment>
+  </data>
+  <data name="Menu.Shortcuts.ExtractIcons.Title" xml:space="preserve">
+    <value>Extract Roblox icons to folder</value>
+  </data>
+  <data name="Menu.Shortcuts.ExtractIcons.Description" xml:space="preserve">
+    <value>Use X-Client's Roblox icons for your shortcuts.</value>
+  </data>
+  <data name="Dialog.RegistryWriteError" xml:space="preserve">
+    <value>X-Client can't write to the Windows Registry. This is usually an antivirus getting in the way, so check that nothing is blocking X-Client.</value>
+  </data>
+  <data name="About.Supporters.Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="About.Supporters.OneOff" xml:space="preserve">
+    <value>One-off</value>
+  </data>
+  <data name="Common.Analytics" xml:space="preserve">
+    <value>Analytics</value>
+  </data>
+  <data name="Menu.FastFlags.Reset.Title" xml:space="preserve">
+    <value>Reset everything to defaults</value>
+  </data>
+  <data name="Dialog.Exception.Report" xml:space="preserve">
+    <value>Report exception</value>
+  </data>
+  <data name="Menu.TestMode" xml:space="preserve">
+    <value>Test mode</value>
+    <comment>See the prompt for more context</comment>
+  </data>
+  <data name="Menu.TestMode.Prompt" xml:space="preserve">
+    <value>Test mode makes it easier to see how your settings affect Roblox.
+
+While it's on, Roblox launches when you close Settings, and Settings opens again when you close Roblox. This keeps going until you turn it off.
+
+Turn on test mode?</value>
+  </data>
+  <data name="About.Translators.Description" xml:space="preserve">
+    <value>These translations were made by volunteers. Thanks to everyone here for the time they put in!</value>
+  </data>
+  <data name="Common.Navigation.Install" xml:space="preserve">
+    <value>Install</value>
+    <comment>The word "Install" is being used as a verb in this instance, like the other navigation button texts of "Next" and "Back"</comment>
+  </data>
+  <data name="Paths.Icons" xml:space="preserve">
+    <value>Icons</value>
+    <comment>Name of the folder that gets created according to the "create shortcut icons" option. Ensure that it is a valid folder name.</comment>
+  </data>
+  <data name="Enums.FlagPresets.RenderingMode.Vulkan" xml:space="preserve">
+    <value>Vulkan</value>
+  </data>
+  <data name="Common_FastFlags" xml:space="preserve">
+    <value>Fast Flag Editor</value>
+  </data>
+  <data name="Menu.Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Bootstrapper.Status.CancelUpgrade" xml:space="preserve">
+    <value>Cancelling the Roblox update.</value>
+  </data>
+  <data name="Menu.Behaviour.Channel.Title" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="LaunchMenu.LaunchRobloxStudio" xml:space="preserve">
+    <value>Launch Roblox Studio</value>
+  </data>
+  <data name="Dialog.Exception.Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.CustomDialog" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Bootstrapper.FilesInUse" xml:space="preserve">
+    <value>X-Client tried to update Roblox, but something is still using its files.
+
+Close anything that might be using them, then launch again.</value>
+    <comment>This is *not* for when Roblox is still running when trying to upgrade. This applies to files being open (i.e. image assets)</comment>
+  </data>
+  <data name="FileTypes.ZipArchive" xml:space="preserve">
+    <value>Zip archive</value>
+    <comment>Shown in the save file dialog, where the file type selection dropdown is, e.g. "Zip archive (*.zip)"</comment>
+  </data>
+  <data name="Common.Export" xml:space="preserve">
+    <value>Export</value>
+    <comment>Currently used under the "X-Client" settings tab for the button to export diagnostic data</comment>
+  </data>
+  <data name="Dialog.Connectivity.Preventing" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Dialog.Connectivity.TimedOut" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Menu.Channel.Description" xml:space="preserve">
+    <value>Which Roblox gets installed, and cleaning up old files. Mostly fine to leave alone.</value>
+  </data>
+  <data name="Common.Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="Menu.ChannelChanger.Description" xml:space="preserve">
+    <value>Which Roblox channel to use. Leave it unless you know what you're doing.</value>
+  </data>
+  <data name="Common.Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Common.VersionGuid" xml:space="preserve">
+    <value>VersionGuid</value>
+  </data>
+  <data name="Menu.Channel.StaticDirectory.Title" xml:space="preserve">
+    <value>Static directory</value>
+  </data>
+  <data name="Menu.Channel.StaticDirectory.Description" xml:space="preserve">
+    <value>Name install folders after the type of app instead of version-xxx.</value>
+  </data>
+  <data name="Bootstrapper.Status.Downloading" xml:space="preserve">
+    <value>Downloading</value>
+  </data>
+  <data name="Bootstrapper.Status.DownloadingPackages" xml:space="preserve">
+    <value>Downloading: {0} out of {1}</value>
+  </data>
+  <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
+    <value>Bootstrapper downloading status</value>
+  </data>
+  <data name="Menu.Appearance.BootstrapperDownloading.Description" xml:space="preserve">
+    <value>Change the text shown while downloading. {0} is the package name, {1} is how much has downloaded and {2} is the total size.</value>
+  </data>
+  <data name="Menu.FlagProfiles.ClearFlags" xml:space="preserve">
+    <value>Clear FFlags</value>
+  </data>
+  <data name="Common.Debug" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Categories.IngameMenu" xml:space="preserve">
+    <value>Roblox Menu</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.Categories.IngameMenu.Description" xml:space="preserve">
+    <value>Trim down the Roblox menu with flags</value>
+  </data>
+  <data name="Common.Deployment" xml:space="preserve">
+    <value>Install and cleanup</value>
+  </data>
+  <data name="Common.Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Common.RobloxStudio" xml:space="preserve">
+    <value>Roblox Studio</value>
+  </data>
+  <data name="Menu.Context.PlayerLogs.Description" xml:space="preserve">
+    <value>Shows who joins and leaves your server.</value>
+  </data>
+  <data name="Common.Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Menu.Channel.VersionHash.Title" xml:space="preserve">
+    <value>Version hash</value>
+  </data>
+  <data name="Menu.Channel.VersionHash.Desription" xml:space="preserve">
+    <value>Forces a specific Roblox version. Leave it alone if this means nothing to you.</value>
+  </data>
+  <data name="Menu.SaveAndLaunch" xml:space="preserve">
+    <value>Save and Launch</value>
+  </data>
+  <data name="Bootstrapper.Dialog.NoUpgradeWithoutClient" xml:space="preserve">
+    <value>Updates are turned off, but Roblox isn't installed.
+It'll be updated anyway to avoid problems.</value>
+  </data>
+  <data name="ContextMenu.PlayerLogs.Title" xml:space="preserve">
+    <value>Player logs</value>
+  </data>
+  <data name="Common.Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Dialog.Bloxshade.ThankYou" xml:space="preserve">
+    <value>Sorry</value>
+  </data>
+  <data name="Dialog.Bloxshade.Setting" xml:space="preserve">
+    <value>X-Client no longer supports Bloxshade.</value>
+  </data>
+  <data name="Common.Profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Menu.Deployment.Channel.OutOfDate" xml:space="preserve">
+    <value>This channel is out of date and probably won't get more updates. Pick another one.</value>
+  </data>
+  <data name="Bootstrapper.Dialog.ChannelOutOfDate" xml:space="preserve">
+    <value>The channel you're on ({0}) is out of date and doesn't seem to get updates anymore.
+Switch to the default one ({1})?</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Title" xml:space="preserve">
+    <value>Automatic channel change action</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Description" xml:space="preserve">
+    <value>Roblox or X-Client might try to switch your channel. Pick what happens.</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Automatic" xml:space="preserve">
+    <value>Change automatically</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Prompt" xml:space="preserve">
+    <value>Always prompt</value>
+  </data>
+  <data name="Menu.Channel.ChangeAction.Ignore" xml:space="preserve">
+    <value>Never change</value>
+  </data>
+  <data name="Bootstrapper.Bootstrapper.Dialog.PromptChannelChange" xml:space="preserve">
+    <value>Roblox wants to move you to the {0} channel, but you picked {1}.
+
+Switch to {0}?</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ExportJson.IncludePresets" xml:space="preserve">
+    <value>Include preset flags too?</value>
+  </data>
+  <data name="App.OSDeprecation.Win7_81" xml:space="preserve">
+    <value>Roblox no longer supports Windows 7 or 8.1. You'll need Windows 10 or newer to keep playing.</value>
+  </data>
+  <data name="Boostrapper.Dialog.UnauthorizedChannel" xml:space="preserve">
+    <value>The channel you're on ({0}) isn't public anymore, so you've been moved to the default one ({1}).</value>
+  </data>
+  <data name="Menu.Channel.Switcher.Fetching" xml:space="preserve">
+    <value>Checking the latest version...</value>
+  </data>
+  <data name="Menu.Channel.Switcher.Unauthorized" xml:space="preserve">
+    <value>That channel doesn't exist, or it's private.</value>
+  </data>
+  <data name="Installer.FailedToImportSettings" xml:space="preserve">
+    <value>Couldn't import your old settings.
+
+{0}</value>
+  </data>
+  <data name="Installer.ImportSettings" xml:space="preserve">
+    <value>Import settings from your old launcher</value>
+  </data>
+  <data name="Installer.InstallationNotFound" xml:space="preserve">
+    <value>Couldn't find an old launcher to import from.</value>
+  </data>
+  <data name="Bootstrapper.Status.UpgradingXClient" xml:space="preserve">
+    <value>Getting the latest X-Client...</value>
+  </data>
+  <data name="Menu.XClient.Description" xml:space="preserve">
+    <value>Settings for X-Client itself.</value>
+  </data>
+  <data name="Menu.XClient.Analytics.Title" xml:space="preserve">
+    <value>Send analytics to X-Client</value>
+  </data>
+  <data name="Menu.XClient.Analytics.Description" xml:space="preserve">
+    <value>It's anonymous. The [privacy policy]({0}) covers what X-Client collects and why.</value>
+  </data>
+  <data name="Menu.XClient.ExportData.Title" xml:space="preserve">
+    <value>Export diagnostic data</value>
+  </data>
+  <data name="Menu.XClient.ExportData.Description" xml:space="preserve">
+    <value>Collects info you can share when you need help with a problem.</value>
+  </data>
+  <data name="Menu.XClient.ExportData.ExportConfig" xml:space="preserve">
+    <value>X-Client configuration</value>
+    <comment>Label that appears next to a checkbox</comment>
+  </data>
+  <data name="Menu.XClient.ExportData.ExportLogs" xml:space="preserve">
+    <value>All X-Client logs</value>
+    <comment>Label that appears next to a checkbox</comment>
+  </data>
+  <data name="Menu.Bootstrapper.CleanUp.Title" xml:space="preserve">
+    <value>Cleaner</value>
+  </data>
+  <data name="Menu.Bootstrapper.CleanUp.Description" xml:space="preserve">
+    <value>Clears out old files to free up space.</value>
+  </data>
+  <data name="Enums.CleanerOptions.Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Enums.CleanerOptions.OneDay" xml:space="preserve">
+    <value>After 1 day</value>
+  </data>
+  <data name="Enums.CleanerOptions.OneWeek" xml:space="preserve">
+    <value>After 1 week</value>
+  </data>
+  <data name="Enums.CleanerOptions.TwoWeeks" xml:space="preserve">
+    <value>After 2 weeks</value>
+  </data>
+  <data name="Enums.CleanerOptions.OneMonth" xml:space="preserve">
+    <value>After 1 month</value>
+  </data>
+  <data name="Enums.CleanerOptions.TwoMonths" xml:space="preserve">
+    <value>After 2 months</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Age.Title" xml:space="preserve">
+    <value>Delete files after</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Age.Description" xml:space="preserve">
+    <value>Anything older than this gets cleared.</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Cache.Title" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Cache.Description" xml:space="preserve">
+    <value>Old downloads will be deleted.</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.StudioCache.Title" xml:space="preserve">
+    <value>Studio Cache</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.StudioCache.Description" xml:space="preserve">
+    <value>Old Studio downloads will be deleted.</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Logs.Title" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.Logs.Description" xml:space="preserve">
+    <value>Old log files will be deleted.</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.IncludeXClient.Title" xml:space="preserve">
+    <value>X-Client logs</value>
+  </data>
+  <data name="Menu.Bootstrapper.Cleaner.IncludeXClient.Description" xml:space="preserve">
+    <value>X-Client logs will be deleted.</value>
+  </data>
+  <data name="Enums.CustomThemeTemplate.Blank" xml:space="preserve">
+    <value>Blank</value>
+  </data>
+  <data name="Enums.CustomThemeTemplate.Simple" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="CustomTheme.Errors.InvalidRoot" xml:space="preserve">
+    <value>Theme XML root is not {0}</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.DialogAlreadyInitialised" xml:space="preserve">
+    <value>The custom dialog is already set up</value>
+  </data>
+  <data name="CustomTheme.Errors.TooManyElements" xml:space="preserve">
+    <value>Custom bootstrappers can have up to {0} elements, but this one has {1}</value>
+    <comment>{0} and {1} are numbers</comment>
+  </data>
+  <data name="CustomTheme.Errors.VersionNotSet" xml:space="preserve">
+    <value>{0} version is not set</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.VersionNotNumber" xml:space="preserve">
+    <value>{0} version is not a number</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.VersionNotSupported" xml:space="preserve">
+    <value>{0} version {1} isn't supported anymore</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the version number</comment>
+  </data>
+  <data name="CustomTheme.Errors.VersionNotRecognised" xml:space="preserve">
+    <value>{0} version {1} is not recognised</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the version number</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementInvalidChild" xml:space="preserve">
+    <value>{0} cannot have a child of {1}</value>
+    <comment>{0} and {1} are element names (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.UnknownElement" xml:space="preserve">
+    <value>Unknown element {0}</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.XMLParseFailed" xml:space="preserve">
+    <value>Couldn't read the theme file: {0}</value>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeConversionError" xml:space="preserve">
+    <value>{0} has invalid {1}: {2}</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text), {2} is the error reason</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMissing" xml:space="preserve">
+    <value>Element {0} is missing the {1} attribute</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeInvalidType" xml:space="preserve">
+    <value>{0}.{1} is not a valid {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the type name (e.g. string)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMustBeLargerThanMin" xml:space="preserve">
+    <value>{0}.{1} must be larger than {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is a number</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMustBeSmallerThanMax" xml:space="preserve">
+    <value>{0}.{1} must be smaller than {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is a number</comment>
+  </data>
+  <data name="CustomTheme.Errors.UnknownEnumValue" xml:space="preserve">
+    <value>{0} Unknown {1} '{2}'</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the enum name (e.g. WindowCornerType), {2} is the value</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMultipleDefinitions" xml:space="preserve">
+    <value>{0} can only have one {1} defined</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMultipleChildren" xml:space="preserve">
+    <value>{0}.{1} can only have one child</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementMultipleChildren" xml:space="preserve">
+    <value>{0} can only have one child</value>
+    <comment>{0} is the element name (e.g. Button)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeMissingChild" xml:space="preserve">
+    <value>{0}.{1} is missing its child</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeParseError" xml:space="preserve">
+    <value>Couldn't turn {0}.{1} into a {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the type name (e.g. string)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeParseErrorNull" xml:space="preserve">
+    <value>{0}.{1} {2} is null</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the type name (e.g. string)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementAttributeBlacklistedUriScheme" xml:space="preserve">
+    <value>{0}.{1} uses a link type that isn't allowed: {2}</value>
+    <comment>{0}.{1} is the element &amp; attribute name (e.g. Button.Text), {2} is the URI scheme (e.g. http)</comment>
+  </data>
+  <data name="CustomTheme.Errors.ElementTypeCreationFailed" xml:space="preserve">
+    <value>{0} failed to create {1}: {2}</value>
+    <comment>{0} is the element name (e.g. Button), {1} is the attribute name (e.g. Text), {2} is the error reason</comment>
+  </data>
+  <data name="CustomTheme.Editor.Title" xml:space="preserve">
+    <value>Editing "{0}"</value>
+  </data>
+  <data name="CustomTheme.Editor.Save.Success" xml:space="preserve">
+    <value>Theme saved</value>
+  </data>
+  <data name="CustomTheme.Editor.Save.Error" xml:space="preserve">
+    <value>Something went wrong while saving your theme.</value>
+  </data>
+  <data name="CustomTheme.Editor.ConfirmSave" xml:space="preserve">
+    <value>Save changes to {0}?</value>
+  </data>
+  <data name="CustomTheme.Editor.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CustomTheme.Editor.Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="CustomTheme.Editor.OpenThemeDirectory" xml:space="preserve">
+    <value>Open Theme Directory</value>
+  </data>
+  <data name="CustomTheme.Add.Title" xml:space="preserve">
+    <value>Add Custom Theme</value>
+  </data>
+  <data name="Common.Template" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.NameEmpty" xml:space="preserve">
+    <value>Give it a name first</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.NameIllegalCharacters" xml:space="preserve">
+    <value>That name has characters that aren't allowed</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.NameReserved" xml:space="preserve">
+    <value>That name can't be used</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.Unknown" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.NameTaken" xml:space="preserve">
+    <value>That name is already taken</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.FileNotZip" xml:space="preserve">
+    <value>The file has to be a ZIP</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.ZipMissingThemeFile" xml:space="preserve">
+    <value>There's no theme file in that ZIP</value>
+  </data>
+  <data name="CustomTheme.Add.Errors.ZipInvalidData" xml:space="preserve">
+    <value>That ZIP file is invalid or corrupted</value>
+  </data>
+  <data name="CustomTheme.Errors.NoThemeSelected" xml:space="preserve">
+    <value>No custom theme selected</value>
+  </data>
+  <data name="CustomTheme.Errors.SetupFailed" xml:space="preserve">
+    <value>Couldn't set up the custom bootstrapper: {0}.
+Using {1} instead.</value>
+    <comment>{0} is the error reason, {1} is the theme name (e.g. X-Client (Classic))</comment>
+  </data>
+  <data name="Menu.Appearance.CustomThemes.NoneSelected" xml:space="preserve">
+    <value>No custom theme selected.</value>
+  </data>
+  <data name="Menu.Appearance.CustomThemes.DeleteFailed" xml:space="preserve">
+    <value>Couldn't delete the custom theme {0}: {1}</value>
+  </data>
+  <data name="Menu.Appearance.CustomThemes.RenameFailed" xml:space="preserve">
+    <value>Couldn't rename the custom theme {0}: {1}</value>
+  </data>
+  <data name="CustomTheme.Templates.Blank.UIElements" xml:space="preserve">
+    <value>Put UI elements here</value>
+  </data>
+  <data name="CustomTheme.Templates.Blank.MoreExamples" xml:space="preserve">
+    <value>You can find examples of custom bootstrappers at {0}</value>
+  </data>
+  <data name="CustomTheme.Templates.Simple.MoreExamples" xml:space="preserve">
+    <value>Find more custom bootstrapper examples at {0}</value>
+  </data>
+  <data name="CustomTheme.DefaultName" xml:space="preserve">
+    <value>Custom Theme {0}</value>
+    <comment>{0} is a string (e.g. '1', '1-1234')</comment>
+  </data>
+  <data name="CustomTheme.Editor.Save.Success.Description" xml:space="preserve">
+    <value>Your theme has been saved.</value>
+  </data>
+  <data name="CustomTheme.Editor.Errors.PreviewFailed" xml:space="preserve">
+    <value>Couldn't preview the theme: {0}</value>
+  </data>
+  <data name="Bootstrapper.ModificationsFailed.Title" xml:space="preserve">
+    <value>Couldn't apply some mods</value>
+  </data>
+  <data name="Bootstrapper.ModificationsFailed.Message" xml:space="preserve">
+    <value>Some of your mods won't show up this time.</value>
+  </data>
+  <data name="Bootstrapper.ExtractionFailed.Title" xml:space="preserve">
+    <value>Couldn't extract some files</value>
+  </data>
+  <data name="Bootstrapper.ExtractionFailed.Message" xml:space="preserve">
+    <value>Some content may be missing. Force a Roblox reinstall in the settings to fix it.</value>
+  </data>
+  <data name="Common.Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Common.CreateNew" xml:space="preserve">
+    <value>Create New</value>
+  </data>
+  <data name="Menu.Behaviour.BackgroundUpdates.Title" xml:space="preserve">
+    <value>Background updates</value>
+  </data>
+  <data name="Menu.Behaviour.BackgroundUpdates.Description" xml:space="preserve">
+    <value>Updates Roblox in the background so you're not stuck waiting. Skip it on slow internet. Needs at least 3GB free.</value>
+  </data>
+  <data name="Common.Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Menu.FastFlagsDisabled.Header" xml:space="preserve">
+    <value>FastFlags are off for now</value>
+  </data>
+  <data name="Menu.FastFlagsDisabled.Description" xml:space="preserve">
+    <value>They'll be back in a later update.</value>
+  </data>
+  <data name="Bootstrapper.Status.WaitingForData" xml:space="preserve">
+    <value>Waiting for data</value>
+  </data>
+  <data name="Menu.FastFlags.EditorInfo" xml:space="preserve">
+    <value>Roblox only listens to a short list of flags now. The editor below shows all of them.</value>
+  </data>
+  <data name="Common.Geometry" xml:space="preserve">
+    <value>Geometry</value>
+  </data>
+  <data name="Menu.FastFlags.Geometry.Description" xml:space="preserve">
+    <value>How Roblox draws 3D geometry.</value>
+  </data>
+  <data name="Menu.FastFlags.MeshDetail.Header" xml:space="preserve">
+    <value>Mesh detail</value>
+  </data>
+  <data name="Menu.FastFlags.MeshDetail.Description" xml:space="preserve">
+    <value>How detailed meshes look in game.</value>
+  </data>
+  <data name="Menu.FastFlags.MeshDetail.LowQualityWarning" xml:space="preserve">
+    <value>Lower settings can make meshes disappear.</value>
+  </data>
+  <data name="Common.LowestQuality" xml:space="preserve">
+    <value>Lowest quality</value>
+  </data>
+  <data name="Common.HighestQuality" xml:space="preserve">
+    <value>Highest quality</value>
+  </data>
+  <data name="Common.UnknownStatus" xml:space="preserve">
+    <value>Unknown status</value>
+  </data>
+  <data name="Common.Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Menu.GPSEditor.FramerateCap.Title" xml:space="preserve">
+    <value>FPS limit</value>
+  </data>
+  <data name="Menu.GPSEditor.FramerateCap.Description" xml:space="preserve">
+    <value>The most FPS Roblox goes up to. Going above 240 is not recommended.</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>About X-Client</value>
+  </data>
+  <data name="Common.GlobalSettings" xml:space="preserve">
+    <value>In-game settings</value>
+  </data>
+  <data name="Menu.GBSEditor.Description" xml:space="preserve">
+    <value>Settings from Roblox's own menu, so you don't have to be in a game to change them.</value>
+  </data>
+  <data name="Menu.GBSEditor.UITransparency.Title" xml:space="preserve">
+    <value>Transparency</value>
+  </data>
+  <data name="Menu.GBSEditor.UITransparency.Description" xml:space="preserve">
+    <value>How see-through menus and other UI are.</value>
+  </data>
+  <data name="Menu.GBSEditor.ReducedMotion.Title" xml:space="preserve">
+    <value>Reduced Motion</value>
+  </data>
+  <data name="Menu.GBSEditor.ReducedMotion.Description" xml:space="preserve">
+    <value>Turns off the escape menu's animation.</value>
+  </data>
+  <data name="Menu.GBSEditor.FontSize.Title" xml:space="preserve">
+    <value>Font Size</value>
+  </data>
+  <data name="Menu.GBSEditor.FontSize.Description" xml:space="preserve">
+    <value>How big text is.</value>
+  </data>
+  <data name="Menu.GBSEditor.GraphicsQuality.Title" xml:space="preserve">
+    <value>Graphics quality</value>
+  </data>
+  <data name="Common.Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Menu.GBSEditor.MouseSensitivity.Title" xml:space="preserve">
+    <value>Mouse Sensitivity</value>
+  </data>
+  <data name="Menu.GBSEditor.MouseSensitivity.Description" xml:space="preserve">
+    <value>How fast the camera moves in game.</value>
+  </data>
+  <data name="Menu.GBSEditor.VREnabled.Title" xml:space="preserve">
+    <value>VR Enabled</value>
+  </data>
+  <data name="Menu.GBSEditor.GraphicsQuality.Description" xml:space="preserve">
+    <value>The same slider as in Roblox's menu.</value>
+  </data>
+  <data name="Menu.GBSEditor.ReadOnly.Title" xml:space="preserve">
+    <value>Lock in-game settings</value>
+  </data>
+  <data name="Menu.GBSEditor.ReadOnly.Description" xml:space="preserve">
+    <value>Stops Roblox from changing these, and your FPS limit, graphics quality and full screen setting.</value>
+  </data>
+  <data name="Menu.FastFlags.FRMQualityOverride.Title" xml:space="preserve">
+    <value>Force a graphics quality</value>
+  </data>
+  <data name="Menu.FastFlags.FRMQualityOverride.Description" xml:space="preserve">
+    <value>Overrules the slider above. From 1 to 21, lower runs faster.</value>
+  </data>
+  <data name="Common.Timestamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="Menu.Channel.RobloxDomain.Title" xml:space="preserve">
+    <value>Roblox domain</value>
+  </data>
+  <data name="Menu.Channel.RobloxDomain.Description" xml:space="preserve">
+    <value>The domain Roblox and X-Client connect to. Only use ones you trust.</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.TwentyFiveDialog" xml:space="preserve">
+    <value>Roblox (~2025)</value>
+  </data>
+  <data name="Menu.Appearance.RobloxTitle.Title" xml:space="preserve">
+    <value>Roblox title</value>
+  </data>
+  <data name="Menu.Appearance.RobloxTitle.Description" xml:space="preserve">
+    <value>What Roblox's window is called.</value>
+  </data>
+  <data name="Menu.Appearance.RobloxIcon.Title" xml:space="preserve">
+    <value>Roblox icon</value>
+  </data>
+  <data name="Menu.Appearance.RobloxIcon.Description" xml:space="preserve">
+    <value>The icon Roblox shows on the taskbar.</value>
+  </data>
+  <data name="Enums.BootstrapperStyle.TerminalDialog" xml:space="preserve">
+    <value>Windows Terminal</value>
+  </data>
+  <data name="Common.Acrylic" xml:space="preserve">
+    <value>Acrylic backdrop</value>
+  </data>
+  <data name="Menu.Appearance.Acrylic.Description" xml:space="preserve">
+    <value>Blurry see-through background for menus. (Doesn't work on Windows 11)</value>
+  </data>
+  <data name="Menu.Appearance.AcrylicOpacity.Title" xml:space="preserve">
+    <value>Acrylic backdrop opacity</value>
+  </data>
+  <data name="Menu.Appearance.AcrylicOpacity.Description" xml:space="preserve">
+    <value>How see-through the background is.</value>
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Name" xml:space="preserve">
+    <value>Name (Playing Roblox)</value>
+  </data>
+  <data name="Enums.DiscordRPCStatusDisplay.Details" xml:space="preserve">
+    <value>Details (Playing Game)</value>
+  </data>
+  <data name="Menu.Integrations.StatusDisplay.Title" xml:space="preserve">
+    <value>Discord status display</value>
+  </data>
+  <data name="Menu.Integrations.StatusDisplay.Description" xml:space="preserve">
+    <value>Pick what your Discord status shows.</value>
+  </data>
+  <data name="Menu.Channel.RobloxDomain.InvalidDomain" xml:space="preserve">
+    <value>That domain doesn't look right.
+Best to leave this one alone unless you know what it does.</value>
+  </data>
+  <data name="Menu.Integrations.EnableWindowManipulation.Title" xml:space="preserve">
+    <value>Let X-Client change the window</value>
+  </data>
+  <data name="Menu.Integrations.EnableWindowManipulation.Description" xml:space="preserve">
+    <value>Everything below needs this.</value>
+  </data>
+  <data name="Menu.Integrations.FakeVulkanBorderless.Title" xml:space="preserve">
+    <value>Borderless fullscreen on Vulkan</value>
+  </data>
+  <data name="Menu.Integrations.FakeVulkanBorderless.Description" xml:space="preserve">
+    <value>Full screen that's quick to tab out of. Only for Vulkan, which you can pick under Graphics.</value>
+  </data>
+  <data name="Common.WindowManipulation" xml:space="preserve">
+    <value>Window tweaks</value>
+  </data>
+  <data name="Menu.Appearance.WindowManipulationAlert" xml:space="preserve">
+    <value>X-Client needs to be allowed to change the window for this</value>
+  </data>
+  <data name="Enums.RobloxTheme.Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Enums.RobloxTheme.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Enums.RobloxTheme.Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Menu.Integrations.RobloxApp" xml:space="preserve">
+    <value>Roblox app</value>
+  </data>
+  <data name="Menu.Integrations.EnableRobloxBackgroundApp.Title" xml:space="preserve">
+    <value>Let Roblox run in the background</value>
+  </data>
+  <data name="Menu.Integrations.EnableRobloxBackgroundApp.Description" xml:space="preserve">
+    <value>Lets Roblox start up with Windows and stay in the notification area after you close it.</value>
+  </data>
+  <data name="Menu.Integrations.RobloxTheme.Title" xml:space="preserve">
+    <value>Roblox app theme</value>
+  </data>
+  <data name="Menu.Integrations.RobloxTheme.Description" xml:space="preserve">
+    <value>Light or dark, for the Roblox app.</value>
+  </data>
+  <data name="Dialog.DistributorSelector.Header" xml:space="preserve">
+    <value>Pick a Roblox version</value>
+  </data>
+  <data name="Dialog.DistributorSelector.Subtext" xml:space="preserve">
+    <value>Pick which Roblox build X-Client should use.</value>
+  </data>
+  <data name="Menu.Channel.ClientDistribution.Title" xml:space="preserve">
+    <value>Roblox version</value>
+  </data>
+	<data name="Menu.Channel.ClientDistribution.Description" xml:space="preserve">
+    <value>Which Roblox build X-Client uses. Heads up: if you accept Roblox's terms for one, you might not be able to switch your account back.</value>
+  </data>
+  <data name="Dialog.DistributorSelector.VNGWarning" xml:space="preserve">
+    <value>The VNG version isn't recommended outside Vietnam.
+Agreeing to VNGGames' terms could change your Roblox account in ways that can't be undone.
+
+Press Cancel to go back.</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Title" xml:space="preserve">
+    <value>Game shortcuts</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Description" xml:space="preserve">
+    <value>Paste a Roblox game link to add a shortcut for it to your desktop.</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Create" xml:space="preserve">
+    <value>Create shortcut</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Created" xml:space="preserve">
+    <value>Added {0} to your desktop.</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.InvalidLink" xml:space="preserve">
+    <value>That isn't a Roblox game link.</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.NotFound" xml:space="preserve">
+    <value>Couldn't find that game.</value>
+  </data>
+  <data name="Menu.Shortcuts.Game.Failed" xml:space="preserve">
+    <value>Couldn't create the shortcut.</value>
+  </data>
+  <data name="Menu.Accounts.Title" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="Menu.Accounts.Description" xml:space="preserve">
+    <value>Save your Roblox accounts and switch between them without typing your password again. Saved logins stay on this PC, encrypted to your Windows user.</value>
+  </data>
+  <data name="Menu.Accounts.LogoutWarning" xml:space="preserve">
+    <value>Don't use Log Out inside Roblox on a saved account. That ends the saved login too, and you'll need to save it again. Use Add account instead.</value>
+  </data>
+  <data name="Menu.Accounts.SaveCurrent" xml:space="preserve">
+    <value>Save current account</value>
+  </data>
+  <data name="Menu.Accounts.Switch" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="Menu.Accounts.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Menu.Accounts.Current" xml:space="preserve">
+    <value>Logged in</value>
+  </data>
+  <data name="Menu.Accounts.Empty" xml:space="preserve">
+    <value>Add one by signing in, or save the account Roblox is logged into now.</value>
+  </data>
+  <data name="Menu.Accounts.Saved" xml:space="preserve">
+    <value>Saved {0}.</value>
+  </data>
+  <data name="Menu.Accounts.NotLoggedIn" xml:space="preserve">
+    <value>Roblox isn't logged in. Launch Roblox, log in, then try again.</value>
+  </data>
+  <data name="Menu.Accounts.Switched" xml:space="preserve">
+    <value>Switched to {0}. Launch Roblox to play on this account.</value>
+  </data>
+  <data name="Menu.Accounts.RobloxRunning" xml:space="preserve">
+    <value>Close Roblox first.</value>
+  </data>
+  <data name="Menu.Accounts.Expired" xml:space="preserve">
+    <value>The saved login for {0} has expired. Log into it in Roblox and save it again.</value>
+  </data>
+  <data name="Menu.Accounts.Failed" xml:space="preserve">
+    <value>Something went wrong. Check the log for details.</value>
+  </data>
+  <data name="Menu.Accounts.RemoveConfirm" xml:space="preserve">
+    <value>Remove {0} from saved accounts? This doesn't log Roblox out.</value>
+  </data>
+  <data name="ContextMenu.LaunchMatcha" xml:space="preserve">
+    <value>Launch Matcha</value>
+  </data>
+  <data name="ContextMenu.LaunchMatchaFailed" xml:space="preserve">
+    <value>Couldn't start Matcha: {0}</value>
+  </data>
+  <data name="Menu.Integrations.Matcha.Title" xml:space="preserve">
+    <value>Matcha</value>
+  </data>
+  <data name="Menu.Integrations.Matcha.Description" xml:space="preserve">
+    <value>Point this at Matcha's .exe and you'll get a Launch Matcha button in the tray while Roblox is open.</value>
+  </data>
+  <data name="Menu.Accounts.AddAccount" xml:space="preserve">
+    <value>Add account</value>
+  </data>
+  <data name="Menu.Accounts.SignIn.Title" xml:space="preserve">
+    <value>Sign in to Roblox</value>
+  </data>
+  <data name="Menu.Accounts.SignIn.Status" xml:space="preserve">
+    <value>Sign in on Roblox's own site below. This window closes by itself once you're signed in, and the account is added to your list. Roblox itself stays on the account it's on now.</value>
+  </data>
+  <data name="Menu.Accounts.SignIn.Failed" xml:space="preserve">
+    <value>That sign-in didn't take. Try again.</value>
+  </data>
+  <data name="Menu.Accounts.SignIn.BrowserFailed" xml:space="preserve">
+    <value>Couldn't open the sign-in browser: {0}</value>
+  </data>
+  <data name="Menu.Accounts.Added" xml:space="preserve">
+    <value>Added {0}.</value>
+  </data>
+  <data name="Menu.Accounts.AlreadySaved" xml:space="preserve">
+    <value>{0} was already saved, so its login was refreshed. To add a different account, sign in as that one.</value>
+  </data>
+  <data name="Menu.Accounts.Main.Title" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="Menu.Accounts.Alts.Title" xml:space="preserve">
+    <value>Alts</value>
+  </data>
+  <data name="Menu.Accounts.MoveToAlts" xml:space="preserve">
+    <value>Move to alts</value>
+  </data>
+  <data name="Menu.Accounts.MoveToMain" xml:space="preserve">
+    <value>Move out of alts</value>
+  </data>
+  <data name="Menu.Accounts.MovedToAlts" xml:space="preserve">
+    <value>Moved {0} to alts.</value>
+  </data>
+  <data name="Menu.Accounts.MovedToMain" xml:space="preserve">
+    <value>Moved {0} out of alts.</value>
+  </data>
+  <data name="Menu.Appearance.WindowsAccent.Title" xml:space="preserve">
+    <value>Use Windows accent color</value>
+  </data>
+  <data name="Menu.Appearance.WindowsAccent.Description" xml:space="preserve">
+    <value>Match the accent color you picked in Windows instead of X-Client red.</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Search settings</value>
+  </data>
+  <data name="Menu.Accounts.Empty.Title" xml:space="preserve">
+    <value>No saved accounts yet</value>
+  </data>
+  <data name="Menu.Accounts.LoginUnknown" xml:space="preserve">
+    <value>Couldn't reach Roblox to check which account is logged in.</value>
+  </data>
+  <data name="Menu.Discord.Title" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="Menu.Discord.Custom.Header" xml:space="preserve">
+    <value>Custom status</value>
+  </data>
+  <data name="Menu.Discord.Custom.Enabled.Title" xml:space="preserve">
+    <value>Use my own status</value>
+  </data>
+  <data name="Menu.Discord.Custom.Enabled.Description" xml:space="preserve">
+    <value>Choose the text, pictures and buttons your Discord profile shows while you play.</value>
+  </data>
+  <data name="Menu.Discord.Custom.Preview" xml:space="preserve">
+    <value>Preview (with an example game)</value>
+  </data>
+  <data name="Menu.Discord.Custom.PreviewTitle" xml:space="preserve">
+    <value>Playing {0}</value>
+  </data>
+  <data name="Menu.Discord.Custom.OwnApplication" xml:space="preserve">
+    <value>(your application's name)</value>
+  </data>
+  <data name="Menu.Discord.Custom.Help" xml:space="preserve">
+    <value>Leave anything blank to keep what X-Client normally shows. {game}, {creator} and {server} are filled in with the game you're in.</value>
+  </data>
+  <data name="Menu.Discord.Custom.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Menu.Discord.Custom.Details" xml:space="preserve">
+    <value>First line</value>
+  </data>
+  <data name="Menu.Discord.Custom.State" xml:space="preserve">
+    <value>Second line</value>
+  </data>
+  <data name="Menu.Discord.Custom.LargeImage" xml:space="preserve">
+    <value>Big picture</value>
+  </data>
+  <data name="Menu.Discord.Custom.SmallImage" xml:space="preserve">
+    <value>Small picture</value>
+  </data>
+  <data name="Menu.Discord.Custom.Button1" xml:space="preserve">
+    <value>Button 1</value>
+  </data>
+  <data name="Menu.Discord.Custom.Button2" xml:space="preserve">
+    <value>Button 2</value>
+  </data>
+  <data name="Menu.Discord.Custom.MenuText" xml:space="preserve">
+    <value>Not in a game</value>
+  </data>
+  <data name="Menu.Discord.Custom.ApplicationId" xml:space="preserve">
+    <value>Application ID</value>
+  </data>
+  <data name="Menu.Discord.Custom.ShowElapsed" xml:space="preserve">
+    <value>Show time played</value>
+  </data>
+  <data name="Menu.Discord.Custom.ImagePlaceholder" xml:space="preserve">
+    <value>Picture link (https://...)</value>
+  </data>
+  <data name="Menu.Discord.Custom.HoverPlaceholder" xml:space="preserve">
+    <value>Text when hovered</value>
+  </data>
+  <data name="Menu.Discord.Custom.ButtonPlaceholder" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Menu.Discord.Custom.MenuTextPlaceholder" xml:space="preserve">
+    <value>Text for Roblox's menu, blank shows nothing</value>
+  </data>
+  <data name="Menu.Discord.Custom.ApplicationIdPlaceholder" xml:space="preserve">
+    <value>Optional, from discord.com/developers</value>
+  </data>
+  <data name="Menu.Discord.Custom.BadApplicationId" xml:space="preserve">
+    <value>That application ID doesn't look right, so X-Client's own will be used. It should be 17 to 20 digits.</value>
+  </data>
+  <data name="Menu.Discord.Custom.BadButton" xml:space="preserve">
+    <value>A button needs both text and a link that starts with https:// to show up.</value>
+  </data>
+  <data name="Menu.Discord.Custom.NoInvites" xml:space="preserve">
+    <value>Discord invites don't work with your own application ID.</value>
+  </data>
+  <data name="Menu.Discord.Custom.NoButtons" xml:space="preserve">
+    <value>Discord can't show buttons in servers your friends can join, so they'll be hidden there. Turn off invites to always show them.</value>
+  </data>
+  <data name="Menu.Performance.Title" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="Menu.Performance.Description" xml:space="preserve">
+    <value>Get more FPS, and see how your PC is doing.</value>
+  </data>
+  <data name="Menu.Performance.Resolution.Header" xml:space="preserve">
+    <value>Resolution</value>
+  </data>
+  <data name="Menu.Performance.Resolution.Title" xml:space="preserve">
+    <value>Roblox resolution</value>
+  </data>
+  <data name="Menu.Performance.Resolution.Description" xml:space="preserve">
+    <value>Lower means more FPS if your graphics card is the limit. 1280 × 720 is a good place to start.</value>
+  </data>
+  <data name="Menu.Performance.Resolution.Off" xml:space="preserve">
+    <value>Same as my screen</value>
+  </data>
+  <data name="Menu.Performance.ResolutionMode.Title" xml:space="preserve">
+    <value>How to lower it</value>
+  </data>
+  <data name="Menu.Performance.ResolutionMode.Screen" xml:space="preserve">
+    <value>Your screen switches to this resolution while Roblox is open and goes back when it closes. Press F11 in Roblox to fill the screen.</value>
+  </data>
+  <data name="Menu.Performance.ResolutionMode.Window" xml:space="preserve">
+    <value>Roblox opens in a smaller window and your screen stays as it is.</value>
+  </data>
+  <data name="Menu.Performance.RestoreWhenUnfocused.Title" xml:space="preserve">
+    <value>Switch back when tabbed out</value>
+  </data>
+  <data name="Menu.Performance.RestoreWhenUnfocused.Description" xml:space="preserve">
+    <value>Uses your normal resolution while another window is in front. Your screen may go black for a moment each time.</value>
+  </data>
+  <data name="Menu.Performance.Upscaling.Title" xml:space="preserve">
+    <value>Upscaling (FSR)</value>
+  </data>
+  <data name="Menu.Performance.Upscaling.Amd" xml:space="preserve">
+    <value>Your AMD card can sharpen the lower resolution back up. Turn on Radeon Super Resolution in AMD Software (it's based on FSR), then lower the resolution above by switching the whole screen.</value>
+  </data>
+  <data name="Menu.Performance.Upscaling.Nvidia" xml:space="preserve">
+    <value>Your NVIDIA card can sharpen the lower resolution back up. Turn on Image Scaling in NVIDIA Control Panel, under Manage 3D settings, then lower the resolution above by switching the whole screen.</value>
+  </data>
+  <data name="Menu.Performance.Upscaling.Other" xml:space="preserve">
+    <value>AMD and NVIDIA cards can sharpen the lower resolution back up. Look for Radeon Super Resolution in AMD Software or Image Scaling in NVIDIA Control Panel.</value>
+  </data>
+  <data name="Menu.Performance.SeeAlso" xml:space="preserve">
+    <value>Texture, lighting and other quality settings are under Graphics.</value>
+  </data>
+  <data name="Enums.ResolutionMode.Screen" xml:space="preserve">
+    <value>Switch the whole screen</value>
+  </data>
+  <data name="Enums.ResolutionMode.Window" xml:space="preserve">
+    <value>Use a smaller window</value>
+  </data>
+  <data name="Enums.FlagPresets.TextureQuality.Level0" xml:space="preserve">
+    <value>Lowest</value>
+  </data>
+  <data name="Enums.FlagPresets.TextureQuality.Level1" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Enums.FlagPresets.TextureQuality.Level2" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Enums.FlagPresets.TextureQuality.Level3" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.TextureQuality.Title" xml:space="preserve">
+    <value>Texture quality</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.TextureQuality.Description" xml:space="preserve">
+    <value>Lower uses less video memory, but everything looks blurrier.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.RemoveGrass.Title" xml:space="preserve">
+    <value>Remove grass</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.RemoveGrass.Description" xml:space="preserve">
+    <value>Hides the moving grass on terrain.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.GraySky.Title" xml:space="preserve">
+    <value>Gray sky</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.GraySky.Description" xml:space="preserve">
+    <value>Replaces the sky with a plain gray one.</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.PauseVoxelizer.Title" xml:space="preserve">
+    <value>Freeze lighting</value>
+  </data>
+  <data name="Menu.FastFlags.Presets.PauseVoxelizer.Description" xml:space="preserve">
+    <value>Stops Roblox from updating voxel lighting all the time. Lighting can look wrong in some games.</value>
+  </data>
+  <data name="Menu.GBSEditor.Fullscreen.Title" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="Menu.GBSEditor.Fullscreen.Description" xml:space="preserve">
+    <value>Open Roblox in full screen. Roblox changes this itself when you press F11.</value>
+  </data>
+  <data name="Menu.GBSEditor.StartMaximized.Title" xml:space="preserve">
+    <value>Start maximized</value>
+  </data>
+  <data name="Menu.GBSEditor.StartMaximized.Description" xml:space="preserve">
+    <value>Open the Roblox window at its largest size.</value>
+  </data>
+  <data name="Menu.GBSEditor.PerformanceStats.Title" xml:space="preserve">
+    <value>Roblox's own stats bar</value>
+  </data>
+  <data name="Menu.GBSEditor.PerformanceStats.Description" xml:space="preserve">
+    <value>Shows ping, memory and network use at the top of the game.</value>
+  </data>
+  <data name="Menu.GBSEditor.MasterVolume.Title" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Menu.GBSEditor.MasterVolume.Description" xml:space="preserve">
+    <value>How loud Roblox is, in percent.</value>
+  </data>
+  <data name="Overlay.Cores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="Menu.Performance.Overlay.Header" xml:space="preserve">
+    <value>Overlay</value>
+  </data>
+  <data name="Menu.Performance.Overlay.Title" xml:space="preserve">
+    <value>Show stats over Roblox</value>
+  </data>
+  <data name="Menu.Performance.Overlay.Description" xml:space="preserve">
+    <value>Shows FPS and how hard your PC is working while you play. Can't be seen in exclusive full screen (Alt+Enter), so use F11 instead.</value>
+  </data>
+  <data name="Menu.Performance.OverlayPosition.Title" xml:space="preserve">
+    <value>Where to show it</value>
+  </data>
+  <data name="Menu.Performance.OverlayItems.Title" xml:space="preserve">
+    <value>What to show</value>
+  </data>
+  <data name="Menu.Performance.OverlayItems.Description" xml:space="preserve">
+    <value>CPU and GPU show usage and temperature. Cores is how many of them Roblox keeps busy.</value>
+  </data>
+  <data name="Menu.Performance.FpsAccess.Title" xml:space="preserve">
+    <value>Allow the FPS counter</value>
+  </data>
+  <data name="Menu.Performance.FpsAccess.Description" xml:space="preserve">
+    <value>Windows only lets some users count frames. This adds you to them (the Performance Log Users group). You only need to do it once.</value>
+  </data>
+  <data name="Menu.Performance.FpsAccess.Pending" xml:space="preserve">
+    <value>Done. Sign out of Windows and back in, and FPS will show up.</value>
+  </data>
+  <data name="Menu.Performance.FpsAccess.Button" xml:space="preserve">
+    <value>Allow</value>
+  </data>
+  <data name="Menu.Performance.CpuTemperature.Title" xml:space="preserve">
+    <value>CPU temperature</value>
+  </data>
+  <data name="Menu.Performance.CpuTemperature.Found" xml:space="preserve">
+    <value>Reading it from {0}: {1}°C right now.</value>
+  </data>
+  <data name="Menu.Performance.CpuTemperature.Missing" xml:space="preserve">
+    <value>Windows doesn't share this one. Keep [Core Temp](https://www.alcpu.com/CoreTemp/) or [HWiNFO](https://www.hwinfo.com/) open (with Shared Memory Support turned on) and X-Client reads it from there.</value>
+  </data>
+  <data name="Enums.OverlayPosition.TopLeft" xml:space="preserve">
+    <value>Top left</value>
+  </data>
+  <data name="Enums.OverlayPosition.TopRight" xml:space="preserve">
+    <value>Top right</value>
+  </data>
+  <data name="Enums.OverlayPosition.BottomLeft" xml:space="preserve">
+    <value>Bottom left</value>
+  </data>
+  <data name="Enums.OverlayPosition.BottomRight" xml:space="preserve">
+    <value>Bottom right</value>
+  </data>
+  <data name="Menu.Performance.Hardware.Header" xml:space="preserve">
+    <value>CPU and graphics card</value>
+  </data>
+  <data name="Menu.Performance.Gpu.Title" xml:space="preserve">
+    <value>Graphics card</value>
+  </data>
+  <data name="Menu.Performance.Gpu.Description" xml:space="preserve">
+    <value>Which one Roblox runs on.</value>
+  </data>
+  <data name="Menu.Performance.Gpu.Automatic" xml:space="preserve">
+    <value>Let Windows decide</value>
+  </data>
+  <data name="Menu.Performance.Priority.Title" xml:space="preserve">
+    <value>CPU priority</value>
+  </data>
+  <data name="Menu.Performance.Priority.Description" xml:space="preserve">
+    <value>Higher puts Roblox ahead of your other apps when the CPU is busy.</value>
+  </data>
+  <data name="Menu.Performance.Cores.Title" xml:space="preserve">
+    <value>CPU cores</value>
+  </data>
+  <data name="Menu.Performance.Cores.Description" xml:space="preserve">
+    <value>How many Roblox may use. Fewer leaves some free for other apps, like a stream, but can cost FPS.</value>
+  </data>
+  <data name="Menu.Performance.Cores.All" xml:space="preserve">
+    <value>All of them</value>
+  </data>
+  <data name="Menu.Performance.Cores.Count" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Menu.Performance.OneThreadPerCore.Title" xml:space="preserve">
+    <value>One thread per core</value>
+  </data>
+  <data name="Menu.Performance.OneThreadPerCore.Description" xml:space="preserve">
+    <value>Keeps Roblox off the second thread of each core. Can help with stutters on some CPUs, and cost FPS on others.</value>
+  </data>
+  <data name="Enums.RobloxPriority.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Enums.RobloxPriority.AboveNormal" xml:space="preserve">
+    <value>Above normal</value>
+  </data>
+  <data name="Enums.RobloxPriority.High" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Common.Duration.Hours" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="Common.Duration.Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="ContextMenu.Playtime" xml:space="preserve">
+    <value>Playing for {0} ({1} in total)</value>
+  </data>
+  <data name="Menu.PictureFiles" xml:space="preserve">
+    <value>Pictures</value>
+  </data>
+  <data name="Menu.Integrations.Playing" xml:space="preserve">
+    <value>While you play</value>
+  </data>
+  <data name="Menu.Integrations.AutoRejoin.Title" xml:space="preserve">
+    <value>Rejoin after a disconnect</value>
+  </data>
+  <data name="Menu.Integrations.AutoRejoin.Description" xml:space="preserve">
+    <value>Gets you back into the same game if your internet drops or you're kicked for being idle.</value>
+  </data>
+  <data name="Menu.Integrations.Playtime.Title" xml:space="preserve">
+    <value>Playtime</value>
+  </data>
+  <data name="Menu.Integrations.Playtime.Description" xml:space="preserve">
+    <value>Keeps track of how long you play each game. Right-click the X-Client icon by the clock to see it.</value>
+  </data>
+  <data name="Menu.Integrations.Playtime.Summary" xml:space="preserve">
+    <value>{0} in total. Most played: {1}</value>
+  </data>
+  <data name="Menu.Behaviour.CloseCrashHandler.Title" xml:space="preserve">
+    <value>Close Roblox's crash handler</value>
+  </data>
+  <data name="Menu.Behaviour.CloseCrashHandler.Description" xml:space="preserve">
+    <value>Closes the extra process Roblox starts to report crashes. Frees up a bit of memory.</value>
+  </data>
+  <data name="Menu.Appearance.Accent.Title" xml:space="preserve">
+    <value>Your own accent color</value>
+  </data>
+  <data name="Menu.Appearance.Accent.Description" xml:space="preserve">
+    <value>Used for buttons, switches and links.</value>
+  </data>
+  <data name="Menu.Appearance.Accent.Pick" xml:space="preserve">
+    <value>Pick a color</value>
+  </data>
+  <data name="Menu.Appearance.Background.Title" xml:space="preserve">
+    <value>Background picture</value>
+  </data>
+  <data name="Menu.Appearance.Background.Description" xml:space="preserve">
+    <value>Shown behind this window. Use the slider to change how visible it is.</value>
+  </data>
+  <data name="Menu.Appearance.Background.Opacity" xml:space="preserve">
+    <value>How visible the picture is</value>
+  </data>
+  <data name="Menu.Appearance.Background.Choose" xml:space="preserve">
+    <value>Choose</value>
+  </data>
+  <data name="Menu.Appearance.GameTitle.Title" xml:space="preserve">
+    <value>Use the game's name as the title</value>
+  </data>
+  <data name="Menu.Appearance.GameTitle.Description" xml:space="preserve">
+    <value>Shows what you're playing in the title bar and taskbar.</value>
+  </data>
+  <data name="Menu.Appearance.GameIcon.Title" xml:space="preserve">
+    <value>Use the game's icon</value>
+  </data>
+  <data name="Menu.Appearance.GameIcon.Description" xml:space="preserve">
+    <value>Swaps the Roblox icon for the game's while you're in it.</value>
+  </data>
+  <data name="Menu.Mods.Custom" xml:space="preserve">
+    <value>Your own files</value>
+  </data>
+  <data name="Menu.Mods.Custom.Choose" xml:space="preserve">
+    <value>Choose</value>
+  </data>
+  <data name="Menu.Mods.Custom.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Menu.Mods.Custom.Invalid" xml:space="preserve">
+    <value>That isn't a {0} file. Try converting it first.</value>
+  </data>
+  <data name="Menu.Mods.CustomCursor.Title" xml:space="preserve">
+    <value>Custom cursor</value>
+  </data>
+  <data name="Menu.Mods.CustomCursor.Description" xml:space="preserve">
+    <value>Use your own PNG as the mouse cursor.</value>
+  </data>
+  <data name="Menu.Mods.CustomShiftLock.Title" xml:space="preserve">
+    <value>Custom shift lock cursor</value>
+  </data>
+  <data name="Menu.Mods.CustomShiftLock.Description" xml:space="preserve">
+    <value>Use your own PNG for the crosshair in shift lock.</value>
+  </data>
+  <data name="Menu.Mods.CustomDeathSound.Title" xml:space="preserve">
+    <value>Custom death sound</value>
+  </data>
+  <data name="Menu.Mods.CustomDeathSound.Description" xml:space="preserve">
+    <value>Use your own OGG sound for when you die.</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Title" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Description" xml:space="preserve">
+    <value>Switch between sets of flags. Loading one replaces the flags you have now.</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.ConfirmDelete" xml:space="preserve">
+    <value>Delete the profile "{0}"?</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.ConfirmReplace" xml:space="preserve">
+    <value>There's already a profile called "{0}". Replace it?</value>
+  </data>
+  <data name="Menu.FastFlags.Profiles.Failed" xml:space="preserve">
+    <value>That didn't work: {0}</value>
+  </data>
+  <data name="Menu.FastFlags.SaveProfile.Title" xml:space="preserve">
+    <value>Save as a profile</value>
+  </data>
+  <data name="Menu.FastFlags.SaveProfile.Description" xml:space="preserve">
+    <value>Keeps a copy of the flags you have now.</value>
+  </data>
+  <data name="Menu.FastFlags.SaveProfile.Placeholder" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Menu.FastFlags.SaveProfile.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Ignored" xml:space="preserve">
+    <value>Roblox ignores this flag, so it does nothing in games. It can still work in Studio.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.RemoveIgnored" xml:space="preserve">
+    <value>Remove ignored flags ({0})</value>
+  </data>
+  <data name="Menu.FastFlagEditor.RemoveIgnored.Confirm" xml:space="preserve">
+    <value>Roblox ignores {0} of your flags, so they do nothing in games. Only Roblox Studio still uses them. Remove them?</value>
+  </data>
+  <data name="Menu.Servers.Title" xml:space="preserve">
+    <value>Servers</value>
+  </data>
+  <data name="Menu.Servers.Description" xml:space="preserve">
+    <value>Join a server in the region you want. The list comes from rovalra.com.</value>
+  </data>
+  <data name="Menu.Servers.Game.Title" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Menu.Servers.Game.Description" xml:space="preserve">
+    <value>Paste the link of the game.</value>
+  </data>
+  <data name="Menu.Servers.Region.Title" xml:space="preserve">
+    <value>Region</value>
+  </data>
+  <data name="Menu.Servers.Region.Any" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="Menu.Servers.Find" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="Menu.Servers.Join" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="Menu.Servers.Finding" xml:space="preserve">
+    <value>Looking for servers...</value>
+  </data>
+  <data name="Menu.Servers.Found" xml:space="preserve">
+    <value>Newest servers first. If one is full or already closed, try the next one.</value>
+  </data>
+  <data name="Menu.Servers.None" xml:space="preserve">
+    <value>No servers found there. Try another region.</value>
+  </data>
+  <data name="Menu.Servers.Failed" xml:space="preserve">
+    <value>Couldn't get the list. Check your internet and try again.</value>
+  </data>
+  <data name="Menu.Servers.Age" xml:space="preserve">
+    <value>First seen {0} ago</value>
+  </data>
+  <data name="Common.On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Common.Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="AllowedFlags.Group.Quality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="AllowedFlags.Group.World" xml:space="preserve">
+    <value>World</value>
+  </data>
+  <data name="AllowedFlags.Group.Meshes" xml:space="preserve">
+    <value>Mesh detail</value>
+  </data>
+  <data name="AllowedFlags.Group.Renderer" xml:space="preserve">
+    <value>Graphics API</value>
+  </data>
+  <data name="AllowedFlags.DFIntDebugFRMQualityLevelOverride.Title" xml:space="preserve">
+    <value>Graphics quality</value>
+  </data>
+  <data name="AllowedFlags.DFIntDebugFRMQualityLevelOverride.Description" xml:space="preserve">
+    <value>Forces a quality level from 1 to 21. Lower runs faster.</value>
+  </data>
+  <data name="AllowedFlags.FIntDebugForceMSAASamples.Title" xml:space="preserve">
+    <value>Anti-aliasing</value>
+  </data>
+  <data name="AllowedFlags.FIntDebugForceMSAASamples.Description" xml:space="preserve">
+    <value>Smooths jagged edges. Higher looks cleaner but costs FPS.</value>
+  </data>
+  <data name="AllowedFlags.DFFlagDisableDPIScale.Title" xml:space="preserve">
+    <value>Ignore display scaling</value>
+  </data>
+  <data name="AllowedFlags.DFFlagDisableDPIScale.Description" xml:space="preserve">
+    <value>Keeps full quality when Windows is set to make everything bigger.</value>
+  </data>
+  <data name="AllowedFlags.DFFlagTextureQualityOverrideEnabled.Title" xml:space="preserve">
+    <value>Override texture quality</value>
+  </data>
+  <data name="AllowedFlags.DFFlagTextureQualityOverrideEnabled.Description" xml:space="preserve">
+    <value>The texture quality below only works with this on.</value>
+  </data>
+  <data name="AllowedFlags.DFIntTextureQualityOverride.Title" xml:space="preserve">
+    <value>Texture quality</value>
+  </data>
+  <data name="AllowedFlags.DFIntTextureQualityOverride.Description" xml:space="preserve">
+    <value>Lower uses less video memory, but everything looks blurrier.</value>
+  </data>
+  <data name="AllowedFlags.FFlagDebugSkyGray.Title" xml:space="preserve">
+    <value>Gray sky</value>
+  </data>
+  <data name="AllowedFlags.FFlagDebugSkyGray.Description" xml:space="preserve">
+    <value>Replaces the sky with a plain gray one.</value>
+  </data>
+  <data name="AllowedFlags.DFFlagDebugPauseVoxelizer.Title" xml:space="preserve">
+    <value>Freeze lighting</value>
+  </data>
+  <data name="AllowedFlags.DFFlagDebugPauseVoxelizer.Description" xml:space="preserve">
+    <value>Stops Roblox from updating voxel lighting all the time. Lighting can look wrong in some games.</value>
+  </data>
+  <data name="AllowedFlags.FIntFRMMaxGrassDistance.Title" xml:space="preserve">
+    <value>Maximum grass distance</value>
+  </data>
+  <data name="AllowedFlags.FIntFRMMaxGrassDistance.Description" xml:space="preserve">
+    <value>The farthest away that grass is drawn. Set this and the minimum to 0 to remove grass.</value>
+  </data>
+  <data name="AllowedFlags.FIntFRMMinGrassDistance.Title" xml:space="preserve">
+    <value>Minimum grass distance</value>
+  </data>
+  <data name="AllowedFlags.FIntFRMMinGrassDistance.Description" xml:space="preserve">
+    <value>Grass is always drawn up to this far away.</value>
+  </data>
+  <data name="AllowedFlags.FIntGrassMovementReducedMotionFactor.Title" xml:space="preserve">
+    <value>Grass movement</value>
+  </data>
+  <data name="AllowedFlags.FIntGrassMovementReducedMotionFactor.Description" xml:space="preserve">
+    <value>How much grass moves while reduced motion is on in Roblox.</value>
+  </data>
+  <data name="AllowedFlags.DFIntCSGLevelOfDetailSwitchingDistance.Title" xml:space="preserve">
+    <value>Detail distance</value>
+  </data>
+  <data name="AllowedFlags.DFIntCSGLevelOfDetailSwitchingDistance.Description" xml:space="preserve">
+    <value>How far away meshes start to lose detail. Higher keeps them sharp for longer.</value>
+  </data>
+  <data name="AllowedFlags.DFIntCSGLevelOfDetailSwitchingDistanceL12.Title" xml:space="preserve">
+    <value>Detail distance, level 1 to 2</value>
+  </data>
+  <data name="AllowedFlags.DFIntCSGLevelOfDetailSwitchingDistanceL12.Description" xml:space="preserve">
+    <value>How far away they drop from level 1 to level 2.</value>
+  </data>
+  <data name="AllowedFlags.DFIntCSGLevelOfDetailSwitchingDistanceL23.Title" xml:space="preserve">
+    <value>Detail distance, level 2 to 3</value>
+  </data>
+  <data name="AllowedFlags.DFIntCSGLevelOfDetailSwitchingDistanceL23.Description" xml:space="preserve">
+    <value>How far away they drop from level 2 to level 3.</value>
+  </data>
+  <data name="AllowedFlags.DFIntCSGLevelOfDetailSwitchingDistanceL34.Title" xml:space="preserve">
+    <value>Detail distance, level 3 to 4</value>
+  </data>
+  <data name="AllowedFlags.DFIntCSGLevelOfDetailSwitchingDistanceL34.Description" xml:space="preserve">
+    <value>How far away they drop from level 3 to level 4.</value>
+  </data>
+  <data name="AllowedFlags.FFlagDebugGraphicsPreferD3D11.Title" xml:space="preserve">
+    <value>Direct3D 11</value>
+  </data>
+  <data name="AllowedFlags.FFlagDebugGraphicsPreferD3D11.Description" xml:space="preserve">
+    <value>Asks Roblox to draw with Direct3D 11. Turning it on turns off the other two.</value>
+  </data>
+  <data name="AllowedFlags.FFlagDebugGraphicsPreferVulkan.Title" xml:space="preserve">
+    <value>Vulkan</value>
+  </data>
+  <data name="AllowedFlags.FFlagDebugGraphicsPreferVulkan.Description" xml:space="preserve">
+    <value>Asks Roblox to draw with Vulkan. Turning it on turns off the other two.</value>
+  </data>
+  <data name="AllowedFlags.FFlagDebugGraphicsPreferOpenGL.Title" xml:space="preserve">
+    <value>OpenGL</value>
+  </data>
+  <data name="AllowedFlags.FFlagDebugGraphicsPreferOpenGL.Description" xml:space="preserve">
+    <value>Asks Roblox to draw with OpenGL. Turning it on turns off the other two.</value>
+  </data>
+  <data name="AllowedFlags.FFlagHandleAltEnterFullscreenManually.Title" xml:space="preserve">
+    <value>Alt+Enter full screen</value>
+  </data>
+  <data name="AllowedFlags.FFlagHandleAltEnterFullscreenManually.Description" xml:space="preserve">
+    <value>X-Client always keeps this off, so that Alt+Enter gives you exclusive full screen.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Info" xml:space="preserve">
+    <value>Roblox only listens to the allowed flags. It ignores all others, except in Studio.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.LearnMore" xml:space="preserve">
+    <value>Learn more</value>
+  </data>
+  <data name="Menu.FastFlagEditor.AddOrImport" xml:space="preserve">
+    <value>Add or import</value>
+  </data>
+  <data name="Menu.FastFlagEditor.CopyAll" xml:space="preserve">
+    <value>Copy as JSON</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Allowed" xml:space="preserve">
+    <value>Allowed flags ({0})</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Allowed.Summary" xml:space="preserve">
+    <value>{0} of {1} set</value>
+  </data>
+  <data name="Menu.FastFlagEditor.All" xml:space="preserve">
+    <value>All your flags ({0})</value>
+  </data>
+  <data name="Menu.FastFlagEditor.OnlySet" xml:space="preserve">
+    <value>Only show the ones I set</value>
+  </data>
+  <data name="Menu.FastFlagEditor.NothingFound" xml:space="preserve">
+    <value>No flags here.</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Status.Works" xml:space="preserve">
+    <value>Works</value>
+  </data>
+  <data name="Menu.FastFlagEditor.Status.Ignored" xml:space="preserve">
+    <value>Ignored</value>
+  </data>
+  <data name="Menu.FastFlagEditor.ImportIgnored" xml:space="preserve">
+    <value>Roblox ignores {0} of these {1} flags, so they'd do nothing in games. Leave those out?</value>
+  </data>
+  <data name="Menu.Graphics.Title" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="Menu.Graphics.Description" xml:space="preserve">
+    <value>How games look. Lower settings give you more FPS.</value>
+  </data>
+  <data name="Menu.Graphics.FlagsOff" xml:space="preserve">
+    <value>Most of these need FastFlags, which are turned off. Turn them on under FastFlags, on the Options tab.</value>
+  </data>
+  <data name="Menu.Graphics.Quality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="Menu.Graphics.World" xml:space="preserve">
+    <value>World</value>
+  </data>
+  <data name="Menu.Graphics.Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Menu.Graphics.RenderingMode.Description" xml:space="preserve">
+    <value>What Roblox draws games with. Try another one if games crash or stutter.</value>
+  </data>
+  <data name="Menu.RobloxWindow.Title" xml:space="preserve">
+    <value>Roblox window</value>
+  </data>
+  <data name="Menu.RobloxWindow.Description" xml:space="preserve">
+    <value>How Roblox's window opens and looks.</value>
+  </data>
+  <data name="Menu.RobloxWindow.Opening" xml:space="preserve">
+    <value>When it opens</value>
+  </data>
+  <data name="Menu.RobloxWindow.Customize" xml:space="preserve">
+    <value>Customize it</value>
+  </data>
+  <data name="Menu.GBSEditor.Controls" xml:space="preserve">
+    <value>Controls and sound</value>
+  </data>
+  <data name="Menu.GBSEditor.GraphicsQuality.Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Menu.FastFlags.Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Menu.FastFlags.Off" xml:space="preserve">
+    <value>FastFlags are turned off, so nothing here gets applied. Turn them on under Options.</value>
+  </data>
+  <data name="Menu.FastFlags.RemoveAll.Title" xml:space="preserve">
+    <value>Remove all flags</value>
+  </data>
+  <data name="Menu.FastFlags.RemoveAll.Description" xml:space="preserve">
+    <value>Also resets what you changed under Graphics, except for Roblox's own quality slider.</value>
+  </data>
+  <data name="Menu.FastFlags.RemoveAll.Button" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Menu.FastFlags.RemoveAll.Confirm" xml:space="preserve">
+    <value>Remove all of your flags?</value>
+  </data>
+</root>

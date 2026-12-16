@@ -1,0 +1,91 @@
+<ui:UiPage x:Class="XClient.UI.Elements.Settings.Pages.AccountsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:dmodels="clr-namespace:XClient.UI.ViewModels.Settings"
+      xmlns:resources="clr-namespace:XClient.Resources"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance dmodels:AccountsViewModel, IsDesignTimeCreatable=False}"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="AccountsPage"
+      Scrollable="True">
+
+    <ui:UiPage.Resources>
+        <!-- one card, used by both the Main and Alts lists -->
+        <DataTemplate x:Key="AccountCard">
+            <ui:Card Margin="0,0,0,8" Padding="12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Width="40" Height="40">
+                        <Ellipse Fill="{DynamicResource ControlFillColorSecondaryBrush}" />
+                        <!-- shows until the avatar has loaded, and if it can't be -->
+                        <ui:SymbolIcon Symbol="Person24" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        <Image Source="{Binding AvatarUrl, TargetNullValue={x:Null}}" RenderOptions.BitmapScalingMode="HighQuality">
+                            <Image.Clip>
+                                <EllipseGeometry Center="20,20" RadiusX="20" RadiusY="20" />
+                            </Image.Clip>
+                        </Image>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" FontSize="14" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0" Visibility="{Binding CurrentVisibility}">
+                            <Ellipse Width="8" Height="8" Margin="0,1,6,0" VerticalAlignment="Center" Fill="{DynamicResource SystemFillColorSuccessBrush}" />
+                            <TextBlock Text="{x:Static resources:Strings.Menu_Accounts_Current}" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:Button Appearance="Primary" Content="{x:Static resources:Strings.Menu_Accounts_Switch}"
+                                   Command="{Binding SwitchCommand}" IsEnabled="{Binding CanSwitch}" />
+                        <ui:Button Margin="8,0,0,0" Icon="ArrowSwap24" Content="{Binding MoveText}"
+                                   Command="{Binding MoveCommand}" />
+                        <ui:Button Margin="8,0,0,0" Icon="Delete24" ToolTip="{x:Static resources:Strings.Menu_Accounts_Remove}"
+                                   AutomationProperties.Name="{x:Static resources:Strings.Menu_Accounts_Remove}"
+                                   Command="{Binding RemoveCommand}" />
+                    </StackPanel>
+                </Grid>
+            </ui:Card>
+        </DataTemplate>
+    </ui:UiPage.Resources>
+
+    <StackPanel Margin="0,0,14,14">
+        <TextBlock Text="{x:Static resources:Strings.Menu_Accounts_Description}" FontSize="14" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <ui:InfoBar Margin="0,12,0,0" Padding="12,8" IsOpen="True" IsClosable="False" Severity="Warning" Message="{x:Static resources:Strings.Menu_Accounts_LogoutWarning}" />
+
+        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <ui:Button Appearance="Primary" Icon="PersonAdd24" Content="{x:Static resources:Strings.Menu_Accounts_AddAccount}"
+                       Command="{Binding AddAccountCommand}" IsEnabled="{Binding IsIdle}" />
+            <ui:Button Margin="8,0,0,0" Icon="Save24" Content="{x:Static resources:Strings.Menu_Accounts_SaveCurrent}"
+                       Command="{Binding SaveCurrentCommand}" IsEnabled="{Binding IsIdle}" />
+        </StackPanel>
+
+        <TextBlock Margin="0,12,0,0" Text="{Binding Status}" TextWrapping="Wrap" Visibility="{Binding StatusVisibility}" />
+
+        <ui:Card Margin="0,16,0,0" Padding="24,32" Visibility="{Binding EmptyVisibility}">
+            <StackPanel HorizontalAlignment="Center">
+                <ui:SymbolIcon Symbol="People48" FontSize="40" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                <TextBlock Margin="0,12,0,0" Text="{x:Static resources:Strings.Menu_Accounts_Empty_Title}" FontSize="16" FontWeight="Medium" HorizontalAlignment="Center" />
+                <TextBlock Margin="0,4,0,0" Text="{x:Static resources:Strings.Menu_Accounts_Empty}" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </ui:Card>
+
+        <StackPanel Margin="0,16,0,0" Visibility="{Binding AccountsVisibility}">
+            <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Accounts_Main_Title}" FontSize="20" FontWeight="Medium" />
+            <ItemsControl ItemsSource="{Binding Accounts}" ItemTemplate="{StaticResource AccountCard}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,16,0,0" Visibility="{Binding AltsVisibility}">
+            <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Accounts_Alts_Title}" FontSize="20" FontWeight="Medium" />
+            <ItemsControl ItemsSource="{Binding Alts}" ItemTemplate="{StaticResource AccountCard}" />
+        </StackPanel>
+    </StackPanel>
+</ui:UiPage>

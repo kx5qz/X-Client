@@ -1,0 +1,142 @@
+﻿<ui:UiPage x:Class="XClient.UI.Elements.Settings.Pages.PerformancePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:XClient.UI.Elements.Controls"
+      xmlns:resources="clr-namespace:XClient.Resources"
+      mc:Ignorable="d"
+      d:DesignHeight="1080" d:DesignWidth="800"
+      Title="PerformancePage"
+      Scrollable="True">
+    <StackPanel Margin="0,0,14,14">
+        <StackPanel.Resources>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        </StackPanel.Resources>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Performance_Description}" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <controls:OptionControl DataContext="{Binding InGame}"
+            Header="{x:Static resources:Strings.Menu_GPSEditor_FramerateCap_Title}"
+            IsEnabled="{Binding HasFramerateCap, Mode=OneTime}"
+            Description="{x:Static resources:Strings.Menu_GPSEditor_FramerateCap_Description}">
+            <ui:TextBox Padding="10,5,10,5" Width="220" Text="{Binding FramerateCap, Mode=TwoWay}" PreviewTextInput="ValidateUInt32" />
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Performance_Resolution_Header}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Resolution_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Resolution_Description}">
+            <ComboBox Width="220" Padding="10,5,10,5" ItemsSource="{Binding Resolutions, Mode=OneTime}" SelectedItem="{Binding SelectedResolution, Mode=TwoWay}" DisplayMemberPath="Name" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_ResolutionMode_Title}"
+            Description="{Binding ResolutionModeDescription, Mode=OneWay}"
+            IsEnabled="{Binding ResolutionEnabled, Mode=OneWay}">
+            <ComboBox Width="220" Padding="10,5,10,5" ItemsSource="{Binding ResolutionModes, Mode=OneTime}" SelectedItem="{Binding ResolutionMode, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_RestoreWhenUnfocused_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_RestoreWhenUnfocused_Description}"
+            IsEnabled="{Binding RestoreWhenUnfocusedAllowed, Mode=OneWay}">
+            <ui:ToggleSwitch IsChecked="{Binding RestoreWhenUnfocused, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Upscaling_Title}"
+            Description="{Binding UpscalingDescription, Mode=OneWay}"
+            HelpLink="{Binding UpscalingLink, Mode=OneWay}" />
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Performance_Hardware_Header}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Gpu_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Gpu_Description}"
+            Visibility="{Binding HasMultipleGraphicsCards, Converter={StaticResource BoolToVisibility}}">
+            <ComboBox Width="220" Padding="10,5,10,5" ItemsSource="{Binding GraphicsCardOptions, Mode=OneTime}" SelectedItem="{Binding SelectedGraphicsCard, Mode=TwoWay}" DisplayMemberPath="Name" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Priority_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Priority_Description}">
+            <ComboBox Width="220" Padding="10,5,10,5" ItemsSource="{Binding Priorities, Mode=OneTime}" SelectedItem="{Binding Priority, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Cores_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Cores_Description}">
+            <ComboBox Width="220" Padding="10,5,10,5" ItemsSource="{Binding CoreOptions, Mode=OneTime}" SelectedItem="{Binding SelectedCores, Mode=TwoWay}" DisplayMemberPath="Name" />
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_OneThreadPerCore_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_OneThreadPerCore_Description}"
+            Visibility="{Binding HasMultipleThreadsPerCore, Converter={StaticResource BoolToVisibility}}">
+            <ui:ToggleSwitch IsChecked="{Binding OneThreadPerCore, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Performance_Overlay_Header}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_Overlay_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_Overlay_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding OverlayEnabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <StackPanel Visibility="{Binding OverlayEnabled, Converter={StaticResource BoolToVisibility}}">
+            <controls:OptionControl Header="{x:Static resources:Strings.Menu_Performance_OverlayPosition_Title}">
+                <ComboBox Width="220" Padding="10,5,10,5" ItemsSource="{Binding OverlayPositions, Mode=OneTime}" SelectedItem="{Binding OverlayPosition, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Performance_OverlayItems_Title}"
+                Description="{x:Static resources:Strings.Menu_Performance_OverlayItems_Description}">
+                <StackPanel Orientation="Horizontal">
+                    <CheckBox MinWidth="0" Margin="0,0,16,0" Content="FPS" IsChecked="{Binding OverlayFps, Mode=TwoWay}" />
+                    <CheckBox MinWidth="0" Margin="0,0,16,0" Content="CPU" IsChecked="{Binding OverlayCpu, Mode=TwoWay}" />
+                    <CheckBox MinWidth="0" Margin="0,0,16,0" Content="GPU" IsChecked="{Binding OverlayGpu, Mode=TwoWay}" />
+                    <CheckBox MinWidth="0" Content="{x:Static resources:Strings.Overlay_Cores}" IsChecked="{Binding OverlayCores, Mode=TwoWay}" />
+                </StackPanel>
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Performance_FpsAccess_Title}"
+                Description="{Binding FpsAccessDescription, Mode=OneWay}"
+                Visibility="{Binding NeedsFpsAccess, Converter={StaticResource BoolToVisibility}}">
+                <ui:Button Icon="Shield24" Content="{x:Static resources:Strings.Menu_Performance_FpsAccess_Button}" Command="{Binding RequestFpsAccessCommand}" Visibility="{Binding CanRequestFpsAccess, Converter={StaticResource BoolToVisibility}}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Performance_CpuTemperature_Title}"
+                Description="{Binding CpuTemperatureDescription, Mode=OneWay}" />
+        </StackPanel>
+
+        <controls:OptionControl DataContext="{Binding InGame}"
+            Header="{x:Static resources:Strings.Menu_GBSEditor_PerformanceStats_Title}"
+            Description="{x:Static resources:Strings.Menu_GBSEditor_PerformanceStats_Description}"
+            IsEnabled="{Binding HasPerformanceStats, Mode=OneTime}">
+            <ui:ToggleSwitch IsChecked="{Binding PerformanceStats, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <TextBlock Margin="0,16,0,0" Text="{x:Static resources:Strings.Menu_Performance_SeeAlso}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+    </StackPanel>
+</ui:UiPage>
