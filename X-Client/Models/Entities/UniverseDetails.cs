@@ -1,23 +1,36 @@
-﻿using XClient.RobloxInterfaces;
+﻿using System.Collections.Concurrent;
+
+using XClient.RobloxInterfaces;
 
 namespace XClient.Models.Entities
 {
     public class UniverseDetails
     {
-        private static List<UniverseDetails> _cache { get; set; } = new();
+        private static readonly ConcurrentDictionary<long, UniverseDetails> _cache = new();
+
+        private static readonly ConcurrentDictionary<long, Task> _fetches = new();
 
         public GameDetailResponse Data { get; set; } = null!;
 
         public ThumbnailResponse Thumbnail { get; set; } = null!;
 
-        public static UniverseDetails? LoadFromCache(long id)
+        public static UniverseDetails? LoadFromCache(long id) => _cache.GetValueOrDefault(id);
+
+        public static async Task<UniverseDetails> Get(long id)
         {
-            var cacheQuery = _cache.Where(x => x.Data?.Id == id);
+            if (LoadFromCache(id) is UniverseDetails known)
+                return known;
 
-            if (cacheQuery.Any())
-                return cacheQuery.First();
+            try
+            {
+                await _fetches.GetOrAdd(id, x => FetchSingle(x));
+            }
+            finally
+            {
+                _fetches.TryRemove(id, out _);
+            }
 
-            return null;
+            return _cache[id];
         }
 
         public static Task FetchSingle(long id, ThumbnailResolution thumbnailResolution = ThumbnailResolution.Res128) => FetchBulk(id.ToString(), thumbnailResolution);
@@ -46,11 +59,11 @@ namespace XClient.Models.Entities
             {
                 long id = long.Parse(strId);
 
-                _cache.Add(new UniverseDetails
+                _cache[id] = new UniverseDetails
                 {
                     Data = gameDetailResponse.Data.Where(x => x.Id == id).First(),
                     Thumbnail = universeThumbnailResponse.Data.Where(x => x.TargetId == id).First(),
-                });
+                };
             }
         }
 

@@ -63,7 +63,16 @@ namespace XClient.UI.ViewModels.Settings
                 if (task.Changed)
                 {
                     App.Logger.WriteLine(LOG_IDENT, $"Executing pending task '{task}'");
-                    task.Execute();
+
+                    try
+                    {
+                        task.Execute();
+                    }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                    {
+                        App.Logger.WriteException(LOG_IDENT, ex);
+                        Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Warning);
+                    }
                 }
             }
 

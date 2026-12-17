@@ -540,6 +540,12 @@
             }
         }
         
+        public static string Common_ClipboardBusy {
+            get {
+                return ResourceManager.GetString("Common.ClipboardBusy", resourceCulture);
+            }
+        }
+        
         public static string Common_FastFlags {
             get {
                 return ResourceManager.GetString("Common_FastFlags", resourceCulture);
@@ -1053,6 +1059,12 @@
         public static string ContextMenu_ServerInformation_Uptime {
             get {
                 return ResourceManager.GetString("ContextMenu.ServerInformation.Uptime", resourceCulture);
+            }
+        }
+        
+        public static string ContextMenu_ShowOverlay {
+            get {
+                return ResourceManager.GetString("ContextMenu.ShowOverlay", resourceCulture);
             }
         }
         
@@ -1845,6 +1857,30 @@
         public static string Enums_OverlayPosition_TopRight {
             get {
                 return ResourceManager.GetString("Enums.OverlayPosition.TopRight", resourceCulture);
+            }
+        }
+        
+        public static string Enums_OverlaySize_ExtraLarge {
+            get {
+                return ResourceManager.GetString("Enums.OverlaySize.ExtraLarge", resourceCulture);
+            }
+        }
+        
+        public static string Enums_OverlaySize_Large {
+            get {
+                return ResourceManager.GetString("Enums.OverlaySize.Large", resourceCulture);
+            }
+        }
+        
+        public static string Enums_OverlaySize_Normal {
+            get {
+                return ResourceManager.GetString("Enums.OverlaySize.Normal", resourceCulture);
+            }
+        }
+        
+        public static string Enums_OverlaySize_Small {
+            get {
+                return ResourceManager.GetString("Enums.OverlaySize.Small", resourceCulture);
             }
         }
         
@@ -3840,6 +3876,84 @@
             }
         }
         
+        public static string Menu_Graphics_FpsLimit_Description {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.FpsLimit.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_FpsLimit_Raise {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.FpsLimit.Raise", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_FpsLimit_Title {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.FpsLimit.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Balanced_Description {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Balanced.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Balanced_Title {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Balanced.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Best_Description {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Best.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Best_Title {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Best.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Custom_Description {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Custom.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Default_Description {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Default.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Default_Title {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Default.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Fast_Description {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Fast.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Fast_Title {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Fast.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Graphics_Presets_Header {
+            get {
+                return ResourceManager.GetString("Menu.Graphics.Presets.Header", resourceCulture);
+            }
+        }
+        
         public static string Menu_Graphics_Quality {
             get {
                 return ResourceManager.GetString("Menu.Graphics.Quality", resourceCulture);
@@ -4434,6 +4548,72 @@
             }
         }
         
+        public static string Menu_Performance_History_Change {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.Change", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_Clear {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.Clear", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_ClearConfirm {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.ClearConfirm", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_Description {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_Empty {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.Empty", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_Fps {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.Fps", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_Header {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.Header", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_OnePercentLow {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.OnePercentLow", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_PointOnePercentLow {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.PointOnePercentLow", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_Title {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_History_UnknownGame {
+            get {
+                return ResourceManager.GetString("Menu.Performance.History.UnknownGame", resourceCulture);
+            }
+        }
+        
         public static string Menu_Performance_OneThreadPerCore_Description {
             get {
                 return ResourceManager.GetString("Menu.Performance.OneThreadPerCore.Description", resourceCulture);
@@ -4476,9 +4656,39 @@
             }
         }
         
+        public static string Menu_Performance_OverlayOpacity_Description {
+            get {
+                return ResourceManager.GetString("Menu.Performance.OverlayOpacity.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_OverlayOpacity_Title {
+            get {
+                return ResourceManager.GetString("Menu.Performance.OverlayOpacity.Title", resourceCulture);
+            }
+        }
+        
         public static string Menu_Performance_OverlayPosition_Title {
             get {
                 return ResourceManager.GetString("Menu.Performance.OverlayPosition.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_OverlayShortcut_Description {
+            get {
+                return ResourceManager.GetString("Menu.Performance.OverlayShortcut.Description", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_OverlayShortcut_Title {
+            get {
+                return ResourceManager.GetString("Menu.Performance.OverlayShortcut.Title", resourceCulture);
+            }
+        }
+        
+        public static string Menu_Performance_OverlaySize_Title {
+            get {
+                return ResourceManager.GetString("Menu.Performance.OverlaySize.Title", resourceCulture);
             }
         }
         
@@ -4875,6 +5085,24 @@
         public static string Overlay_Cores {
             get {
                 return ResourceManager.GetString("Overlay.Cores", resourceCulture);
+            }
+        }
+        
+        public static string Overlay_FrameTime {
+            get {
+                return ResourceManager.GetString("Overlay.FrameTime", resourceCulture);
+            }
+        }
+        
+        public static string Overlay_OnePercentLow {
+            get {
+                return ResourceManager.GetString("Overlay.OnePercentLow", resourceCulture);
+            }
+        }
+        
+        public static string Overlay_SlowestFrame {
+            get {
+                return ResourceManager.GetString("Overlay.SlowestFrame", resourceCulture);
             }
         }
         

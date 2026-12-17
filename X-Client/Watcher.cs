@@ -1,4 +1,9 @@
-﻿using XClient.AppData;
+﻿using Microsoft.Win32.SafeHandles;
+
+using Windows.Win32;
+using Windows.Win32.System.Threading;
+
+using XClient.AppData;
 using XClient.Integrations;
 using XClient.Integrations.Overlay;
 
@@ -70,10 +75,9 @@ namespace XClient
             if (ResolutionManager.IsConfigured && _watcherData.Handle != 0)
                 ResolutionManager = new(_watcherData.Handle, _watcherData.ProcessId);
 
-            if (App.Settings.Prop.ShowOverlay)
-                StatsOverlay = new(_watcherData.ProcessId);
-
             ActivityWatcher = new(_watcherData.LogFile) { PrivateServer = _watcherData.PrivateServer };
+
+            StatsOverlay = new(_watcherData.ProcessId, new PerformanceRecorder(ActivityWatcher));
 
             if (App.Settings.Prop.TrackPlaytime)
                 PlaytimeTracker = new(ActivityWatcher);
@@ -210,6 +214,32 @@ namespace XClient
             }
         }
 
+        private static async Task WaitForExit(int processId)
+        {
+            const string LOG_IDENT = "Watcher::WaitForExit";
+
+            using SafeFileHandle process = PInvoke.OpenProcess_SafeHandle(PROCESS_ACCESS_RIGHTS.PROCESS_SYNCHRONIZE, false, (uint)processId);
+
+            if (process.IsInvalid)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Can't wait for Roblox directly, checking for it every second instead");
+
+                while (Utilities.GetProcessesSafe().Any(x => x.Id == processId))
+                    await Task.Delay(1000);
+
+                return;
+            }
+
+            using var exited = new ManualResetEvent(false);
+            exited.SafeWaitHandle = new SafeWaitHandle(process.DangerousGetHandle(), false);
+
+            var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var registration = ThreadPool.RegisterWaitForSingleObject(exited, (_, _) => completion.TrySetResult(), null, Timeout.Infinite, true);
+
+            await completion.Task;
+            registration.Unregister(null);
+        }
+
         public async Task Run()
         {
             if (!_lock.IsAcquired || _watcherData is null)
@@ -223,8 +253,7 @@ namespace XClient
             if (App.Settings.Prop.CloseCrashHandler)
                 _ = CloseCrashHandler();
 
-            while (Utilities.GetProcessesSafe().Any(x => x.Id == _watcherData.ProcessId))
-                await Task.Delay(1000);
+            await WaitForExit(_watcherData.ProcessId);
 
             StatsOverlay?.Dispose();
             ResolutionManager?.Dispose();

@@ -16,11 +16,86 @@
     <StackPanel Margin="0,0,14,14">
         <StackPanel.Resources>
             <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+            <Style x:Key="PresetCardStyle" TargetType="RadioButton">
+                <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid>
+                                <Border Padding="14,12" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}">
+                                    <ContentPresenter />
+                                </Border>
+                                <Border x:Name="Selection" Visibility="Collapsed" BorderThickness="2" CornerRadius="{DynamicResource ControlCornerRadius}">
+                                    <Border.BorderBrush>
+                                        <SolidColorBrush Color="{DynamicResource SystemAccentColorSecondary}" />
+                                    </Border.BorderBrush>
+                                    <ui:SymbolIcon Margin="0,10,10,0" HorizontalAlignment="Right" VerticalAlignment="Top" Symbol="CheckmarkCircle24" Filled="True" FontSize="18">
+                                        <ui:SymbolIcon.Foreground>
+                                            <SolidColorBrush Color="{DynamicResource SystemAccentColorSecondary}" />
+                                        </ui:SymbolIcon.Foreground>
+                                    </ui:SymbolIcon>
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Selection" Property="Visibility" Value="Visible" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </StackPanel.Resources>
 
         <TextBlock Margin="0,0,0,8" Text="{x:Static resources:Strings.Menu_Graphics_Description}" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 
         <ui:InfoBar Padding="8" Style="{StaticResource HyperlinkInfoBarStyle}" Title="{x:Static resources:Strings.Common_NotAvailable}" Message="{x:Static resources:Strings.Menu_Graphics_FlagsOff}" Severity="Warning" IsOpen="True" IsClosable="False" Visibility="{Binding FlagsOff, Mode=OneTime, Converter={StaticResource BoolToVisibility}}" />
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Graphics_Presets_Header}" FontSize="20" FontWeight="Medium" Margin="0,8,0,0" />
+        <ItemsControl Margin="-4,8,-4,0" Focusable="False" ItemsSource="{Binding Presets, Mode=OneTime}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <RadioButton Margin="4,0" Style="{StaticResource PresetCardStyle}" IsChecked="{Binding IsSelected, Mode=TwoWay}" AutomationProperties.Name="{Binding Preset.Name, Mode=OneTime}" AutomationProperties.HelpText="{Binding Preset.Description, Mode=OneTime}">
+                        <StackPanel>
+                            <ui:SymbolIcon HorizontalAlignment="Left" FontSize="24" Symbol="{Binding Preset.Icon, Mode=OneTime}" />
+                            <TextBlock Margin="0,8,0,0" FontSize="14" FontWeight="Medium" Text="{Binding Preset.Name, Mode=OneTime}" TextWrapping="Wrap" />
+                            <TextBlock Margin="0,2,0,0" FontSize="12" Text="{Binding Preset.Description, Mode=OneTime}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                        </StackPanel>
+                    </RadioButton>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <ui:Card Margin="0,8,0,0" DataContext="{Binding InGame}" Visibility="{Binding CanRaiseFramerateCap, Converter={StaticResource BoolToVisibility}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Margin="0,0,14,0" VerticalAlignment="Center" FontSize="24" Symbol="TopSpeed24" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock FontSize="14" Text="{Binding FramerateCapTitle}" TextWrapping="Wrap" />
+                    <TextBlock Margin="0,2,0,0" FontSize="12" Text="{Binding FramerateCapDescription}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+                <ui:Button Grid.Column="2" Margin="16,0,0,0" VerticalAlignment="Center" Appearance="Primary" Content="{Binding RaiseFramerateCapText}" Command="{Binding RaiseFramerateCapCommand}" />
+            </Grid>
+        </ui:Card>
+
         <TextBlock Text="{x:Static resources:Strings.Menu_Graphics_Quality}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
         <controls:OptionControl DataContext="{Binding InGame}" IsEnabled="{Binding HasGraphicsQuality, Mode=OneTime}" Header="{x:Static resources:Strings.Menu_GBSEditor_GraphicsQuality_Title}" Description="{x:Static resources:Strings.Menu_GBSEditor_GraphicsQuality_Description}">
             <Grid Width="256">
@@ -84,7 +159,7 @@
 
 <controls:OptionControl 
     Header="{x:Static resources:Strings.Menu_FastFlags_Presets_MSAA_Title}">
-            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding MSAALevels.Keys, Mode=OneTime}" Text="{Binding SelectedMSAALevel, Mode=TwoWay}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding MSAALevels.Keys, Mode=OneTime}" SelectedItem="{Binding SelectedMSAALevel, Mode=TwoWay}">
                 <ComboBox.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
@@ -156,7 +231,7 @@
         <controls:OptionControl 
             Header="{x:Static resources:Strings.Menu_FastFlags_Presets_RenderingMode_Title}"
             Description="{x:Static resources:Strings.Menu_Graphics_RenderingMode_Description}">
-            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding RenderingModes.Keys, Mode=OneTime}" Text="{Binding SelectedRenderingMode, Mode=TwoWay}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding RenderingModes.Keys, Mode=OneTime}" SelectedItem="{Binding SelectedRenderingMode, Mode=TwoWay}">
                 <ComboBox.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />

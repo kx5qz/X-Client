@@ -11,7 +11,7 @@ namespace XClient.Integrations.Overlay
     {
         private const string LOG_IDENT_CLASS = "FrameCounter";
 
-        private const string SessionName = "X-Client frame counter";
+        private const string SessionName = $"{App.ProjectName} frame counter";
 
         private const string PerformanceLogUsersSid = "S-1-5-32-559";
 
@@ -26,8 +26,8 @@ namespace XClient.Integrations.Overlay
 
         private readonly uint _processId;
 
-        private readonly FrameRate _dxgiFrames = new();
-        private readonly FrameRate _kernelFrames = new();
+        private readonly FrameTimes _dxgiFrames = new();
+        private readonly FrameTimes _kernelFrames = new();
 
         [UnmanagedFunctionPointer(CallingConvention.StdCall)]
         private unsafe delegate void EventCallback(EVENT_RECORD* record);
@@ -91,18 +91,38 @@ namespace XClient.Integrations.Overlay
             }
         }
 
-        public double? GetFps()
-        {
-            DateTime now = DateTime.UtcNow;
+        private FrameTimes Frames => _dxgiFrames.IsActive(DateTime.UtcNow) ? _dxgiFrames : _kernelFrames;
 
-            return _dxgiFrames.Get(now) ?? _kernelFrames.Get(now);
+        public FrameReading? Read() => Frames.Read(DateTime.UtcNow);
+
+        public void Restart()
+        {
+            var now = DateTime.UtcNow;
+
+            _dxgiFrames.Restart(now);
+            _kernelFrames.Restart(now);
+        }
+
+        public IReadOnlyList<double> Take()
+        {
+            var frames = Frames;
+
+            (frames == _dxgiFrames ? _kernelFrames : _dxgiFrames).Take();
+
+            return frames.Take();
+        }
+
+        public void Flush()
+        {
+            if (_running)
+                ControlSession(_session, EVENT_TRACE_CONTROL.EVENT_TRACE_CONTROL_FLUSH);
         }
 
         public unsafe bool Start()
         {
             const string LOG_IDENT = $"{LOG_IDENT_CLASS}::Start";
 
-            StopSession(default);
+            ControlSession(default, EVENT_TRACE_CONTROL.EVENT_TRACE_CONTROL_STOP);
 
             byte[] buffer = NewProperties();
 
@@ -240,13 +260,13 @@ namespace XClient.Integrations.Overlay
             return buffer;
         }
 
-        private static unsafe void StopSession(CONTROLTRACE_HANDLE session)
+        private static unsafe void ControlSession(CONTROLTRACE_HANDLE session, EVENT_TRACE_CONTROL action)
         {
             byte[] buffer = NewProperties();
 
             fixed (byte* bytes = buffer)
             fixed (char* name = SessionName)
-                PInvoke.ControlTrace(session, name, (EVENT_TRACE_PROPERTIES*)bytes, EVENT_TRACE_CONTROL.EVENT_TRACE_CONTROL_STOP);
+                PInvoke.ControlTrace(session, name, (EVENT_TRACE_PROPERTIES*)bytes, action);
         }
 
         public void Dispose()
@@ -255,7 +275,7 @@ namespace XClient.Integrations.Overlay
                 return;
 
             _running = false;
-            StopSession(_session);
+            ControlSession(_session, EVENT_TRACE_CONTROL.EVENT_TRACE_CONTROL_STOP);
 
             if (_trace != InvalidTrace)
                 CloseTrace(_trace);
@@ -278,41 +298,5 @@ namespace XClient.Integrations.Overlay
 
         [DllImport("advapi32.dll")]
         private static extern uint CloseTrace(ulong trace);
-    }
-
-    public class FrameRate
-    {
-        private static readonly TimeSpan Window = TimeSpan.FromSeconds(1);
-        private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(3);
-
-        private readonly Queue<DateTime> _frames = new();
-        private DateTime _last;
-
-        public void Add(DateTime time)
-        {
-            lock (_frames)
-            {
-                if (time > _last)
-                    _last = time;
-
-                _frames.Enqueue(time);
-
-                while (_last - _frames.Peek() > Window)
-                    _frames.Dequeue();
-            }
-        }
-
-        public double? Get(DateTime now)
-        {
-            lock (_frames)
-            {
-                if (_frames.Count < 2 || now - _last > Timeout)
-                    return null;
-
-                double seconds = (_last - _frames.Min()).TotalSeconds;
-
-                return seconds > 0 ? (_frames.Count - 1) / seconds : null;
-            }
-        }
     }
 }

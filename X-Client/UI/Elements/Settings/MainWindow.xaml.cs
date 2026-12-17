@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -25,7 +26,7 @@ namespace XClient.UI.Elements.Settings
     {
         private Models.Persistable.WindowState _state => App.State.Prop.SettingsWindow;
 
-        private List<SearchBarItem>? _searchIndex;
+        private Task<List<SearchBarItem>>? _searchIndex;
 
         public MainWindow(bool showAlreadyRunningWarning)
         {
@@ -52,6 +53,9 @@ namespace XClient.UI.Elements.Settings
             string? lastPageName = App.State.Prop.LastPage;
             Type? lastPage = lastPageName is null ? null : Type.GetType(lastPageName);
 
+            if (lastPage is not null && (lastPage != typeof(GlobalSettingsPage) || App.GlobalSettings.Loaded))
+                RootNavigation.SelectedPageIndex = Math.Max(0, RootNavigation.Items.OfType<NavigationItem>().ToList().FindIndex(x => x.PageType == lastPage));
+
             App.RemoteData.Subscribe((object? sender, EventArgs e) => {
                 RemoteDataBase Data = App.RemoteData.Prop;
 
@@ -63,9 +67,6 @@ namespace XClient.UI.Elements.Settings
                     fastflags.PageType = typeof(FastFlagsDisabled);
             });
 
-            if (lastPage != null)
-                SafeNavigate(lastPage);
-
             RootNavigation.Navigated += OnNavigation!;
 
             void OnNavigation(object? sender, RoutedNavigationEventArgs e)
@@ -74,11 +75,9 @@ namespace XClient.UI.Elements.Settings
 
                 App.State.Prop.LastPage = currentPage?.PageType.FullName!;
             }
-
-            Loaded += async (_, _) => await BuildSearchIndex();
         }
 
-        public void ApplyBackground()
+        public async void ApplyBackground()
         {
             const string LOG_IDENT = "MainWindow::ApplyBackground";
 
@@ -97,14 +96,14 @@ namespace XClient.UI.Elements.Settings
 
             try
             {
-                var image = new BitmapImage();
-                image.BeginInit();
-                image.CacheOption = BitmapCacheOption.OnLoad;
-                image.DecodePixelWidth = 1920;
-                image.UriSource = new Uri(path);
-                image.EndInit();
+                int screenWidth = System.Windows.Forms.Screen.AllScreens.Max(x => x.Bounds.Width);
+                var picture = await Task.Run(() => LoadPicture(path, screenWidth));
 
-                BackgroundPicture.Source = image;
+                if (path != (string?)BackgroundPicture.Tag)
+                    return;
+
+                BackgroundPicture.Source = picture;
+                BackgroundPicture.BeginAnimation(OpacityProperty, new DoubleAnimation(0, BackgroundPicture.Opacity, TimeSpan.FromMilliseconds(250)) { FillBehavior = FillBehavior.Stop });
             }
             catch (Exception ex)
             {
@@ -113,14 +112,29 @@ namespace XClient.UI.Elements.Settings
             }
         }
 
+        private static ImageSource LoadPicture(string path, int maxWidth)
+        {
+            using var stream = File.OpenRead(path);
+
+            int width = BitmapFrame.Create(stream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None).PixelWidth;
+            stream.Position = 0;
+
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.StreamSource = stream;
+
+            if (width > maxWidth)
+                image.DecodePixelWidth = maxWidth;
+
+            image.EndInit();
+            image.Freeze();
+
+            return image;
+        }
+
         public void LoadState()
         {
-            if (_state.Left > SystemParameters.VirtualScreenWidth)
-                _state.Left = 0;
-
-            if (_state.Top > SystemParameters.VirtualScreenHeight)
-                _state.Top = 0;
-
             if (_state.Width > 0)
                 this.Width = _state.Width;
 
@@ -131,7 +145,7 @@ namespace XClient.UI.Elements.Settings
 
             this.Height = Math.Min(this.Height, SystemParameters.WorkArea.Height);
 
-            if (_state.Left > 0 && _state.Top > 0)
+            if (IsOnScreen(_state.Left, _state.Top))
             {
                 this.WindowStartupLocation = WindowStartupLocation.Manual;
                 this.Left = _state.Left;
@@ -139,14 +153,19 @@ namespace XClient.UI.Elements.Settings
             }
         }
 
-        private async void SafeNavigate(Type page)
+        private bool IsOnScreen(double left, double top)
         {
-            await Task.Delay(500);
+            const double margin = 100;
 
-            if (page == typeof(GlobalSettingsPage) && !App.GlobalSettings.Loaded)
-                return;
+            if (left == 0 && top == 0)
+                return false;
 
-            Navigate(page);
+            var screens = new Rect(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop, SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight);
+
+            return left + Width >= screens.Left + margin
+                && left <= screens.Right - margin
+                && top >= screens.Top
+                && top <= screens.Bottom - margin;
         }
 
         private async void ShowAlreadyRunningSnackbar()
@@ -200,7 +219,9 @@ namespace XClient.UI.Elements.Settings
                 App.SoftTerminate();
         }
 
-        private async Task BuildSearchIndex()
+        private Task<List<SearchBarItem>> GetSearchIndex() => _searchIndex ??= BuildSearchIndex();
+
+        private async Task<List<SearchBarItem>> BuildSearchIndex()
         {
             const string LOG_IDENT = "MainWindow::BuildSearchIndex";
 
@@ -234,7 +255,7 @@ namespace XClient.UI.Elements.Settings
                 }
             }
 
-            _searchIndex = index;
+            return index;
         }
 
         private static IEnumerable<T> FindLogicalChildren<T>(DependencyObject depObj) where T : DependencyObject
@@ -263,18 +284,35 @@ namespace XClient.UI.Elements.Settings
         {
             query = query?.Trim();
 
-            if (_searchIndex is null || string.IsNullOrEmpty(query))
+            if (_searchIndex is not { IsCompletedSuccessfully: true } || string.IsNullOrEmpty(query))
                 return new();
 
-            return _searchIndex
+            return _searchIndex.Result
                 .Where(x => x.DisplayName.Contains(query, StringComparison.CurrentCultureIgnoreCase))
                 .OrderByDescending(x => x.DisplayName.Equals(query, StringComparison.CurrentCultureIgnoreCase))
                 .ThenByDescending(x => x.DisplayName.StartsWith(query, StringComparison.CurrentCultureIgnoreCase))
                 .ToList();
         }
 
-        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
-            => SearchBox.ItemsSource = Search(SearchBox.Text).Select(x => x.DisplayName).Distinct().ToList();
+        private async void SearchBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            if (_searchIndex is not null)
+                return;
+
+            await GetSearchIndex();
+
+            ShowSuggestions();
+        }
+
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) => ShowSuggestions();
+
+        private void ShowSuggestions()
+        {
+            var suggestions = Search(SearchBox.Text).Select(x => x.DisplayName).Distinct().ToList();
+
+            SearchBox.ItemsSource = suggestions;
+            SearchBox.IsSuggestionListOpen = suggestions.Count > 0;
+        }
 
         private void SearchBox_SuggestionChosen(object sender, RoutedEventArgs e) => OpenFirstSearchResult();
 
@@ -290,6 +328,8 @@ namespace XClient.UI.Elements.Settings
 
         private async void OpenFirstSearchResult()
         {
+            await GetSearchIndex();
+
             var result = Search(SearchBox.Text).FirstOrDefault();
 
             if (result is null)

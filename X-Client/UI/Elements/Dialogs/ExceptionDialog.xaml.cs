@@ -50,7 +50,7 @@ namespace XClient.UI.Elements.Dialogs
                 if (App.Logger.Initialized && !String.IsNullOrEmpty(App.Logger.FileLocation))
                     Utilities.ShellExecute(App.Logger.FileLocation);
                 else
-                    Clipboard.SetDataObject(App.Logger.AsDocument);
+                    Utilities.CopyToClipboard(App.Logger.AsDocument);
             };
 
             CloseButton.Click += delegate

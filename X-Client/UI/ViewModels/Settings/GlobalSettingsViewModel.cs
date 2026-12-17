@@ -1,4 +1,8 @@
-﻿using XClient.Enums.GBSPresets;
+﻿using System.Windows.Input;
+
+using CommunityToolkit.Mvvm.Input;
+
+using XClient.Enums.GBSPresets;
 
 namespace XClient.UI.ViewModels.Settings
 {
@@ -30,8 +34,24 @@ namespace XClient.UI.ViewModels.Settings
                     value = -1;
                 
                 App.GlobalSettings.SetPreset("Rendering.FramerateCap", value);
+
+                OnPropertyChanged(nameof(FramerateCap));
+                OnPropertyChanged(nameof(CanRaiseFramerateCap));
+                OnPropertyChanged(nameof(FramerateCapTitle));
             }
         }
+
+        private readonly int _refreshRate = Displays.GetHighestRefreshRate();
+
+        public bool CanRaiseFramerateCap => HasFramerateCap && FramerateCap < _refreshRate;
+
+        public string FramerateCapTitle => string.Format(Strings.Menu_Graphics_FpsLimit_Title, FramerateCap);
+
+        public string FramerateCapDescription => string.Format(Strings.Menu_Graphics_FpsLimit_Description, _refreshRate);
+
+        public string RaiseFramerateCapText => string.Format(Strings.Menu_Graphics_FpsLimit_Raise, _refreshRate);
+
+        public ICommand RaiseFramerateCapCommand => new RelayCommand(() => FramerateCap = _refreshRate);
 
         public string UITransparency
         {

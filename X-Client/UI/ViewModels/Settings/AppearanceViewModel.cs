@@ -364,8 +364,22 @@ namespace XClient.UI.ViewModels.Settings
             if (dialog.ShowDialog() != true)
                 return;
 
-            string themeDir = Path.Combine(Paths.CustomThemes, SelectedCustomTheme);
+            try
+            {
+                ExportCustomTheme(Path.Combine(Paths.CustomThemes, SelectedCustomTheme), dialog.FileName);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger.WriteException("AppearanceViewModel::ExportCustomTheme", ex);
+                Frontend.ShowMessageBox(ex.Message, MessageBoxImage.Error);
+                return;
+            }
 
+            Process.Start("explorer.exe", $"/select,\"{dialog.FileName}\"");
+        }
+
+        internal static void ExportCustomTheme(string themeDir, string fileName)
+        {
             using var memStream = new MemoryStream();
             using var zipStream = new ZipOutputStream(memStream);
 
@@ -373,7 +387,7 @@ namespace XClient.UI.ViewModels.Settings
             {
                 string relativePath = filePath[(themeDir.Length + 1)..];
 
-                var entry = new ZipEntry(relativePath);
+                var entry = new ZipEntry(ZipEntry.CleanName(relativePath));
                 entry.DateTime = DateTime.Now;
 
                 zipStream.PutNextEntry(entry);
@@ -386,10 +400,8 @@ namespace XClient.UI.ViewModels.Settings
             zipStream.Finish();
             memStream.Position = 0;
 
-            using var outputStream = File.OpenWrite(dialog.FileName);
+            using var outputStream = File.Create(fileName);
             memStream.CopyTo(outputStream);
-
-            Process.Start("explorer.exe", $"/select,\"{dialog.FileName}\"");
         }
 
         private void PopulateCustomThemes()

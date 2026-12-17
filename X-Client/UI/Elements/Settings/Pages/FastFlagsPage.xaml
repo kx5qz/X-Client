@@ -58,7 +58,7 @@
 
                     <TextBlock Grid.Row="1" Margin="0,24,0,0" HorizontalAlignment="Center" Text="{x:Static resources:Strings.Menu_FastFlagEditor_NothingFound}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Visibility="{Binding NothingFound, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
 
-                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <ui:DynamicScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
                         <ItemsControl Margin="0,0,16,12" ItemsSource="{Binding Sections}" Focusable="False">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -108,7 +108,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </ScrollViewer>
+                    </ui:DynamicScrollViewer>
                 </Grid>
             </TabItem>
 
@@ -205,7 +205,7 @@
             </TabItem>
 
             <TabItem x:Name="OptionsTab" Header="{x:Static resources:Strings.Menu_FastFlags_Options}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                <ui:DynamicScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                     <StackPanel Margin="12,4,16,12">
                     <controls:OptionControl 
                         Header="{x:Static resources:Strings.Menu_FastFlags_ManagerEnabled_Title}"
@@ -238,7 +238,7 @@
                         <ui:Button Icon="Delete24" Content="{x:Static resources:Strings.Menu_FastFlags_RemoveAll_Button}" Command="{Binding RemoveAllCommand}" />
                     </controls:OptionControl>
                     </StackPanel>
-                </ScrollViewer>
+                </ui:DynamicScrollViewer>
             </TabItem>
         </TabControl>
     </Grid>

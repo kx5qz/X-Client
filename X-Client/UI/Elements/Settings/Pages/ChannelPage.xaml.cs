@@ -21,8 +21,12 @@ namespace XClient.UI.Elements.Settings.Pages
     {
         public ChannelPage()
         {
-            DataContext = new ChannelViewModel();
+            var viewModel = new ChannelViewModel();
+
+            DataContext = viewModel;
             InitializeComponent();
+
+            Loaded += (_, _) => viewModel.Load();
         }
 
         private void ToggleSwitch_Checked(object sender, RoutedEventArgs e)

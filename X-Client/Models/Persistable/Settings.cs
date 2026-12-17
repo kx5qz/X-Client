@@ -86,10 +86,16 @@ namespace XClient.Models.Persistable
 
         public bool ShowOverlay { get; set; } = false;
         public OverlayPosition OverlayPosition { get; set; } = OverlayPosition.BottomLeft;
+        public OverlaySize OverlaySize { get; set; } = OverlaySize.Normal;
+        public int OverlayOpacity { get; set; } = 70;
+        public bool OverlayShortcut { get; set; } = true;
         public bool OverlayShowFps { get; set; } = true;
+        public bool OverlayShowLows { get; set; } = true;
+        public bool OverlayShowFrameTime { get; set; } = true;
         public bool OverlayShowCpu { get; set; } = true;
         public bool OverlayShowGpu { get; set; } = true;
         public bool OverlayShowCores { get; set; } = true;
+        public bool RecordPerformance { get; set; } = true;
 
         public bool UseDisableAppPatch { get; set; } = false;
     }

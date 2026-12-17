@@ -12,8 +12,6 @@
              d:DataContext="{d:DesignInstance dmodels:MainWindowViewModel, IsDesignTimeCreatable=True}"
              Title="{x:Static resources:Strings.Menu_Title}"
              MinWidth="1000"
-             WindowStyle="None"
-             AllowsTransparency="True"
              Background="{ui:ThemeResource ApplicationBackgroundBrush}"
              ExtendsContentIntoTitleBar="True"
              WindowBackdropType="Mica"
@@ -53,7 +51,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <ui:AutoSuggestBox x:Name="SearchBox" Grid.Row="0" Grid.Column="0" PlaceholderText="{x:Static resources:Strings.Menu_Search}" ToolTip="Ctrl+F" Margin="0,0,12,8" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" PreviewKeyDown="SearchBox_PreviewKeyDown" Width="250"/>
+            <ui:AutoSuggestBox x:Name="SearchBox" Grid.Row="0" Grid.Column="0" PlaceholderText="{x:Static resources:Strings.Menu_Search}" ToolTip="Ctrl+F" Margin="0,0,12,8" GotKeyboardFocus="SearchBox_GotKeyboardFocus" TextChanged="SearchBox_TextChanged" SuggestionChosen="SearchBox_SuggestionChosen" PreviewKeyDown="SearchBox_PreviewKeyDown" Width="250"/>
             <ui:NavigationFluent x:Name="RootNavigation" Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" Frame="{Binding ElementName=RootFrame}" SelectedPageIndex="0">
                 <ui:NavigationFluent.Resources>
                     <!--  closer together than usual, so that all of them fit  -->

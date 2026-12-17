@@ -137,7 +137,7 @@ namespace XClient
                 if (pair.Value == "None")
                     continue;
 
-                if (GetPreset($"{prefix}.{pair.Value}") == value)
+                if (String.Equals(GetPreset($"{prefix}.{pair.Value}"), value, StringComparison.OrdinalIgnoreCase))
                     return pair.Key;
             }
 

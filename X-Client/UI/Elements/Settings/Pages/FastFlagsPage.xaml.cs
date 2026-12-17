@@ -129,6 +129,9 @@ namespace XClient.UI.Elements.Settings.Pages
 
         private void AddSingle(string name, string value)
         {
+            if (name.Length == 0)
+                return;
+
             FastFlag? entry;
 
             if (App.FastFlags.GetValue(name) is null)
@@ -368,8 +371,9 @@ namespace XClient.UI.Elements.Settings.Pages
         private void ExportJSONButton_Click(object sender, RoutedEventArgs e)
         {
             string json = JsonSerializer.Serialize(App.FastFlags.Prop, new JsonSerializerOptions { WriteIndented = true });
-            Clipboard.SetDataObject(json);
-            Frontend.ShowMessageBox(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard, MessageBoxImage.Information);
+
+            if (Utilities.CopyToClipboard(json))
+                Frontend.ShowMessageBox(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard, MessageBoxImage.Information);
         }
 
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)

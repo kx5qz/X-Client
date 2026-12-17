@@ -48,15 +48,12 @@ namespace XClient.UI.ViewModels.ContextMenu
         public void QueryServerUptime()
         {
             DateTime? serverTime = _activityWatcher.Data.StartTime;
-            TimeSpan _serverUptime = TimeSpan.Zero;
-            if (serverTime is not null)
-                _serverUptime = DateTime.UtcNow - serverTime.Value;
 
-            ServerUptime = Time.FormatTimeSpan(_serverUptime);
+            ServerUptime = serverTime is null ? Strings.Common_NotAvailable : Time.FormatTimeSpan(DateTime.UtcNow - serverTime.Value);
 
             OnPropertyChanged(nameof(ServerUptime));
         }
 
-        private void CopyInstanceId() => Clipboard.SetDataObject(InstanceId);
+        private void CopyInstanceId() => Utilities.CopyToClipboard(InstanceId);
     }
 }

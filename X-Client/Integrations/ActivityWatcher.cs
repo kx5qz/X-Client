@@ -66,7 +66,22 @@
         {
             const string LOG_IDENT = "ActivityWatcher::Start";
 
-            FileInfo logFileInfo;
+            try
+            {
+                await ReadLog();
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Stopped reading the log file");
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
+        }
+
+        private async Task ReadLog()
+        {
+            const string LOG_IDENT = "ActivityWatcher::ReadLog";
+
+            FileInfo? logFileInfo;
 
             if (String.IsNullOrEmpty(LogLocation))
             {
@@ -83,12 +98,12 @@
                         .GetFiles()
                         .Where(x => x.Name.Contains("Player", StringComparison.OrdinalIgnoreCase) && !x.Name.Contains("CrashHandler", StringComparison.OrdinalIgnoreCase) && x.CreationTime <= DateTime.Now)
                         .OrderByDescending(x => x.CreationTime)
-                        .First();
+                        .FirstOrDefault();
 
-                    if (logFileInfo.CreationTime.AddSeconds(15) > DateTime.Now)
+                    if (logFileInfo is not null && logFileInfo.CreationTime.AddSeconds(15) > DateTime.Now)
                         break;
 
-                    App.Logger.WriteLine(LOG_IDENT, $"Could not find recent enough log file, waiting... (newest is {logFileInfo.Name})");
+                    App.Logger.WriteLine(LOG_IDENT, $"Could not find recent enough log file, waiting... (newest is {logFileInfo?.Name ?? "missing"})");
                     await Task.Delay(1000);
                 }
 
@@ -107,14 +122,45 @@
 
             using var streamReader = new StreamReader(logFileStream);
 
+            var line = new StringBuilder();
+            var buffer = new char[4096];
+
             while (!IsDisposed)
             {
-                string? log = await streamReader.ReadLineAsync();
+                int length = await streamReader.ReadAsync(buffer);
 
-                if (log is null)
+                if (length == 0)
+                {
                     await Task.Delay(1000);
-                else
-                    ReadLogEntry(log);
+                    continue;
+                }
+
+                foreach (char character in buffer.AsMemory(0, length).ToArray())
+                {
+                    if (character != '\n')
+                    {
+                        line.Append(character);
+                        continue;
+                    }
+
+                    TryReadLogEntry(line.ToString().TrimEnd('\r'));
+                    line.Clear();
+                }
+            }
+        }
+
+        private void TryReadLogEntry(string entry)
+        {
+            const string LOG_IDENT = "ActivityWatcher::TryReadLogEntry";
+
+            try
+            {
+                ReadLogEntry(entry);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Failed to handle log entry: {entry}");
+                App.Logger.WriteException(LOG_IDENT, ex);
             }
         }
 
@@ -390,18 +436,16 @@
                 {
                     Match match = Regex.Match(logMessage, GameServerUptimePattern);
 
-                    if (!match.Success && match.Groups.Count == 2)
+                    if (!match.Success || !DateTime.TryParseExact(match.Groups[1].Value, "yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTime startTime))
                     {
                         App.Logger.WriteLine(LOG_IDENT, $"Failed to assert format for server uptime entry");
                         App.Logger.WriteLine(LOG_IDENT, logMessage);
                         return;
                     }
 
-                    string startTime = match.Groups[1].Value;
+                    App.Logger.WriteLine(LOG_IDENT, $"Server started at {startTime:s}");
 
-                    App.Logger.WriteLine(LOG_IDENT, $"Server started at {startTime}");
-
-                    Data.StartTime = DateTime.ParseExact(startTime, "yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+                    Data.StartTime = startTime;
 
                     if (App.Settings.Prop.ShowServerDetails && Data.MachineAddressValid)
                         _ = Data.QueryServerLocation();

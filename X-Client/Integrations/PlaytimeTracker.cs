@@ -73,10 +73,7 @@ namespace XClient.Integrations
         {
             try
             {
-                if (UniverseDetails.LoadFromCache(universeId) is null)
-                    await UniverseDetails.FetchSingle(universeId);
-
-                string name = UniverseDetails.LoadFromCache(universeId)!.Data.Name;
+                string name = (await UniverseDetails.Get(universeId)).Data.Name;
 
                 lock (_lock)
                 {

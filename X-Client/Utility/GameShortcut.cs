@@ -44,11 +44,8 @@ namespace XClient.Utility
 
             UniverseDetails universeData = UniverseDetails.LoadFromCache(universeId)!;
             string gameName = FileName(universeData.Data.Name);
-            string gameIconUrl = universeData.Thumbnail.ImageUrl ?? "";
-            byte[] gameIcon = await App.HttpClient.GetByteArrayAsync(gameIconUrl);
-
             string lnkPath = Path.Combine(Paths.Desktop, $"{gameName}.lnk");
-            string? lnkIcon = SaveIcon(universeId, gameIcon);
+            string? lnkIcon = await SaveIcon(universeId, universeData.Thumbnail.ImageUrl);
 
             if (File.Exists(lnkPath))
                 File.Delete(lnkPath);
@@ -63,12 +60,17 @@ namespace XClient.Utility
             return gameName;
         }
 
-        private static string? SaveIcon(long universeId, byte[] gameIcon)
+        private static async Task<string?> SaveIcon(long universeId, string? url)
         {
             const string LOG_IDENT = "GameShortcut::SaveIcon";
 
+            if (String.IsNullOrEmpty(url))
+                return null;
+
             try
             {
+                byte[] gameIcon = await App.HttpClient.GetByteArrayAsync(url);
+
                 Directory.CreateDirectory(Paths.GameIcons);
 
                 string path = Path.Combine(Paths.GameIcons, $"{universeId}.ico");

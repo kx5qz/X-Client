@@ -41,10 +41,7 @@ namespace XClient.UI.ViewModels.Settings
                 if (dialog.ShowDialog() != true)
                     return;
 
-                string type = dialog.FileName.Substring(dialog.FileName.Length-3, 3).ToLowerInvariant();
-
-                if (!FontHeaders.ContainsKey(type) 
-                    || !FontHeaders.Any(x => File.ReadAllBytes(dialog.FileName).Take(4).SequenceEqual(x.Value)))
+                if (!IsFont(dialog.FileName))
                 {
                     Frontend.ShowMessageBox(Strings.Menu_Mods_Misc_CustomFont_Invalid, MessageBoxImage.Error);
                     return;
@@ -55,6 +52,25 @@ namespace XClient.UI.ViewModels.Settings
 
             OnPropertyChanged(nameof(ChooseCustomFontVisibility));
             OnPropertyChanged(nameof(DeleteCustomFontVisibility));
+        }
+
+        private bool IsFont(string path)
+        {
+            if (!FontHeaders.ContainsKey(Path.GetExtension(path).TrimStart('.').ToLowerInvariant()))
+                return false;
+
+            try
+            {
+                using var stream = File.OpenRead(path);
+                byte[] header = new byte[4];
+
+                return stream.Read(header) == header.Length && FontHeaders.Values.Any(x => x.SequenceEqual(header));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger.WriteException("ModsViewModel::IsFont", ex);
+                return false;
+            }
         }
 
         public ICommand OpenModsFolderCommand => new RelayCommand(OpenModsFolder);

@@ -24,6 +24,8 @@ namespace XClient
         #region Properties
         private const int ProgressBarMaximum = 10000;
 
+        public const int ProgressUpdateInterval = 100;
+
         private const double TaskbarProgressMaximumWpf = 1;
         private const int TaskbarProgressMaximumWinForms = WinFormsDialogBase.TaskbarProgressMaximum;
 
@@ -55,6 +57,9 @@ namespace XClient
         private double _taskbarProgressMaximum;
         private long _totalDownloadedBytes = 0;
         private long _totalPackagedBytes = 0;
+        private long _networkBytes = 0;
+        private long _lastProgressUpdate = 0;
+        private readonly TransferSpeed _downloadSpeed = new();
         private bool _packageExtractionSuccess = true;
 
         private bool _mustUpgrade => App.LaunchSettings.ForceFlag.Active || App.State.Prop.ForceReinstall || String.IsNullOrEmpty(AppData.State.VersionGuid) || !File.Exists(AppData.ExecutablePath);
@@ -121,27 +126,49 @@ namespace XClient
                 Dialog.Message = message;
         }
 
-        private void UpdateProgressBar()
+        private void UpdateProgressBar(bool force = false)
         {
-            if (Dialog is null)
+            if (Dialog is null || _totalPackagedBytes == 0)
                 return;
 
-            SetStatus(string.Format(
-                Strings.Bootstrapper_Status_DownloadingPackages,
-                FileSize.ByteSize(_totalDownloadedBytes),
-                FileSize.ByteSize(_totalPackagedBytes)
-                ));
+            long now = Environment.TickCount64;
+            long last = Interlocked.Read(ref _lastProgressUpdate);
 
-            int progressValue = (int)Math.Floor(_progressIncrement * _totalDownloadedBytes);
+            if (!force && (now - last < ProgressUpdateInterval || Interlocked.CompareExchange(ref _lastProgressUpdate, now, last) != last))
+                return;
+
+            long downloadedBytes = Interlocked.Read(ref _totalDownloadedBytes);
+
+            string status = GetDownloadStatus(downloadedBytes, _totalPackagedBytes);
+
+            double? speed = _downloadSpeed.Update(Interlocked.Read(ref _networkBytes), now);
+
+            if (speed is not null)
+                status += $" ({FileSize.ByteSize((long)speed)}/s)";
+
+            SetStatus(status);
+
+            int progressValue = (int)Math.Floor(_progressIncrement * downloadedBytes);
 
             progressValue = Math.Clamp(progressValue, 0, ProgressBarMaximum);
 
             Dialog.ProgressValue = progressValue;
 
-            double taskbarProgressValue = _taskbarProgressIncrement * _totalDownloadedBytes;
+            double taskbarProgressValue = _taskbarProgressIncrement * downloadedBytes;
             taskbarProgressValue = Math.Clamp(taskbarProgressValue, 0, _taskbarProgressMaximum);
 
             Dialog.TaskbarProgressValue = taskbarProgressValue;
+        }
+
+        private static string GetDownloadStatus(long downloadedBytes, long totalBytes)
+        {
+            string[] downloaded = FileSize.ByteSize(downloadedBytes).Split(' ');
+            string total = FileSize.ByteSize(totalBytes);
+
+            return string.Format(
+                Strings.Bootstrapper_Status_DownloadingPackages,
+                total.EndsWith($" {downloaded[1]}") ? downloaded[0] : string.Join(' ', downloaded),
+                total);
         }
 
         private void HandleConnectionError(Exception exception)
@@ -289,7 +316,8 @@ namespace XClient
             else
                 WindowsRegistry.RegisterPlayer();
 
-            WindowsRegistry.RegisterClientLocation(IsStudioLaunch, _latestVersionDirectory);
+            if (!String.IsNullOrEmpty(_latestVersionDirectory))
+                WindowsRegistry.RegisterClientLocation(IsStudioLaunch, _latestVersionDirectory);
 
             if (_launchMode != LaunchMode.Player)
                 await mutex.ReleaseAsync();
@@ -798,6 +826,20 @@ namespace XClient
                 return false;
             }
 
+            var asset = releaseInfo.Assets?.Find(x => x.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
+
+            if (asset is null)
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"{releaseInfo.TagName} has no executable to download yet");
+                return false;
+            }
+
+            if (asset.IsSameFile(Paths.Process))
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"{releaseInfo.TagName} is already running, its version number is just still {App.Version}");
+                return false;
+            }
+
             if (Dialog is not null)
                 Dialog.CancelEnabled = false;
 
@@ -817,8 +859,6 @@ namespace XClient
 
                 File.Copy(Paths.Process, downloadLocation, true);
 #else
-                var asset = releaseInfo.Assets![0];
-
                 string downloadDirectory = Path.Combine(Paths.TempUpdates, version);
                 string downloadLocation = Path.Combine(downloadDirectory, asset.Name);
 
@@ -826,15 +866,15 @@ namespace XClient
 
                 App.Logger.WriteLine(LOG_IDENT, $"Downloading {releaseInfo.TagName}...");
 
-                if (!File.Exists(downloadLocation))
+                if (!File.Exists(downloadLocation) || !asset.MatchesDigest(downloadLocation))
                 {
-                    using var response = await App.HttpClient.GetAsync(asset.BrowserDownloadUrl);
-                    response.EnsureSuccessStatusCode();
-
                     string partialLocation = downloadLocation + ".part";
 
                     await using (var fileStream = new FileStream(partialLocation, FileMode.Create, FileAccess.Write))
-                        await response.Content.CopyToAsync(fileStream);
+                        await Http.DownloadAsync(asset.BrowserDownloadUrl, fileStream);
+
+                    if (!asset.MatchesDigest(partialLocation))
+                        throw new ChecksumFailedException($"{asset.Name} doesn't match the checksum on GitHub");
 
                     File.Move(partialLocation, downloadLocation, true);
                 }
@@ -1030,17 +1070,24 @@ namespace XClient
 
             var cachedPackageHashes = Directory.GetFiles(Paths.Downloads).Select(x => Path.GetFileName(x));
 
-            int totalSizeRequired = 0;
+            long totalSizeRequired = 0;
 
-            totalSizeRequired += _versionPackageManifest.Where(x => !cachedPackageHashes.Contains(x.Signature)).Sum(x => x.PackedSize);
-            totalSizeRequired += _versionPackageManifest.Sum(x => x.Size);
+            totalSizeRequired += _versionPackageManifest.Where(x => !cachedPackageHashes.Contains(x.Signature)).Sum(x => (long)x.PackedSize);
+            totalSizeRequired += _versionPackageManifest.Sum(x => (long)x.Size);
 
-            if (Filesystem.GetFreeDiskSpace(Paths.Base) < totalSizeRequired)
+            long freeDiskSpace = Filesystem.GetFreeDiskSpace(Paths.Base);
+
+            if (freeDiskSpace != Filesystem.UnknownDiskSpace && freeDiskSpace < totalSizeRequired)
             {
+                App.Logger.WriteLine(LOG_IDENT, $"Not enough space, {totalSizeRequired} bytes are needed but only {freeDiskSpace} are free");
                 Frontend.ShowMessageBox(Strings.Bootstrapper_NotEnoughSpace, MessageBoxImage.Error);
                 App.Terminate(ErrorCode.ERROR_INSTALL_FAILURE);
                 return;
             }
+
+            var ignoredPackages = App.RemoteData.Prop.IgnoredPackages.ToArray();
+
+            var packages = _versionPackageManifest.Where(p => !ignoredPackages.Contains(p.Name)).OrderByDescending(p => p.PackedSize).ToList();
 
             if (Dialog is not null)
             {
@@ -1049,7 +1096,7 @@ namespace XClient
 
                 Dialog.ProgressMaximum = ProgressBarMaximum;
 
-                _totalPackagedBytes = _versionPackageManifest.Sum(package => package.PackedSize);
+                _totalPackagedBytes = packages.Sum(package => (long)package.PackedSize);
                 _progressIncrement = (double)ProgressBarMaximum / _totalPackagedBytes;
 
                 if (Dialog is WinFormsDialogBase)
@@ -1062,28 +1109,58 @@ namespace XClient
 
             var packageTasks = new List<Task>();
 
-            var ignoredPackages = App.RemoteData.Prop.IgnoredPackages.ToArray();
+            using var downloadSemaphore = new SemaphoreSlim(THREAD_LIMIT);
+            using var stopTokenSource = CancellationTokenSource.CreateLinkedTokenSource(_cancelTokenSource.Token);
 
-            var packages = _versionPackageManifest.Where(p => !ignoredPackages.Contains(p.Name)).OrderBy(p => -p.PackedSize);
-
-            SemaphoreSlim downloadSemaphore = new(THREAD_LIMIT);
             foreach (var package in packages)
             {
-                await downloadSemaphore.WaitAsync(_cancelTokenSource.Token);
+                try
+                {
+                    await downloadSemaphore.WaitAsync(stopTokenSource.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
 
+                packageTasks.Add(Task.Run(async () =>
+                {
+                    try
+                    {
+                        await DownloadPackage(package);
 
-                var task = Task.Run(async () => {
-                    await DownloadPackage(package);
-
-                    if (package.Name != "WebView2RuntimeInstaller.zip")
-                        ExtractPackage(package);
-
-                    downloadSemaphore.Release();
-                }, _cancelTokenSource.Token);
-
-                packageTasks.Add(task);
+                        if (!_cancelTokenSource.IsCancellationRequested && package.Name != "WebView2RuntimeInstaller.zip")
+                            ExtractPackage(package);
+                    }
+                    catch
+                    {
+                        stopTokenSource.Cancel();
+                        throw;
+                    }
+                    finally
+                    {
+                        downloadSemaphore.Release();
+                    }
+                }));
             }
-            await Task.WhenAll(packageTasks);
+
+            try
+            {
+                await Task.WhenAll(packageTasks);
+            }
+            catch (Exception ex)
+            {
+                if (_cancelTokenSource.IsCancellationRequested)
+                    return;
+
+                if (!IsDownloadError(ex))
+                    throw;
+
+                HandleDownloadError(ex);
+                return;
+            }
+
+            _totalPackagedBytes = 0;
 
             if (_cancelTokenSource.IsCancellationRequested)
                 return;
@@ -1114,34 +1191,7 @@ namespace XClient
                     }
                     else
                     {
-                        App.Logger.WriteLine(LOG_IDENT, "Installing WebView2 runtime...");
-
-                        var package = _versionPackageManifest.Find(x => x.Name == "WebView2RuntimeInstaller.zip");
-
-                        if (package is null)
-                        {
-                            App.Logger.WriteLine(LOG_IDENT, "Aborted runtime install because package does not exist, has WebView2 been added in this Roblox version yet?");
-                            return;
-                        }
-
-                        string baseDirectory = Path.Combine(_latestVersionDirectory, PackageDirectoryMap[package.Name]);
-
-                        ExtractPackage(package);
-
-                        SetStatus(Strings.Bootstrapper_Status_InstallingWebView2);
-
-                        var startInfo = new ProcessStartInfo()
-                        {
-                            WorkingDirectory = baseDirectory,
-                            FileName = Path.Combine(baseDirectory, "MicrosoftEdgeWebview2Setup.exe"),
-                            Arguments = "/silent /install"
-                        };
-
-                        await Process.Start(startInfo)!.WaitForExitAsync();
-
-                        App.Logger.WriteLine(LOG_IDENT, "Finished installing runtime");
-
-                        Directory.Delete(baseDirectory, true);
+                        await InstallWebView2();
                     }
                 }
             }
@@ -1185,9 +1235,7 @@ namespace XClient
 
             App.Logger.WriteLine(LOG_IDENT, "Registering approximate program size...");
 
-            int distributionSize = _versionPackageManifest.Sum(x => x.Size + x.PackedSize) / 1024;
-
-            AppData.State.Size = distributionSize;
+            AppData.State.Size = (int)(_versionPackageManifest.Sum(x => (long)x.Size + x.PackedSize) / 1024);
 
             int totalSize = App.RobloxState.Prop.Player.Size + App.RobloxState.Prop.Studio.Size;
 
@@ -1206,6 +1254,40 @@ namespace XClient
             App.RobloxState.Save();
 
             _isInstalling = false;
+        }
+
+        private async Task InstallWebView2()
+        {
+            const string LOG_IDENT = "Bootstrapper::InstallWebView2";
+
+            App.Logger.WriteLine(LOG_IDENT, "Installing WebView2 runtime...");
+
+            var package = _versionPackageManifest.Find(x => x.Name == "WebView2RuntimeInstaller.zip");
+
+            if (package is null || !PackageDirectoryMap.TryGetValue(package.Name, out string? packageDirectory))
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Aborted runtime install because this Roblox version doesn't come with it");
+                return;
+            }
+
+            string baseDirectory = Path.Combine(_latestVersionDirectory, packageDirectory);
+
+            ExtractPackage(package);
+
+            SetStatus(Strings.Bootstrapper_Status_InstallingWebView2);
+
+            var startInfo = new ProcessStartInfo()
+            {
+                WorkingDirectory = baseDirectory,
+                FileName = Path.Combine(baseDirectory, "MicrosoftEdgeWebview2Setup.exe"),
+                Arguments = "/silent /install"
+            };
+
+            await Process.Start(startInfo)!.WaitForExitAsync();
+
+            App.Logger.WriteLine(LOG_IDENT, "Finished installing runtime");
+
+            Directory.Delete(baseDirectory, true);
         }
 
         private static void StartBackgroundUpdater()
@@ -1367,7 +1449,11 @@ namespace XClient
                 if (modFolderFiles.Contains(fileLocation))
                     continue;
 
-                var packageMapEntry = PackageDirectoryMap.SingleOrDefault(x => !String.IsNullOrEmpty(x.Value) && fileLocation.StartsWith(x.Value));
+                var packageMapEntry = PackageDirectoryMap
+                    .Where(x => !String.IsNullOrEmpty(x.Value) && fileLocation.StartsWith(x.Value, StringComparison.OrdinalIgnoreCase))
+                    .OrderByDescending(x => x.Value.Length)
+                    .FirstOrDefault();
+
                 string packageName = packageMapEntry.Key;
 
                 if (String.IsNullOrEmpty(packageName))
@@ -1398,11 +1484,23 @@ namespace XClient
 
                 if (package is not null)
                 {
-                    if (_cancelTokenSource.IsCancellationRequested)
-                        return true;
+                    try
+                    {
+                        await DownloadPackage(package);
 
-                    await DownloadPackage(package);
-                    ExtractPackage(package, entry.Value);
+                        if (_cancelTokenSource.IsCancellationRequested)
+                            return true;
+
+                        ExtractPackage(package, entry.Value);
+                    }
+                    catch (Exception ex) when (IsDownloadError(ex))
+                    {
+                        App.Logger.WriteLine(LOG_IDENT, $"Failed to restore files from {package.Name}, trying again at the next launch");
+                        App.Logger.WriteException(LOG_IDENT, ex);
+
+                        modFolderFiles.AddRange(entry.Value.Select(x => PackageDirectoryMap[entry.Key] + x));
+                        success = false;
+                    }
                 }
             }
 
@@ -1424,6 +1522,12 @@ namespace XClient
             return success;
         }
 
+        private void ReportDownloaded(long bytes, bool finished = false)
+        {
+            Interlocked.Add(ref _totalDownloadedBytes, bytes);
+            UpdateProgressBar(finished);
+        }
+
         private async Task DownloadPackage(Package package)
         {
             string LOG_IDENT = $"Bootstrapper::DownloadPackage.{package.Name}";
@@ -1438,79 +1542,46 @@ namespace XClient
 
             if (File.Exists(package.DownloadPath))
             {
-                var file = new FileInfo(package.DownloadPath);
-
                 string calculatedMD5 = MD5Hash.FromFile(package.DownloadPath);
 
-                if (calculatedMD5 != package.Signature)
+                if (calculatedMD5 == package.Signature)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, $"Package is corrupted ({calculatedMD5} != {package.Signature})! Deleting and re-downloading...");
-                    file.Delete();
-                }
-                else
-                {
-                    App.Logger.WriteLine(LOG_IDENT, $"Package is already downloaded, skipping...");
-
-                    _totalDownloadedBytes += package.PackedSize;
-                    UpdateProgressBar();
-
+                    App.Logger.WriteLine(LOG_IDENT, "Package is already downloaded, skipping...");
+                    ReportDownloaded(package.PackedSize, true);
                     return;
                 }
+
+                App.Logger.WriteLine(LOG_IDENT, $"Package is corrupted ({calculatedMD5} != {package.Signature})! Deleting and re-downloading...");
+                File.Delete(package.DownloadPath);
             }
-            else if (File.Exists(robloxPackageLocation))
+
+            if (TryCopyPackage(package, robloxPackageLocation))
             {
-                App.Logger.WriteLine(LOG_IDENT, $"Found existing copy at '{robloxPackageLocation}'! Copying to Downloads folder...");
-                File.Copy(robloxPackageLocation, package.DownloadPath);
-
-                _totalDownloadedBytes += package.PackedSize;
-                UpdateProgressBar();
-
+                ReportDownloaded(package.PackedSize, true);
                 return;
             }
-
-            if (File.Exists(package.DownloadPath))
-                return;
 
             const int maxTries = 5;
 
             App.Logger.WriteLine(LOG_IDENT, "Downloading...");
-
-            var buffer = new byte[4096];
 
             for (int i = 1; i <= maxTries; i++)
             {
                 if (_cancelTokenSource.IsCancellationRequested)
                     return;
 
-                int totalBytesRead = 0;
+                long totalBytesRead = 0;
 
                 try
                 {
-                    var response = await App.HttpClient.GetAsync(packageUrl, HttpCompletionOption.ResponseHeadersRead, _cancelTokenSource.Token);
-                    await using var stream = await response.Content.ReadAsStreamAsync(_cancelTokenSource.Token);
-                    await using var fileStream = new FileStream(package.DownloadPath, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.Delete);
+                    await using var fileStream = new FileStream(package.DownloadPath, FileMode.Create, FileAccess.ReadWrite, FileShare.Delete);
 
-                    while (true)
+                    await Http.DownloadAsync(packageUrl, fileStream, bytesRead =>
                     {
-                        if (_cancelTokenSource.IsCancellationRequested)
-                        {
-                            stream.Close();
-                            fileStream.Close();
-                            return;
-                        }
-
-                        int bytesRead = await stream.ReadAsync(buffer, _cancelTokenSource.Token);
-
-                        if (bytesRead == 0)
-                            break;
-
                         totalBytesRead += bytesRead;
-
-                        await fileStream.WriteAsync(buffer.AsMemory(0, bytesRead), _cancelTokenSource.Token);
-
-                        _totalDownloadedBytes += bytesRead;
-                        UpdateProgressBar();
-                    }
+                        Interlocked.Add(ref _networkBytes, bytesRead);
+                        ReportDownloaded(bytesRead);
+                    }, _cancelTokenSource.Token);
 
                     string hash = MD5Hash.FromStream(fileStream);
 
@@ -1518,32 +1589,21 @@ namespace XClient
                         throw new ChecksumFailedException($"Failed to verify download of {packageUrl}\n\nExpected hash: {package.Signature}\nGot hash: {hash}");
 
                     App.Logger.WriteLine(LOG_IDENT, $"Finished downloading! ({totalBytesRead} bytes total)");
-                    break;
+                    UpdateProgressBar(true);
+                    return;
                 }
                 catch (Exception ex)
                 {
                     App.Logger.WriteLine(LOG_IDENT, $"An exception occurred after downloading {totalBytesRead} bytes. ({i}/{maxTries})");
                     App.Logger.WriteException(LOG_IDENT, ex);
 
-                    if (ex.GetType() == typeof(ChecksumFailedException))
-                    {
-                        Frontend.ShowConnectivityDialog(
-                            Strings.Dialog_Connectivity_UnableToDownload,
-                            String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, $"[{App.ProjectHelpLink}]({App.ProjectHelpLink})"),
-                            MessageBoxImage.Error,
-                            ex
-                        );
+                    ReportDownloaded(-totalBytesRead);
 
-                        App.Terminate(ErrorCode.ERROR_CANCELLED);
-                    }
-                    else if (i >= maxTries)
+                    if (_cancelTokenSource.IsCancellationRequested)
+                        return;
+
+                    if (i >= maxTries)
                         throw;
-
-                    if (File.Exists(package.DownloadPath))
-                        File.Delete(package.DownloadPath);
-
-                    _totalDownloadedBytes -= totalBytesRead;
-                    UpdateProgressBar();
 
                     if (ex.GetType() == typeof(IOException) && !packageUrl.StartsWith("http://"))
                     {
@@ -1551,7 +1611,52 @@ namespace XClient
                         packageUrl = packageUrl.Replace("https://", "http://");
                     }
                 }
+
+                await Task.Delay(TimeSpan.FromSeconds(0.5 * i));
             }
+        }
+
+        private static bool TryCopyPackage(Package package, string source)
+        {
+            const string LOG_IDENT = "Bootstrapper::TryCopyPackage";
+
+            if (!File.Exists(source))
+                return false;
+
+            App.Logger.WriteLine(LOG_IDENT, $"Found existing copy of {package.Name} at '{source}'! Copying to Downloads folder...");
+
+            try
+            {
+                File.Copy(source, package.DownloadPath, true);
+
+                if (MD5Hash.FromFile(package.DownloadPath) == package.Signature)
+                    return true;
+
+                App.Logger.WriteLine(LOG_IDENT, "That copy is corrupted, not using it");
+                File.Delete(package.DownloadPath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Failed to copy it");
+                App.Logger.WriteException(LOG_IDENT, ex);
+            }
+
+            return false;
+        }
+
+        private static bool IsDownloadError(Exception exception) =>
+            exception is HttpRequestException or TimeoutException or ChecksumFailedException or IOException { InnerException: System.Net.Sockets.SocketException };
+
+        private static void HandleDownloadError(Exception exception)
+        {
+            Frontend.ShowConnectivityDialog(
+                Strings.Dialog_Connectivity_UnableToDownload,
+                String.Format(Strings.Dialog_Connectivity_UnableToDownloadReason, $"[{App.ProjectHelpLink}]({App.ProjectHelpLink})"),
+                MessageBoxImage.Error,
+                exception
+            );
+
+            App.Terminate(ErrorCode.ERROR_CANCELLED);
         }
 
         private void ExtractPackage(Package package, List<string>? files = null)

@@ -28,6 +28,24 @@ namespace XClient
             }
         }
 
+        public static bool CopyToClipboard(string? text)
+        {
+            if (String.IsNullOrEmpty(text))
+                return false;
+
+            try
+            {
+                System.Windows.Clipboard.SetDataObject(text, true);
+                return true;
+            }
+            catch (System.Runtime.InteropServices.ExternalException ex)
+            {
+                App.Logger.WriteException("Utilities::CopyToClipboard", ex);
+                Frontend.ShowMessageBox(Strings.Common_ClipboardBusy, System.Windows.MessageBoxImage.Warning);
+                return false;
+            }
+        }
+
         public static Version GetVersionFromString(string version)
         {
             if (version.StartsWith('v'))

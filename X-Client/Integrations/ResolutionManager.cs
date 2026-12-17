@@ -17,7 +17,7 @@ namespace XClient.Integrations
         private static readonly TimeSpan WindowSettleTime = TimeSpan.FromSeconds(3);
 
         private readonly HWND _hWnd;
-        private readonly uint _processId;
+        private readonly int _processId;
 
         private readonly int _width;
         private readonly int _height;
@@ -35,7 +35,7 @@ namespace XClient.Integrations
         public ResolutionManager(long windowHandle, int processId)
         {
             _hWnd = (HWND)(IntPtr)windowHandle;
-            _processId = (uint)processId;
+            _processId = processId;
 
             _width = App.Settings.Prop.RobloxWidth;
             _height = App.Settings.Prop.RobloxHeight;
@@ -71,7 +71,7 @@ namespace XClient.Integrations
 
                 while (true)
                 {
-                    bool focused = IsFocused();
+                    bool focused = GameWindow.GetFocused(_processId) != default;
 
                     if (focused && _switchedDevice is null)
                     {
@@ -91,13 +91,6 @@ namespace XClient.Integrations
             {
                 App.Logger.WriteException(LOG_IDENT, ex);
             }
-        }
-
-        private unsafe bool IsFocused()
-        {
-            uint processId = 0;
-            PInvoke.GetWindowThreadProcessId(PInvoke.GetForegroundWindow(), &processId);
-            return processId == _processId;
         }
 
         private bool SwitchMonitor()

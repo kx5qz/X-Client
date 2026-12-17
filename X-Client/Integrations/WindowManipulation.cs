@@ -26,6 +26,7 @@ namespace XClient.Integrations
         private readonly object _gameIconLock = new();
         private bool _gameIconShown;
         private readonly LRESULT[] _iconsBefore = new LRESULT[2];
+        private readonly HICON[] _gameIcons = new HICON[2];
 
         private string CurrentTitle => _gameTitle ?? App.Settings.Prop.RobloxTitle;
 
@@ -67,11 +68,14 @@ namespace XClient.Integrations
             style &= ~WS_MAXIMIZEBOX;
             style &= ~WS_SYSMENU;
 
-            Rectangle resolution = Screen.PrimaryScreen.Bounds;
-
             PInvoke.SetWindowLong((HWND)_hWnd, (WINDOW_LONG_PTR_INDEX)GWLSTYLE, style);
 
-            PInvoke.SetWindowPos((HWND)_hWnd, (HWND)IntPtr.Zero, 0, 0, resolution.Width, resolution.Height + 1, SET_WINDOW_POS_FLAGS.SWP_FRAMECHANGED | SET_WINDOW_POS_FLAGS.SWP_SHOWWINDOW);
+            using (new RealPixels())
+            {
+                Rectangle screen = Screen.FromHandle(_hWnd).Bounds;
+
+                PInvoke.SetWindowPos((HWND)_hWnd, (HWND)IntPtr.Zero, screen.X, screen.Y, screen.Width, screen.Height + 1, SET_WINDOW_POS_FLAGS.SWP_FRAMECHANGED | SET_WINDOW_POS_FLAGS.SWP_SHOWWINDOW);
+            }
         }
 
         private void ApplyWindowModifications()
@@ -141,10 +145,7 @@ namespace XClient.Integrations
                 if (game.UniverseId == 0)
                     return;
 
-                if (UniverseDetails.LoadFromCache(game.UniverseId) is null)
-                    await UniverseDetails.FetchSingle(game.UniverseId);
-
-                UniverseDetails details = UniverseDetails.LoadFromCache(game.UniverseId)!;
+                UniverseDetails details = await UniverseDetails.Get(game.UniverseId);
 
                 byte[]? icon = null;
 
@@ -188,7 +189,10 @@ namespace XClient.Integrations
                     return;
 
                 for (uint size = 0; size < 2; size++)
+                {
                     PInvoke.SendMessage(_hWnd, WM_SETICON, size, (nint)_iconsBefore[size]);
+                    ReplaceGameIcon(size, default);
+                }
 
                 _gameIconShown = false;
             }
@@ -210,11 +214,22 @@ namespace XClient.Integrations
                     if (!_gameIconShown)
                         _iconsBefore[size] = PInvoke.SendMessage(_hWnd, WM_GETICON, size, 0);
 
-                    PInvoke.SendMessage(_hWnd, WM_SETICON, size, (size == 0 ? small : big).GetHicon());
+                    var icon = (HICON)(size == 0 ? small : big).GetHicon();
+
+                    PInvoke.SendMessage(_hWnd, WM_SETICON, size, (nint)icon);
+                    ReplaceGameIcon(size, icon);
                 }
 
                 _gameIconShown = true;
             }
+        }
+
+        private void ReplaceGameIcon(uint size, HICON icon)
+        {
+            if (!_gameIcons[size].IsNull)
+                PInvoke.DestroyIcon(_gameIcons[size]);
+
+            _gameIcons[size] = icon;
         }
 
         public void HoldOriginalTitleWhileRunning(string processName)

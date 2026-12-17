@@ -155,7 +155,7 @@ namespace XClient.UI.ViewModels.Settings
                         App.FastFlags.SetValue(other.Name, null);
                 }
 
-                if (App.FastFlags.GetPreset("Rendering.Mode.Vulkan") != "True")
+                if (!String.Equals(App.FastFlags.GetPreset("Rendering.Mode.Vulkan"), "True", StringComparison.OrdinalIgnoreCase))
                     App.Settings.Prop.FakeBorderlessFullscreen = false;
 
                 _onChanged();

@@ -35,3 +35,7 @@ EVENT_RECORD
 CreateDXGIFactory1
 IDXGIFactory6
 IDXGIAdapter1
+DestroyIcon
+OpenProcess
+RegisterHotKey
+UnregisterHotKey

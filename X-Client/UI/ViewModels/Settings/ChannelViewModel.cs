@@ -7,9 +7,10 @@ namespace XClient.UI.ViewModels.Settings
     {
         public bool IsRobloxInstallationMissing => String.IsNullOrEmpty(App.RobloxState.Prop.Player.VersionGuid) && String.IsNullOrEmpty(App.RobloxState.Prop.Studio.VersionGuid);
         
-        public ChannelViewModel()
+        public void Load()
         {
-            Task.Run(() => LoadChannelDeployInfo(App.Settings.Prop.Channel));
+            if (_channelLookups == 0)
+                Task.Run(() => LoadChannelDeployInfo(App.Settings.Prop.Channel));
         }
         
         private bool ValidateDomain(string domain)
@@ -19,8 +20,14 @@ namespace XClient.UI.ViewModels.Settings
             return Regex.IsMatch(domain, domainPattern);
         }
 
+        private int _channelLookups;
+
         private async Task LoadChannelDeployInfo(string channel)
         {
+            const string LOG_IDENT = "ChannelViewModel::LoadChannelDeployInfo";
+
+            int lookup = Interlocked.Increment(ref _channelLookups);
+
             ShowLoadingError = false;
             OnPropertyChanged(nameof(ShowLoadingError));
 
@@ -43,6 +50,9 @@ namespace XClient.UI.ViewModels.Settings
 
                 ClientVersion info = await Deployment.GetInfo(channel, true, true);
 
+                if (lookup != _channelLookups)
+                    return;
+
                 ShowChannelWarning = info.IsBehindDefaultChannel;
                 OnPropertyChanged(nameof(ShowChannelWarning));
 
@@ -57,15 +67,22 @@ namespace XClient.UI.ViewModels.Settings
 
                 OnPropertyChanged(nameof(ChannelDeployInfo));
             }
-            catch (InvalidChannelException ex)
+            catch (Exception ex)
             {
+                App.Logger.WriteException(LOG_IDENT, ex);
+
+                if (lookup != _channelLookups)
+                    return;
+
                 ShowLoadingError = true;
                 OnPropertyChanged(nameof(ShowLoadingError));
 
-                if (ex.StatusCode == HttpStatusCode.Unauthorized)
-                    ChannelInfoLoadingText = Strings.Menu_Channel_Switcher_Unauthorized;
-                else
-                    ChannelInfoLoadingText = $"An http error has occured ({ex.StatusCode})";
+                ChannelInfoLoadingText = ex switch
+                {
+                    InvalidChannelException { StatusCode: HttpStatusCode.Unauthorized } => Strings.Menu_Channel_Switcher_Unauthorized,
+                    InvalidChannelException invalid => $"An http error has occured ({invalid.StatusCode})",
+                    _ => String.Format(Strings.Dialog_Connectivity_UnableToConnect, "Roblox")
+                };
 
                 OnPropertyChanged(nameof(ChannelInfoLoadingText));
             }

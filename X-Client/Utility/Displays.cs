@@ -24,6 +24,19 @@ namespace XClient.Utility
             return ToDisplayMode(mode);
         }
 
+        public static int GetHighestRefreshRate() => System.Windows.Forms.Screen.AllScreens
+            .Select(x => GetCurrentMode(x.DeviceName)?.RefreshRate ?? 0)
+            .Select(RoundRefreshRate)
+            .DefaultIfEmpty(0)
+            .Max();
+
+        public static int RoundRefreshRate(int refreshRate) => refreshRate switch
+        {
+            <= 1 => 0,
+            59 or 74 or 99 or 119 or 143 or 164 or 179 or 239 or 359 => refreshRate + 1,
+            _ => refreshRate
+        };
+
         public static IReadOnlyCollection<DisplayMode> GetModes(string device)
         {
             var modes = new HashSet<DisplayMode>();

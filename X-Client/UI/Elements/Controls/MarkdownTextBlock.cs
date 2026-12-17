@@ -19,6 +19,8 @@ namespace XClient.UI.Elements.Controls
                 .UseSoftlineBreakAsHardlineBreak()
                 .Build();
 
+        private static readonly System.Windows.Media.FontFamily _codeFont = new("Consolas");
+
         public static readonly DependencyProperty MarkdownTextProperty = 
             DependencyProperty.Register(nameof(MarkdownText), typeof(string), typeof(MarkdownTextBlock),
                 new FrameworkPropertyMetadata(string.Empty, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender, OnTextMarkdownChanged));
@@ -30,70 +32,81 @@ namespace XClient.UI.Elements.Controls
             set => SetValue(MarkdownTextProperty, value);
         }
 
-        private static System.Windows.Documents.Inline? GetWpfInlineFromMarkdownInline(Markdig.Syntax.Inlines.Inline? inline)
+        private static System.Windows.Documents.Inline? GetWpfInlineFromMarkdownInline(Markdig.Syntax.Inlines.Inline inline) => inline switch
         {
-            if (inline is LiteralInline literalInline)
+            LiteralInline literal => new Run(literal.ToString()),
+            LineBreakInline => new LineBreak(),
+            CodeInline code => new Run(code.Content) { FontFamily = _codeFont },
+            HtmlEntityInline entity => new Run(entity.Transcoded.ToString()),
+            HtmlInline html => new Run(html.Tag),
+            AutolinkInline link => new Hyperlink(new Run(link.Url))
             {
-                return new Run(literalInline.ToString());
-            }
-            else if (inline is EmphasisInline emphasisInline)
+                Command = GlobalViewModel.OpenWebpageCommand,
+                CommandParameter = link.IsEmail ? $"mailto:{link.Url}" : link.Url
+            },
+            LinkInline { Url: { Length: > 0 } url } link => AddChildren(new Hyperlink
             {
-                switch (emphasisInline.DelimiterChar)
-                {
-                    case '*':
-                    case '_':
-                        {
-                            if (emphasisInline.DelimiterCount == 1)
-                            {
-                                var childInline = new Italic(GetWpfInlineFromMarkdownInline(emphasisInline.FirstChild));
-                                return childInline;
-                            }
-                            else
-                            {
-                                var childInline = new Bold(GetWpfInlineFromMarkdownInline(emphasisInline.FirstChild));
-                                return childInline;
-                            }
-                        }
+                Command = GlobalViewModel.OpenWebpageCommand,
+                CommandParameter = url
+            }, link),
+            EmphasisInline { DelimiterChar: '=' } highlight => AddChildren(new Span { Background = new SolidColorBrush(Color.FromArgb(50, 255, 255, 255)) }, highlight),
+            EmphasisInline { DelimiterCount: 1 } italic => AddChildren(new Italic(), italic),
+            EmphasisInline bold => AddChildren(new Bold(), bold),
+            ContainerInline container => AddChildren(new Span(), container),
+            _ => null
+        };
 
-                    case '=':
-                        {
-                            var childInline = new Span(GetWpfInlineFromMarkdownInline(emphasisInline.FirstChild));
-                            childInline.Background = new SolidColorBrush(Color.FromArgb(50, 255, 255, 255));
-                            return childInline;
-                        }
-                }
-
-            }
-            else if (inline is LinkInline linkInline)
-            {
-                string? url = linkInline.Url;
-                var textInline = linkInline.FirstChild;
-
-                if (string.IsNullOrEmpty(url))
-                    return GetWpfInlineFromMarkdownInline(textInline);
-
-                var childInline = GetWpfInlineFromMarkdownInline(textInline);
-
-                return new Hyperlink(childInline)
-                {
-                    Command = GlobalViewModel.OpenWebpageCommand,
-                    CommandParameter = url
-                };
-            }
-            else if (inline is LineBreakInline)
-            {
-                return new LineBreak();
-            }
-
-            return null;
+        private static Span AddChildren(Span span, ContainerInline container)
+        {
+            AddInlines(span.Inlines, container);
+            return span;
         }
 
-        private void AddMarkdownInline(Markdig.Syntax.Inlines.Inline? inline)
+        private static void AddInlines(InlineCollection target, ContainerInline container)
         {
-            var wpfInline = GetWpfInlineFromMarkdownInline(inline);
+            foreach (var inline in container)
+            {
+                var wpfInline = GetWpfInlineFromMarkdownInline(inline);
 
-            if (wpfInline is not null)
-                Inlines.Add(wpfInline);
+                if (wpfInline is not null)
+                    target.Add(wpfInline);
+            }
+        }
+
+        private static void AddBlocks(InlineCollection target, ContainerBlock blocks, int lineBreaks)
+        {
+            bool first = true;
+
+            foreach (var block in blocks)
+            {
+                if (block is LinkReferenceDefinitionGroup)
+                    continue;
+
+                for (int i = 0; i < lineBreaks && !first; i++)
+                    target.Add(new LineBreak());
+
+                first = false;
+
+                switch (block)
+                {
+                    case LeafBlock { Inline: not null } paragraph:
+                        AddInlines(target, paragraph.Inline);
+                        break;
+
+                    case LeafBlock code:
+                        target.Add(new Run(code.Lines.ToString()));
+                        break;
+
+                    case ListItemBlock item:
+                        target.Add(new Run(item.Parent is ListBlock { IsOrdered: true } ? $"{item.Order}. " : "• "));
+                        AddBlocks(target, item, 1);
+                        break;
+
+                    case ContainerBlock container:
+                        AddBlocks(target, container, 1);
+                        break;
+                }
+            }
         }
 
         private static void OnTextMarkdownChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs dependencyPropertyChangedEventArgs)
@@ -104,26 +117,8 @@ namespace XClient.UI.Elements.Controls
             if (dependencyPropertyChangedEventArgs.NewValue is not string rawDocument)
                 return;
 
-            var document = Markdown.Parse(rawDocument, _markdownPipeline);
-
             markdownTextBlock.Inlines.Clear();
-
-            var lastBlock = document.Last();
-
-            foreach (var block in document)
-            {
-                if (block is not ParagraphBlock paragraphBlock || paragraphBlock.Inline is null)
-                    continue;
-
-                foreach (var inline in paragraphBlock.Inline)
-                    markdownTextBlock.AddMarkdownInline(inline);
-
-                if (block != lastBlock)
-                {
-                    markdownTextBlock.AddMarkdownInline(new LineBreakInline());
-                    markdownTextBlock.AddMarkdownInline(new LineBreakInline());
-                }
-            }
+            AddBlocks(markdownTextBlock.Inlines, Markdown.Parse(rawDocument, _markdownPipeline), 2);
         }
     }
 }

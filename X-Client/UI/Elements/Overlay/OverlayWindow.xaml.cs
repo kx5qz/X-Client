@@ -3,24 +3,31 @@ using System.Windows.Interop;
 
 using Windows.Win32;
 using Windows.Win32.Foundation;
+using Windows.Win32.UI.Input.KeyboardAndMouse;
 using Windows.Win32.UI.WindowsAndMessaging;
 
-using XClient.Integrations;
 using XClient.Integrations.Overlay;
 
 namespace XClient.UI.Elements.Overlay
 {
-    public record OverlayRow(string Label, string Value);
-
     public partial class OverlayWindow : Window
     {
         private const int EdgeMargin = 12;
 
+        private const int ShortcutId = 1;
+
         private HWND _hWnd;
+        private HWND _game;
+        private OverlayPosition _position;
+        private bool _hasShortcut;
+
+        public event EventHandler? ShortcutPressed;
 
         public OverlayWindow()
         {
             InitializeComponent();
+
+            new WindowInteropHelper(this).EnsureHandle();
         }
 
         protected override void OnSourceInitialized(EventArgs e)
@@ -35,43 +42,53 @@ namespace XClient.UI.Elements.Overlay
 
             int style = PInvoke.GetWindowLong(_hWnd, WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE);
             PInvoke.SetWindowLong(_hWnd, WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE, style | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
+
+            var source = HwndSource.FromHwnd(_hWnd);
+
+            source.CompositionTarget.RenderMode = RenderMode.SoftwareOnly;
+            source.AddHook(OnMessage);
         }
 
-        public void SetRows(IReadOnlyList<OverlayRow> rows) => Rows.ItemsSource = rows;
-
-        public static IReadOnlyList<OverlayRow> BuildRows(HardwareStats stats, double? fps, bool canCountFrames, Models.Persistable.Settings settings)
+        private IntPtr OnMessage(IntPtr hWnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
-            var rows = new List<OverlayRow>();
+            const int WM_SIZE = 0x0005;
+            const int WM_HOTKEY = 0x0312;
 
-            static string Join(double? usage, double? temperature) => string.Join("  ", new[]
+            if (message == WM_SIZE)
             {
-                usage is null ? null : $"{usage:0}%",
-                temperature is null ? null : $"{temperature:0}°C"
-            }.Where(x => x is not null));
-
-            void Add(bool enabled, string label, string value)
+                MoveToCorner();
+            }
+            else if (message == WM_HOTKEY && wParam.ToInt32() == ShortcutId)
             {
-                if (enabled && value.Length > 0)
-                    rows.Add(new(label, value));
+                handled = true;
+                ShortcutPressed?.Invoke(this, EventArgs.Empty);
             }
 
-            Add(settings.OverlayShowFps && canCountFrames, "FPS", fps is null ? "-" : $"{fps:0}");
-            Add(settings.OverlayShowCpu, "CPU", Join(stats.CpuUsage, stats.CpuTemperature));
-            Add(settings.OverlayShowGpu, "GPU", Join(stats.GpuUsage, stats.GpuTemperature));
-            Add(settings.OverlayShowCores, Strings.Overlay_Cores, stats.CoresUsed is null ? "" : $"{stats.CoresUsed:0.0} / {stats.CoreCount}");
-
-            return rows;
+            return IntPtr.Zero;
         }
 
-        public unsafe void Follow(int processId, OverlayPosition position)
+        protected override void OnClosed(EventArgs e)
         {
-            var target = PInvoke.GetForegroundWindow();
-            uint owner = 0;
+            SetShortcut(false);
 
-            if (target != default)
-                PInvoke.GetWindowThreadProcessId(target, &owner);
+            base.OnClosed(e);
+        }
 
-            if (owner != (uint)processId || PInvoke.IsIconic(target) || !Rows.HasItems)
+        public void Update(OverlayContent content, OverlaySize size, int opacity)
+        {
+            Panel.Stats = content;
+            Panel.Size = size;
+            Panel.BackgroundOpacity = opacity;
+        }
+
+        internal void Follow(HWND game, bool shown, OverlayPosition position, bool useShortcut)
+        {
+            SetShortcut(useShortcut && game != default);
+
+            _game = game;
+            _position = position;
+
+            if (!shown || game == default || Panel.Stats?.Rows.Count is null or 0)
             {
                 if (IsVisible)
                     Hide();
@@ -82,14 +99,35 @@ namespace XClient.UI.Elements.Overlay
             if (!IsVisible)
                 Show();
 
+            MoveToCorner();
+        }
+
+        private void SetShortcut(bool active)
+        {
+            if (active == _hasShortcut)
+                return;
+
+            _hasShortcut = active;
+
+            if (!active)
+                PInvoke.UnregisterHotKey(_hWnd, ShortcutId);
+            else if (!PInvoke.RegisterHotKey(_hWnd, ShortcutId, HOT_KEY_MODIFIERS.MOD_CONTROL | HOT_KEY_MODIFIERS.MOD_SHIFT | HOT_KEY_MODIFIERS.MOD_NOREPEAT, 'H'))
+                App.Logger.WriteLine("OverlayWindow::SetShortcut", "Another app is already using the shortcut");
+        }
+
+        private void MoveToCorner()
+        {
+            if (!IsVisible || _game == default)
+                return;
+
             using var _ = new RealPixels();
 
             var origin = new System.Drawing.Point(0, 0);
 
-            if (!PInvoke.GetClientRect(target, out RECT client) || !PInvoke.ClientToScreen(target, ref origin) || !PInvoke.GetWindowRect(_hWnd, out RECT self))
+            if (!PInvoke.GetClientRect(_game, out RECT client) || !PInvoke.ClientToScreen(_game, ref origin) || !PInvoke.GetWindowRect(_hWnd, out RECT self))
                 return;
 
-            var (x, y) = GetCorner(client.right, client.bottom, self.right - self.left, self.bottom - self.top, position);
+            var (x, y) = GetCorner(client.right, client.bottom, self.right - self.left, self.bottom - self.top, _position);
 
             PInvoke.SetWindowPos(_hWnd, (HWND)(IntPtr)(-1), origin.X + x, origin.Y + y, 0, 0, SET_WINDOW_POS_FLAGS.SWP_NOSIZE | SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE);
         }

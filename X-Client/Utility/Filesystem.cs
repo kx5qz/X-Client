@@ -9,6 +9,8 @@ namespace XClient.Utility
 {
     internal static class Filesystem
     {
+        internal const long UnknownDiskSpace = -1;
+
         internal static long GetFreeDiskSpace(string path)
         {
             foreach (var drive in DriveInfo.GetDrives())
@@ -17,7 +19,7 @@ namespace XClient.Utility
                     return drive.AvailableFreeSpace;
             }
 
-            return -1;
+            return UnknownDiskSpace;
         }
 
         internal static void WriteAllTextAtomic(string filePath, string contents)

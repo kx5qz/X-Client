@@ -18,6 +18,10 @@ namespace XClient.UI.Elements.Bootstrapper
 
         private bool _isClosing;
 
+        private static readonly string[] _downloadProgressParts = Strings.Bootstrapper_Status_DownloadingPackages.Split(new[] { "{0}", "{1}" }, StringSplitOptions.RemoveEmptyEntries);
+
+        private static bool IsDownloadProgress(string line) => _downloadProgressParts.Length > 0 && _downloadProgressParts.All(line.Contains);
+
         #region UI Elements
         public string Message
         {
@@ -30,14 +34,10 @@ namespace XClient.UI.Elements.Bootstrapper
                 }
                 else
                 {
-                    string downloadPrefix = Strings.Bootstrapper_Status_Downloading;
                     int lastNewlineIndex = _viewModel.Message.LastIndexOf('\n');
                     string lastLine = lastNewlineIndex == -1 ? _viewModel.Message : _viewModel.Message.Substring(lastNewlineIndex + 1).Trim();
 
-                    string lastLineIdentity = lastLine.LastIndexOf(" - ") != -1 ? lastLine.Substring(0, lastLine.LastIndexOf(" - ")) : lastLine;
-                    string valueIdentity = value.LastIndexOf(" - ") != -1 ? value.Substring(0, value.LastIndexOf(" - ")) : value;
-
-                    if (lastLine.StartsWith(downloadPrefix) && value.StartsWith(downloadPrefix) && lastLineIdentity == valueIdentity)
+                    if (IsDownloadProgress(lastLine) && IsDownloadProgress(value))
                     {
                         if (lastNewlineIndex == -1)
                         {

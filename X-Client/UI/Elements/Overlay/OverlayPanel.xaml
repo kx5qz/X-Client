@@ -1,0 +1,27 @@
+<UserControl x:Class="XClient.UI.Elements.Overlay.OverlayPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:XClient.UI.Elements.Overlay"
+             Focusable="False"
+             IsHitTestVisible="False">
+    <!-- fixed colours, since it's on top of a game and not part of the theme -->
+    <Border x:Name="Panel" CornerRadius="6" Padding="10,6">
+        <StackPanel x:Name="Contents">
+            <ItemsControl x:Name="Rows" Grid.IsSharedSizeScope="True" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Value" MinWidth="78" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Margin="0,0,12,0" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" Foreground="#FFFF6B81" Text="{Binding Label, Mode=OneWay}" />
+                            <TextBlock Grid.Column="1" TextAlignment="Right" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" Foreground="White" Typography.NumeralAlignment="Tabular" Text="{Binding Value, Mode=OneWay}" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <local:FrameTimeGraph x:Name="Graph" Height="46" Margin="0,0,0,3" Visibility="Collapsed" />
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -608,7 +608,7 @@ namespace XClient.UI.Elements.Bootstrapper
                 BindingOperations.SetBinding(progressBar, ProgressBar.MaximumProperty, maximumBinding);
 
                 Binding valueBinding = new Binding("ProgressValue") { Mode = BindingMode.OneWay };
-                BindingOperations.SetBinding(progressBar, ProgressBar.ValueProperty, valueBinding);
+                BindingOperations.SetBinding(progressBar, SmoothProgress.ValueProperty, valueBinding);
             }
 
             return progressBar;
@@ -630,7 +630,7 @@ namespace XClient.UI.Elements.Bootstrapper
                 BindingOperations.SetBinding(progressBar, Wpf.Ui.Controls.ProgressRing.MaximumProperty, maximumBinding);
 
                 Binding valueBinding = new Binding("ProgressValue") { Mode = BindingMode.OneWay };
-                BindingOperations.SetBinding(progressBar, Wpf.Ui.Controls.ProgressRing.ValueProperty, valueBinding);
+                BindingOperations.SetBinding(progressBar, SmoothProgress.ValueProperty, valueBinding);
             }
 
             return progressBar;

@@ -2,15 +2,22 @@
 {
     public class Logger
     {
-        private readonly SemaphoreSlim _semaphore = new(1, 1);
+        private readonly object _lock = new();
+        private readonly List<string> _history = new();
         private FileStream? _filestream;
 
-        public readonly List<string> History = new();
         public bool Initialized = false;
         public bool NoWriteMode = false;
         public string? FileLocation;
 
-        public string AsDocument => String.Join('\n', History);
+        public string AsDocument
+        {
+            get
+            {
+                lock (_lock)
+                    return String.Join('\n', _history);
+            }
+        }
 
         public void Initialize(bool useTempDir = false)
         {
@@ -65,10 +72,13 @@
             }
             
 
-            Initialized = true;
+            lock (_lock)
+            {
+                Initialized = true;
 
-            if (History.Count > 0)
-                WriteToLog(string.Join("\r\n", History));
+                if (_history.Count > 0)
+                    WriteToLog(string.Join("\r\n", _history));
+            }
 
             WriteLine(LOG_IDENT, "Finished initializing!");
 
@@ -103,9 +113,12 @@
             string outlog = outcon.Replace(Paths.UserProfile, "%UserProfile%", StringComparison.InvariantCultureIgnoreCase);
 
             Debug.WriteLine(outcon);
-            WriteToLog(outlog);
 
-            History.Add(outlog);
+            lock (_lock)
+            {
+                _history.Add(outlog);
+                WriteToLog(outlog);
+            }
         }
 
         public void WriteLine(string identifier, string message) => WriteLine($"[{identifier}] {message}");
@@ -121,21 +134,18 @@
             Thread.CurrentThread.CurrentUICulture = Locale.CurrentCulture;
         }
 
-        private async void WriteToLog(string message)
+        private void WriteToLog(string message)
         {
             if (!Initialized)
                 return;
 
             try
             {
-                await _semaphore.WaitAsync();
-                await _filestream!.WriteAsync(Encoding.UTF8.GetBytes($"{message}\r\n"));
-
-                _ = _filestream.FlushAsync();
+                _filestream!.Write(Encoding.UTF8.GetBytes($"{message}\r\n"));
+                _filestream.Flush();
             }
-            finally
+            catch (IOException)
             {
-                _semaphore.Release();
             }
         }
     }

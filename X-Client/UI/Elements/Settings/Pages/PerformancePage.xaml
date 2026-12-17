@@ -5,6 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
       xmlns:controls="clr-namespace:XClient.UI.Elements.Controls"
+      xmlns:overlay="clr-namespace:XClient.UI.Elements.Overlay"
       xmlns:resources="clr-namespace:XClient.Resources"
       mc:Ignorable="d"
       d:DesignHeight="1080" d:DesignWidth="800"
@@ -21,7 +22,10 @@
             Header="{x:Static resources:Strings.Menu_GPSEditor_FramerateCap_Title}"
             IsEnabled="{Binding HasFramerateCap, Mode=OneTime}"
             Description="{x:Static resources:Strings.Menu_GPSEditor_FramerateCap_Description}">
-            <ui:TextBox Padding="10,5,10,5" Width="220" Text="{Binding FramerateCap, Mode=TwoWay}" PreviewTextInput="ValidateUInt32" />
+            <StackPanel Orientation="Horizontal">
+                <ui:Button Margin="0,0,8,0" Content="{Binding RaiseFramerateCapText}" Command="{Binding RaiseFramerateCapCommand}" Visibility="{Binding CanRaiseFramerateCap, Converter={StaticResource BoolToVisibility}}" />
+                <ui:TextBox Padding="10,5,10,5" Width="220" Text="{Binding FramerateCap, Mode=TwoWay}" PreviewTextInput="ValidateUInt32" />
+            </StackPanel>
         </controls:OptionControl>
 
         <TextBlock Text="{x:Static resources:Strings.Menu_Performance_Resolution_Header}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
@@ -97,6 +101,18 @@
         </controls:OptionControl>
 
         <StackPanel Visibility="{Binding OverlayEnabled, Converter={StaticResource BoolToVisibility}}">
+            <Border Margin="0,8,0,0" MinHeight="190" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource ControlElevationBorderBrush}">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#4F93CE" />
+                        <GradientStop Offset="0.62" Color="#B9DDF2" />
+                        <GradientStop Offset="0.62" Color="#6FA057" />
+                        <GradientStop Offset="1" Color="#4C7A3D" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <overlay:OverlayPanel Margin="12" Stats="{Binding OverlayPreview, Mode=OneWay}" Size="{Binding OverlaySize, Mode=OneWay}" BackgroundOpacity="{Binding OverlayOpacity, Mode=OneWay}" HorizontalAlignment="{Binding OverlayPreviewSide, Mode=OneWay}" VerticalAlignment="{Binding OverlayPreviewHeight, Mode=OneWay}" />
+            </Border>
+
             <controls:OptionControl Header="{x:Static resources:Strings.Menu_Performance_OverlayPosition_Title}">
                 <ComboBox Width="220" Padding="10,5,10,5" ItemsSource="{Binding OverlayPositions, Mode=OneTime}" SelectedItem="{Binding OverlayPosition, Mode=TwoWay}">
                     <ComboBox.ItemTemplate>
@@ -107,21 +123,54 @@
                 </ComboBox>
             </controls:OptionControl>
 
+            <controls:OptionControl Header="{x:Static resources:Strings.Menu_Performance_OverlaySize_Title}">
+                <ComboBox Width="220" Padding="10,5,10,5" ItemsSource="{Binding OverlaySizes, Mode=OneTime}" SelectedItem="{Binding OverlaySize, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Path=., Converter={StaticResource EnumNameConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Performance_OverlayOpacity_Title}"
+                Description="{x:Static resources:Strings.Menu_Performance_OverlayOpacity_Description}">
+                <Slider Width="220" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding OverlayOpacity, Mode=TwoWay}" />
+            </controls:OptionControl>
+
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_Performance_OverlayItems_Title}"
                 Description="{x:Static resources:Strings.Menu_Performance_OverlayItems_Description}">
-                <StackPanel Orientation="Horizontal">
-                    <CheckBox MinWidth="0" Margin="0,0,16,0" Content="FPS" IsChecked="{Binding OverlayFps, Mode=TwoWay}" />
-                    <CheckBox MinWidth="0" Margin="0,0,16,0" Content="CPU" IsChecked="{Binding OverlayCpu, Mode=TwoWay}" />
-                    <CheckBox MinWidth="0" Margin="0,0,16,0" Content="GPU" IsChecked="{Binding OverlayGpu, Mode=TwoWay}" />
-                    <CheckBox MinWidth="0" Content="{x:Static resources:Strings.Overlay_Cores}" IsChecked="{Binding OverlayCores, Mode=TwoWay}" />
-                </StackPanel>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <CheckBox Grid.Row="0" Grid.Column="0" MinWidth="0" Margin="0,0,16,0" Content="FPS" IsChecked="{Binding OverlayFps, Mode=TwoWay}" />
+                    <CheckBox Grid.Row="0" Grid.Column="1" MinWidth="0" Margin="0,0,16,0" Content="{x:Static resources:Strings.Overlay_OnePercentLow}" IsChecked="{Binding OverlayLows, Mode=TwoWay}" />
+                    <CheckBox Grid.Row="0" Grid.Column="2" MinWidth="0" Content="{x:Static resources:Strings.Overlay_FrameTime}" IsChecked="{Binding OverlayFrameTime, Mode=TwoWay}" />
+                    <CheckBox Grid.Row="1" Grid.Column="0" MinWidth="0" Margin="0,0,16,0" Content="CPU" IsChecked="{Binding OverlayCpu, Mode=TwoWay}" />
+                    <CheckBox Grid.Row="1" Grid.Column="1" MinWidth="0" Margin="0,0,16,0" Content="GPU" IsChecked="{Binding OverlayGpu, Mode=TwoWay}" />
+                    <CheckBox Grid.Row="1" Grid.Column="2" MinWidth="0" Content="{x:Static resources:Strings.Overlay_Cores}" IsChecked="{Binding OverlayCores, Mode=TwoWay}" />
+                </Grid>
+            </controls:OptionControl>
+
+            <controls:OptionControl
+                Header="{x:Static resources:Strings.Menu_Performance_OverlayShortcut_Title}"
+                Description="{x:Static resources:Strings.Menu_Performance_OverlayShortcut_Description}">
+                <ui:ToggleSwitch IsChecked="{Binding OverlayShortcut, Mode=TwoWay}" />
             </controls:OptionControl>
 
             <controls:OptionControl
                 Header="{x:Static resources:Strings.Menu_Performance_FpsAccess_Title}"
                 Description="{Binding FpsAccessDescription, Mode=OneWay}"
-                Visibility="{Binding NeedsFpsAccess, Converter={StaticResource BoolToVisibility}}">
+                Visibility="{Binding OverlayNeedsFpsAccess, Converter={StaticResource BoolToVisibility}}">
                 <ui:Button Icon="Shield24" Content="{x:Static resources:Strings.Menu_Performance_FpsAccess_Button}" Command="{Binding RequestFpsAccessCommand}" Visibility="{Binding CanRequestFpsAccess, Converter={StaticResource BoolToVisibility}}" />
             </controls:OptionControl>
 
@@ -136,6 +185,64 @@
             IsEnabled="{Binding HasPerformanceStats, Mode=OneTime}">
             <ui:ToggleSwitch IsChecked="{Binding PerformanceStats, Mode=TwoWay}" />
         </controls:OptionControl>
+
+        <TextBlock Text="{x:Static resources:Strings.Menu_Performance_History_Header}" FontSize="20" FontWeight="Medium" Margin="0,16,0,0" />
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_History_Title}"
+            Description="{x:Static resources:Strings.Menu_Performance_History_Description}">
+            <StackPanel Orientation="Horizontal">
+                <ui:Button Margin="0,0,16,0" Content="{x:Static resources:Strings.Menu_Performance_History_Clear}" Command="{Binding ClearHistoryCommand}" Visibility="{Binding HasHistory, Converter={StaticResource BoolToVisibility}}" />
+                <ui:ToggleSwitch IsChecked="{Binding RecordPerformance, Mode=TwoWay}" />
+            </StackPanel>
+        </controls:OptionControl>
+
+        <controls:OptionControl
+            Header="{x:Static resources:Strings.Menu_Performance_FpsAccess_Title}"
+            Description="{Binding FpsAccessDescription, Mode=OneWay}"
+            Visibility="{Binding HistoryNeedsFpsAccess, Converter={StaticResource BoolToVisibility}}">
+            <ui:Button Icon="Shield24" Content="{x:Static resources:Strings.Menu_Performance_FpsAccess_Button}" Command="{Binding RequestFpsAccessCommand}" Visibility="{Binding CanRequestFpsAccess, Converter={StaticResource BoolToVisibility}}" />
+        </controls:OptionControl>
+
+        <TextBlock Margin="14,12,14,0" Text="{x:Static resources:Strings.Menu_Performance_History_Empty}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Visibility="{Binding HistoryIsEmpty, Converter={StaticResource BoolToVisibility}}" />
+
+        <ItemsControl Margin="0,4,0,0" ItemsSource="{Binding History, Mode=OneWay}" Grid.IsSharedSizeScope="True">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ui:Card Margin="0,4,0,0" Padding="14,8,14,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Change" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="Fps" MinWidth="84" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontSize="14" Text="{Binding Name, Mode=OneTime}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Margin="0,2,0,0" FontSize="12" Text="{Binding Details, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" TextAlignment="Right" Text="{Binding ChangeText, Mode=OneTime}" ToolTip="{x:Static resources:Strings.Menu_Performance_History_Change}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsBetter, Mode=OneTime}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsWorse, Mode=OneTime}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center" Background="Transparent" ToolTip="{Binding PointOnePercentLow, Mode=OneTime}">
+                                <TextBlock FontSize="14" TextAlignment="Right" Text="{Binding Average, Mode=OneTime}" />
+                                <TextBlock Margin="0,2,0,0" FontSize="12" TextAlignment="Right" Text="{Binding OnePercentLow, Mode=OneTime}" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </ui:Card>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
 
         <TextBlock Margin="0,16,0,0" Text="{x:Static resources:Strings.Menu_Performance_SeeAlso}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
     </StackPanel>

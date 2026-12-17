@@ -217,10 +217,10 @@ namespace XClient
             var processes = new List<Process>();
             
             if (!String.IsNullOrEmpty(App.RobloxState.Prop.Player.VersionGuid))
-                processes.AddRange(Process.GetProcessesByName(App.RobloxPlayerAppName));
+                processes.AddRange(Process.GetProcessesByName(Path.GetFileNameWithoutExtension(App.RobloxPlayerAppName)));
 
             if (App.IsStudioVisible)
-                processes.AddRange(Process.GetProcessesByName(App.RobloxStudioAppName));
+                processes.AddRange(Process.GetProcessesByName(Path.GetFileNameWithoutExtension(App.RobloxStudioAppName)));
 
             if (processes.Any())
             {
@@ -242,6 +242,7 @@ namespace XClient
                     foreach (var process in processes)
                     {
                         process.Kill();
+                        process.WaitForExit(5000);
                         process.Close();
                     }
                 }

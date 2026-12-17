@@ -10,6 +10,9 @@ namespace XClient.Utility
     {
         public static string FormatTimeSpan(TimeSpan timeSpan)
         {
+            if (timeSpan < TimeSpan.Zero)
+                timeSpan = TimeSpan.Zero;
+
             Func<Tuple<int, string>, string> tupleFormatter = t => $"{t.Item1} {t.Item2}{(t.Item1 == 1 ? string.Empty : "s")}";
             var components = new List<Tuple<int, string>>
             {
@@ -19,6 +22,9 @@ namespace XClient.Utility
             };
 
             components.RemoveAll(i => i.Item1 == 0);
+
+            if (components.Count == 0)
+                return tupleFormatter(Tuple.Create(0, "minute"));
 
             string extra = "";
 

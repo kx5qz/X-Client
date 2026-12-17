@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace XClient.UI.ViewModels.ContextMenu
 {
-    internal class ServerHistoryViewModel : NotifyPropertyChangedViewModel
+    internal class ServerHistoryViewModel : NotifyPropertyChangedViewModel, IDisposable
     {
         private readonly ActivityWatcher _activityWatcher;
 
@@ -22,17 +22,22 @@ namespace XClient.UI.ViewModels.ContextMenu
         {
             _activityWatcher = activityWatcher;
 
-            _activityWatcher.OnGameLeave += (_, _) => LoadData();
+            _activityWatcher.OnGameLeave += OnGameLeave;
 
             LoadData();
         }
+
+        public void Dispose() => _activityWatcher.OnGameLeave -= OnGameLeave;
+
+        private void OnGameLeave(object? sender, EventArgs e) => LoadData();
 
         private async void LoadData()
         {
             LoadState = GenericTriState.Unknown;
             OnPropertyChanged(nameof(LoadState));
 
-            var entries = _activityWatcher.History.Where(x => x.UniverseDetails is null);
+            var history = _activityWatcher.History.ToList();
+            var entries = history.Where(x => x.UniverseDetails is null).ToList();
 
             if (entries.Any())
             {
@@ -59,11 +64,11 @@ namespace XClient.UI.ViewModels.ContextMenu
                     entry.UniverseDetails = UniverseDetails.LoadFromCache(entry.UniverseId);
             }
 
-            GameHistory = new(_activityWatcher.History);
+            GameHistory = new(history);
 
             var consolidatedJobIds = new List<ActivityData>();
 
-            foreach (var entry in _activityWatcher.History)
+            foreach (var entry in history)
             {
                 if (entry.RootActivity is not null)
                 {

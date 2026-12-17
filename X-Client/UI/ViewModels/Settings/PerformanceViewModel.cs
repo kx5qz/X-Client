@@ -1,8 +1,11 @@
+using System.Windows;
 using System.Windows.Input;
 
 using CommunityToolkit.Mvvm.Input;
 
 using Wpf.Ui.Common.Interfaces;
+
+using XClient.Integrations;
 
 using XClient.Integrations.Overlay;
 
@@ -13,6 +16,15 @@ namespace XClient.UI.ViewModels.Settings
     public record GraphicsCardOption(RobloxGpu Gpu, string Name);
 
     public record CoreOption(int Count, string Name);
+
+    public record PerformanceHistoryItem(string Name, string Details, string Average, string OnePercentLow, string PointOnePercentLow, int? Change)
+    {
+        public string ChangeText => Change is null ? "" : $"{Change:+0;-0;0}%";
+
+        public bool IsBetter => Change > 0;
+
+        public bool IsWorse => Change < 0;
+    }
 
     public class PerformanceViewModel : NotifyPropertyChangedViewModel, INavigationAware
     {
@@ -130,15 +142,77 @@ namespace XClient.UI.ViewModels.Settings
             {
                 App.Settings.Prop.ShowOverlay = value;
                 OnPropertyChanged(nameof(OverlayEnabled));
+                OnPropertyChanged(nameof(OverlayNeedsFpsAccess));
+                OnPropertyChanged(nameof(HistoryNeedsFpsAccess));
             }
         }
+
+        private static readonly HardwareStats PreviewHardware = new(
+            CpuUsage: 34,
+            CpuTemperature: CpuTemperature.Read() is null ? null : 61,
+            CoresUsed: 2.4,
+            CoreCount: Math.Max(CpuTopology.Cores.Count, 1),
+            GpuUsage: 78,
+            GpuTemperature: 64);
+
+        private static readonly FrameReading PreviewFrames = new(
+            Fps: 144,
+            FrameTime: 6.9,
+            OnePercentLow: 96,
+            Graph: Enumerable.Range(0, FrameTimes.GraphPoints)
+                .Select(i => 7 + 0.5 * Math.Sin(i * 1.7) + 0.4 * Math.Sin(i * 0.31) + (i == 41 ? 6 : i == 88 ? 10 : 0))
+                .ToList());
+
+        public OverlayContent OverlayPreview => OverlayContent.Build(App.Settings.Prop, PreviewHardware, PreviewFrames, true);
+
+        public HorizontalAlignment OverlayPreviewSide => OverlayPosition is OverlayPosition.TopRight or OverlayPosition.BottomRight
+            ? HorizontalAlignment.Right
+            : HorizontalAlignment.Left;
+
+        public VerticalAlignment OverlayPreviewHeight => OverlayPosition is OverlayPosition.BottomLeft or OverlayPosition.BottomRight
+            ? VerticalAlignment.Bottom
+            : VerticalAlignment.Top;
 
         public OverlayPosition[] OverlayPositions { get; } = Enum.GetValues<OverlayPosition>();
 
         public OverlayPosition OverlayPosition
         {
             get => App.Settings.Prop.OverlayPosition;
-            set => App.Settings.Prop.OverlayPosition = value;
+            set
+            {
+                App.Settings.Prop.OverlayPosition = value;
+
+                OnPropertyChanged(nameof(OverlayPreviewSide));
+                OnPropertyChanged(nameof(OverlayPreviewHeight));
+            }
+        }
+
+        public OverlaySize[] OverlaySizes { get; } = Enum.GetValues<OverlaySize>();
+
+        public OverlaySize OverlaySize
+        {
+            get => App.Settings.Prop.OverlaySize;
+            set
+            {
+                App.Settings.Prop.OverlaySize = value;
+                OnPropertyChanged(nameof(OverlaySize));
+            }
+        }
+
+        public int OverlayOpacity
+        {
+            get => App.Settings.Prop.OverlayOpacity;
+            set
+            {
+                App.Settings.Prop.OverlayOpacity = value;
+                OnPropertyChanged(nameof(OverlayOpacity));
+            }
+        }
+
+        public bool OverlayShortcut
+        {
+            get => App.Settings.Prop.OverlayShortcut;
+            set => App.Settings.Prop.OverlayShortcut = value;
         }
 
         public bool OverlayFps
@@ -147,33 +221,74 @@ namespace XClient.UI.ViewModels.Settings
             set
             {
                 App.Settings.Prop.OverlayShowFps = value;
-                OnPropertyChanged(nameof(NeedsFpsAccess));
+                OnOverlayItemsChanged();
+            }
+        }
+
+        public bool OverlayLows
+        {
+            get => App.Settings.Prop.OverlayShowLows;
+            set
+            {
+                App.Settings.Prop.OverlayShowLows = value;
+                OnOverlayItemsChanged();
+            }
+        }
+
+        public bool OverlayFrameTime
+        {
+            get => App.Settings.Prop.OverlayShowFrameTime;
+            set
+            {
+                App.Settings.Prop.OverlayShowFrameTime = value;
+                OnOverlayItemsChanged();
             }
         }
 
         public bool OverlayCpu
         {
             get => App.Settings.Prop.OverlayShowCpu;
-            set => App.Settings.Prop.OverlayShowCpu = value;
+            set
+            {
+                App.Settings.Prop.OverlayShowCpu = value;
+                OnOverlayItemsChanged();
+            }
         }
 
         public bool OverlayGpu
         {
             get => App.Settings.Prop.OverlayShowGpu;
-            set => App.Settings.Prop.OverlayShowGpu = value;
+            set
+            {
+                App.Settings.Prop.OverlayShowGpu = value;
+                OnOverlayItemsChanged();
+            }
         }
 
         public bool OverlayCores
         {
             get => App.Settings.Prop.OverlayShowCores;
-            set => App.Settings.Prop.OverlayShowCores = value;
+            set
+            {
+                App.Settings.Prop.OverlayShowCores = value;
+                OnOverlayItemsChanged();
+            }
+        }
+
+        private void OnOverlayItemsChanged()
+        {
+            OnPropertyChanged(nameof(OverlayPreview));
+            OnPropertyChanged(nameof(OverlayNeedsFpsAccess));
+            OnPropertyChanged(nameof(HistoryNeedsFpsAccess));
         }
 
         private static readonly bool _hasFpsAccess = FrameCounter.HasAccess();
 
         private static bool _fpsAccessPending = false;
 
-        public bool NeedsFpsAccess => OverlayFps && !_hasFpsAccess;
+        public bool OverlayNeedsFpsAccess => !_hasFpsAccess && OverlayEnabled && OverlayContent.NeedsFrames(App.Settings.Prop);
+
+        public bool HistoryNeedsFpsAccess => !_hasFpsAccess && RecordPerformance && !OverlayNeedsFpsAccess;
 
         public bool CanRequestFpsAccess => !_fpsAccessPending;
 
@@ -196,6 +311,83 @@ namespace XClient.UI.ViewModels.Settings
         public string CpuTemperatureDescription => CpuTemperature.Read() is { } reading
             ? string.Format(Strings.Menu_Performance_CpuTemperature_Found, reading.Source, Math.Round(reading.Temperature))
             : Strings.Menu_Performance_CpuTemperature_Missing;
+
+        #endregion
+
+        #region History
+
+        private const int HistoryLength = 10;
+
+        private const int SmallestChange = 2;
+
+        public bool RecordPerformance
+        {
+            get => App.Settings.Prop.RecordPerformance;
+            set
+            {
+                App.Settings.Prop.RecordPerformance = value;
+
+                OnPropertyChanged(nameof(HistoryNeedsFpsAccess));
+                OnPropertyChanged(nameof(HistoryIsEmpty));
+            }
+        }
+
+        public IReadOnlyList<PerformanceHistoryItem> History { get; private set; } = BuildHistory(PerformanceRecorder.GetSessions());
+
+        public bool HasHistory => History.Count > 0;
+
+        public bool HistoryIsEmpty => RecordPerformance && !HasHistory;
+
+        public ICommand ClearHistoryCommand => new RelayCommand(ClearHistory);
+
+        public static IReadOnlyList<PerformanceHistoryItem> BuildHistory(IReadOnlyList<PerformanceSession> sessions)
+        {
+            var items = new List<PerformanceHistoryItem>();
+
+            for (int i = 0; i < sessions.Count && i < HistoryLength; i++)
+            {
+                var session = sessions[i];
+                var before = sessions.Skip(i + 1).FirstOrDefault(x => x.UniverseId == session.UniverseId && x.AverageFps > 0);
+
+                int? change = before is null ? null : (int)Math.Round((session.AverageFps / before.AverageFps - 1) * 100);
+
+                if (change is > -SmallestChange and < SmallestChange)
+                    change = 0;
+
+                string details = $"{session.Date:g} • {PlaytimeTracker.Format(TimeSpan.FromSeconds(Math.Max(60, session.Seconds)))} • {session.Width} × {session.Height}";
+
+                if (GraphicsPreset.GetName(session.Preset) is { } preset)
+                    details += $" • {preset}";
+
+                items.Add(new(
+                    session.Name.Length > 0 ? session.Name : Strings.Menu_Performance_History_UnknownGame,
+                    details,
+                    string.Format(Strings.Menu_Performance_History_Fps, $"{session.AverageFps:0}"),
+                    string.Format(Strings.Menu_Performance_History_OnePercentLow, $"{session.OnePercentLow:0}"),
+                    string.Format(Strings.Menu_Performance_History_PointOnePercentLow, $"{session.PointOnePercentLow:0}"),
+                    change));
+            }
+
+            return items;
+        }
+
+        private void LoadHistory()
+        {
+            History = BuildHistory(PerformanceRecorder.GetSessions());
+
+            OnPropertyChanged(nameof(History));
+            OnPropertyChanged(nameof(HasHistory));
+            OnPropertyChanged(nameof(HistoryIsEmpty));
+        }
+
+        private void ClearHistory()
+        {
+            if (Frontend.ShowMessageBox(Strings.Menu_Performance_History_ClearConfirm, MessageBoxImage.Warning, MessageBoxButton.YesNo) != MessageBoxResult.Yes)
+                return;
+
+            PerformanceRecorder.Clear();
+            LoadHistory();
+        }
 
         #endregion
 
@@ -273,6 +465,7 @@ namespace XClient.UI.ViewModels.Settings
         public void OnNavigatedTo()
         {
             OnPropertyChanged(nameof(CpuTemperatureDescription));
+            LoadHistory();
         }
 
         public void OnNavigatedFrom() { }

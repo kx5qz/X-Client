@@ -3,11 +3,14 @@
 // Copyright (C) Leszek Pomianowski and WPF UI Contributors.
 // All Rights Reserved.
 
+using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 using Wpf.Ui.Common;
 
 namespace Wpf.Ui.Controls;
@@ -32,6 +35,18 @@ public class DynamicScrollViewer : System.Windows.Controls.ScrollViewer
     private int _timeout = 1200;
 
     private double _minimalChange = 40d;
+
+    private const double WheelLineHeight = 100d / 3d;
+
+    private const double WheelSmoothness = 50d;
+
+    private bool _scrollingByWheel = false;
+
+    private double _wheelPosition;
+
+    private double _wheelTarget;
+
+    private TimeSpan _lastWheelFrame;
 
     /// <summary>
     /// Property for <see cref="IsScrollingVertically"/>.
@@ -97,10 +112,70 @@ public class DynamicScrollViewer : System.Windows.Controls.ScrollViewer
         set => SetValue(TimeoutProperty, value);
     }
 
-    //protected override void OnPreviewMouseWheel(MouseWheelEventArgs e)
-    //{
-    //    base.OnPreviewMouseWheel(e);
-    //}
+    /// <inheritdoc />
+    protected override void OnMouseWheel(MouseWheelEventArgs e)
+    {
+        if (e.Handled || CanContentScroll || ScrollableHeight <= 0)
+        {
+            base.OnMouseWheel(e);
+            return;
+        }
+
+        e.Handled = true;
+
+        var lines = SystemParameters.WheelScrollLines;
+        var step = lines < 0 ? ViewportHeight : Math.Min(lines * WheelLineHeight, ViewportHeight);
+        var change = -e.Delta / (double)Mouse.MouseWheelDeltaForOneLine * step;
+
+        if (!_scrollingByWheel)
+            _wheelPosition = _wheelTarget = VerticalOffset;
+        else if (change * (_wheelTarget - _wheelPosition) < 0)
+            _wheelTarget = _wheelPosition;
+
+        _wheelTarget = Math.Max(0, Math.Min(_wheelTarget + change, ScrollableHeight));
+
+        UpdateVerticalScrollingState();
+
+        if (!SystemParameters.ClientAreaAnimation || RenderCapability.Tier >> 16 == 0)
+        {
+            ScrollToVerticalOffset(_wheelTarget);
+            return;
+        }
+
+        if (_scrollingByWheel)
+            return;
+
+        _scrollingByWheel = true;
+        _lastWheelFrame = TimeSpan.Zero;
+        CompositionTarget.Rendering += OnWheelFrame;
+    }
+
+    private void OnWheelFrame(object sender, EventArgs e)
+    {
+        var now = ((RenderingEventArgs)e).RenderingTime;
+
+        if (now == _lastWheelFrame)
+            return;
+
+        var elapsed = _lastWheelFrame == TimeSpan.Zero ? 1000d / 60d : (now - _lastWheelFrame).TotalMilliseconds;
+        _lastWheelFrame = now;
+
+        _wheelTarget = Math.Min(_wheelTarget, ScrollableHeight);
+
+        var left = (_wheelTarget - _wheelPosition) * Math.Exp(-elapsed / WheelSmoothness);
+
+        if (Math.Abs(left) < 0.5 || !IsVisible)
+            StopWheelScrolling();
+
+        _wheelPosition = _scrollingByWheel ? _wheelTarget - left : _wheelTarget;
+        ScrollToVerticalOffset(_wheelPosition);
+    }
+
+    private void StopWheelScrolling()
+    {
+        _scrollingByWheel = false;
+        CompositionTarget.Rendering -= OnWheelFrame;
+    }
 
     //protected override void OnKeyDown(KeyEventArgs e)
     //{
@@ -123,6 +198,9 @@ public class DynamicScrollViewer : System.Windows.Controls.ScrollViewer
         //            System.Diagnostics.Debug.WriteLine($"DEBUG | {typeof(DynamicScrollBar)}.{nameof(e.VerticalChange)} - {e.VerticalChange}", "WPFUI");
         //            System.Diagnostics.Debug.WriteLine($"DEBUG | {typeof(DynamicScrollBar)}.{nameof(e.HorizontalChange)} - {e.HorizontalChange}", "WPFUI");
         //#endif
+
+        if (_scrollingByWheel && e.VerticalChange != 0 && Math.Abs(VerticalOffset - _wheelPosition) > 1)
+            StopWheelScrolling();
 
         if (e.HorizontalChange > _minimalChange || e.HorizontalChange < -_minimalChange)
             UpdateHorizontalScrollingState();

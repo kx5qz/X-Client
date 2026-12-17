@@ -299,6 +299,9 @@ Uptime: {1}</value>
   <data name="Common.Custom" xml:space="preserve">
     <value>Custom</value>
   </data>
+  <data name="Common.ClipboardBusy" xml:space="preserve">
+    <value>Couldn't copy that, because another program is using the clipboard. Try again.</value>
+  </data>
   <data name="Enums.BootstrapperIcon.IconEarly2015" xml:space="preserve">
     <value />
   </data>
@@ -1214,7 +1217,7 @@ Close anything that might be using them, then launch again.</value>
     <value>Downloading</value>
   </data>
   <data name="Bootstrapper.Status.DownloadingPackages" xml:space="preserve">
-    <value>Downloading: {0} out of {1}</value>
+    <value>Downloading: {0} of {1}</value>
   </data>
   <data name="Menu.Appearance.BootstrapperDownloading.Title" xml:space="preserve">
     <value>Bootstrapper downloading status</value>
@@ -2174,6 +2177,15 @@ Press Cancel to go back.</value>
   <data name="Overlay.Cores" xml:space="preserve">
     <value>Cores</value>
   </data>
+  <data name="Overlay.OnePercentLow" xml:space="preserve">
+    <value>1% low</value>
+  </data>
+  <data name="Overlay.FrameTime" xml:space="preserve">
+    <value>Frame time</value>
+  </data>
+  <data name="Overlay.SlowestFrame" xml:space="preserve">
+    <value>max {0} ms</value>
+  </data>
   <data name="Menu.Performance.Overlay.Header" xml:space="preserve">
     <value>Overlay</value>
   </data>
@@ -2185,6 +2197,21 @@ Press Cancel to go back.</value>
   </data>
   <data name="Menu.Performance.OverlayPosition.Title" xml:space="preserve">
     <value>Where to show it</value>
+  </data>
+  <data name="Menu.Performance.OverlaySize.Title" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Menu.Performance.OverlayOpacity.Title" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="Menu.Performance.OverlayOpacity.Description" xml:space="preserve">
+    <value>Further left lets more of the game show through.</value>
+  </data>
+  <data name="Menu.Performance.OverlayShortcut.Title" xml:space="preserve">
+    <value>Keyboard shortcut</value>
+  </data>
+  <data name="Menu.Performance.OverlayShortcut.Description" xml:space="preserve">
+    <value>Press Ctrl + Shift + H while playing to hide the overlay, and again to bring it back.</value>
   </data>
   <data name="Menu.Performance.OverlayItems.Title" xml:space="preserve">
     <value>What to show</value>
@@ -2213,6 +2240,39 @@ Press Cancel to go back.</value>
   <data name="Menu.Performance.CpuTemperature.Missing" xml:space="preserve">
     <value>Windows doesn't share this one. Keep [Core Temp](https://www.alcpu.com/CoreTemp/) or [HWiNFO](https://www.hwinfo.com/) open (with Shared Memory Support turned on) and X-Client reads it from there.</value>
   </data>
+  <data name="Menu.Performance.History.Header" xml:space="preserve">
+    <value>How your games ran</value>
+  </data>
+  <data name="Menu.Performance.History.Title" xml:space="preserve">
+    <value>Keep a history</value>
+  </data>
+  <data name="Menu.Performance.History.Description" xml:space="preserve">
+    <value>Writes down the FPS of every game you play for a minute or more, so you can tell if a change helped. It never leaves your PC.</value>
+  </data>
+  <data name="Menu.Performance.History.Empty" xml:space="preserve">
+    <value>Nothing here yet. It fills up as you play.</value>
+  </data>
+  <data name="Menu.Performance.History.Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Menu.Performance.History.ClearConfirm" xml:space="preserve">
+    <value>Forget how all of your games ran?</value>
+  </data>
+  <data name="Menu.Performance.History.UnknownGame" xml:space="preserve">
+    <value>Unknown game</value>
+  </data>
+  <data name="Menu.Performance.History.Fps" xml:space="preserve">
+    <value>{0} FPS</value>
+  </data>
+  <data name="Menu.Performance.History.OnePercentLow" xml:space="preserve">
+    <value>1% low: {0}</value>
+  </data>
+  <data name="Menu.Performance.History.PointOnePercentLow" xml:space="preserve">
+    <value>0.1% low: {0}</value>
+  </data>
+  <data name="Menu.Performance.History.Change" xml:space="preserve">
+    <value>Average FPS compared to the time before</value>
+  </data>
   <data name="Enums.OverlayPosition.TopLeft" xml:space="preserve">
     <value>Top left</value>
   </data>
@@ -2224,6 +2284,18 @@ Press Cancel to go back.</value>
   </data>
   <data name="Enums.OverlayPosition.BottomRight" xml:space="preserve">
     <value>Bottom right</value>
+  </data>
+  <data name="Enums.OverlaySize.Small" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Enums.OverlaySize.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Enums.OverlaySize.Large" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Enums.OverlaySize.ExtraLarge" xml:space="preserve">
+    <value>Extra large</value>
   </data>
   <data name="Menu.Performance.Hardware.Header" xml:space="preserve">
     <value>CPU and graphics card</value>
@@ -2278,6 +2350,9 @@ Press Cancel to go back.</value>
   </data>
   <data name="ContextMenu.Playtime" xml:space="preserve">
     <value>Playing for {0} ({1} in total)</value>
+  </data>
+  <data name="ContextMenu.ShowOverlay" xml:space="preserve">
+    <value>Show stats over Roblox</value>
   </data>
   <data name="Menu.PictureFiles" xml:space="preserve">
     <value>Pictures</value>
@@ -2620,6 +2695,45 @@ Press Cancel to go back.</value>
   </data>
   <data name="Menu.Graphics.FlagsOff" xml:space="preserve">
     <value>Most of these need FastFlags, which are turned off. Turn them on under FastFlags, on the Options tab.</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Header" xml:space="preserve">
+    <value>Presets</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Default.Title" xml:space="preserve">
+    <value>Roblox default</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Default.Description" xml:space="preserve">
+    <value>Roblox decides everything.</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Fast.Title" xml:space="preserve">
+    <value>Max FPS</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Fast.Description" xml:space="preserve">
+    <value>Everything turned down. Games look rough.</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Balanced.Title" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Balanced.Description" xml:space="preserve">
+    <value>Runs well and still looks good.</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Best.Title" xml:space="preserve">
+    <value>Best looks</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Best.Description" xml:space="preserve">
+    <value>Everything turned up. Needs a fast graphics card.</value>
+  </data>
+  <data name="Menu.Graphics.Presets.Custom.Description" xml:space="preserve">
+    <value>Your own settings.</value>
+  </data>
+  <data name="Menu.Graphics.FpsLimit.Title" xml:space="preserve">
+    <value>Roblox stops at {0} FPS</value>
+  </data>
+  <data name="Menu.Graphics.FpsLimit.Description" xml:space="preserve">
+    <value>Your screen can show up to {0}.</value>
+  </data>
+  <data name="Menu.Graphics.FpsLimit.Raise" xml:space="preserve">
+    <value>Raise to {0}</value>
   </data>
   <data name="Menu.Graphics.Quality" xml:space="preserve">
     <value>Quality</value>

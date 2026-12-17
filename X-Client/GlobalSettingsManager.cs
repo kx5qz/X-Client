@@ -134,6 +134,8 @@ namespace XClient
                 var uri = new Uri("pack://application:,,,/Resources/GlobalBasicSettings_Template.xml");
                 var resourceInfo = Application.GetResourceStream(uri);
 
+                Directory.CreateDirectory(Paths.Roblox);
+
                 using (Stream resourceStream = resourceInfo.Stream)
                 using (FileStream fileStream = File.Create(FileLocation))
                 {

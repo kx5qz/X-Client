@@ -39,6 +39,9 @@ namespace XClient.UI.Elements.ContextMenu
             if (_watcher.RichPresence is not null)
                 RichPresenceMenuItem.Visibility = Visibility.Visible;
 
+            if (_watcher.StatsOverlay is not null)
+                OverlayMenuItem.Visibility = Visibility.Visible;
+
             if (!string.IsNullOrWhiteSpace(App.Settings.Prop.MatchaLocation))
                 MatchaMenuItem.Visibility = Visibility.Visible;
 
@@ -98,6 +101,8 @@ namespace XClient.UI.Elements.ContextMenu
 
         private void ContextMenu_Opened(object sender, RoutedEventArgs e)
         {
+            OverlayMenuItem.IsChecked = _watcher.StatsOverlay?.Shown == true;
+
             var playtime = _watcher.PlaytimeTracker?.GetCurrent();
 
             PlaytimeMenuItem.Visibility = playtime is null ? Visibility.Collapsed : Visibility.Visible;
@@ -108,7 +113,13 @@ namespace XClient.UI.Elements.ContextMenu
 
         private void RichPresenceMenuItem_Click(object sender, RoutedEventArgs e) => _watcher.RichPresence?.SetVisibility(((MenuItem)sender).IsChecked);
 
-        private void InviteDeeplinkMenuItem_Click(object sender, RoutedEventArgs e) => Clipboard.SetDataObject(_activityWatcher?.Data.GetInviteDeeplink());
+        private void OverlayMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (_watcher.StatsOverlay is not null)
+                _watcher.StatsOverlay.Shown = OverlayMenuItem.IsChecked;
+        }
+
+        private void InviteDeeplinkMenuItem_Click(object sender, RoutedEventArgs e) => Utilities.CopyToClipboard(_activityWatcher?.Data.GetInviteDeeplink());
 
         private void ServerDetailsMenuItem_Click(object sender, RoutedEventArgs e) => ShowServerInformationWindow();
 

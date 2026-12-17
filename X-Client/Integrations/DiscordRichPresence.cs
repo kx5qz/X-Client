@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Windows;
 using XClient.Models.RobloxApi;
 using DiscordRPC;
@@ -10,13 +11,17 @@ namespace XClient.Integrations
 
         public const string DefaultActivityName = "Roblox";
 
+        private const int MaxTextLength = 128;
+
+        private static readonly ulong MaxTimestamp = (ulong)DateTimeOffset.MaxValue.ToUnixTimeSeconds();
+
         private static CustomPresenceSettings CustomSettings => App.Settings.Prop.CustomPresence;
 
         public static string? ActivityName => CustomPresence.GetActivityName(CustomSettings);
 
         private readonly DiscordRpcClient _rpcClient = new(CustomPresence.GetApplicationId(CustomSettings));
         private readonly ActivityWatcher _activityWatcher;
-        private readonly Queue<Message> _messageQueue = new();
+        private readonly ConcurrentQueue<Message> _messageQueue = new();
 
         private DiscordRPC.RichPresence? _currentPresence;
         private DiscordRPC.RichPresence? _originalPresence;
@@ -109,7 +114,7 @@ namespace XClient.Integrations
             }
             else if (message.Command == "SetRichPresence")
             {
-                ProcessSetRichPresence(message, implicitUpdate);
+                ProcessSetRichPresence(message);
             }
 
             if (implicitUpdate)
@@ -122,7 +127,7 @@ namespace XClient.Integrations
                 _thumbnailCache.Add(new ThumbnailCacheEntry { Id = id, Url = url });
         }
 
-        private async Task UpdatePresenceIconsAsync(ulong? smallImg, ulong? largeImg, bool implicitUpdate, CancellationToken token)
+        private async Task UpdatePresenceIconsAsync(ulong? smallImg, ulong? largeImg, CancellationToken token)
         {
             Debug.Assert(smallImg != null || largeImg != null);
 
@@ -192,11 +197,36 @@ namespace XClient.Integrations
             _smallImgBeingFetched = null;
             _largeImgBeingFetched = null;
 
-            if (implicitUpdate)
-                UpdatePresence();
+            UpdatePresence();
         }
 
-        private void ProcessSetRichPresence(Message message, bool implicitUpdate)
+        private static bool FitsPresence(string text, string name)
+        {
+            if (text.Length <= MaxTextLength)
+                return true;
+
+            App.Logger.WriteLine("DiscordRichPresence::FitsPresence", $"{name} cannot be longer than {MaxTextLength} characters");
+            return false;
+        }
+
+        private static bool TryReadTimestamp(ulong seconds, out DateTime? time)
+        {
+            time = null;
+
+            if (seconds == 0)
+                return true;
+
+            if (seconds > MaxTimestamp)
+            {
+                App.Logger.WriteLine("DiscordRichPresence::TryReadTimestamp", $"{seconds} is not a valid time");
+                return false;
+            }
+
+            time = DateTime.UnixEpoch.AddSeconds(seconds);
+            return true;
+        }
+
+        private void ProcessSetRichPresence(Message message)
         {
             const string LOG_IDENT = "DiscordRichPresence::ProcessSetRichPresence";
             Models.GameRPC.RichPresence? presenceData;
@@ -226,35 +256,17 @@ namespace XClient.Integrations
                 return;
             }
 
-            if (presenceData.Details is not null)
-            {
-                if (presenceData.Details.Length > 128)
-                    App.Logger.WriteLine(LOG_IDENT, $"Details cannot be longer than 128 characters");
-                else if (presenceData.Details == "<reset>")
-                    _currentPresence.Details = _originalPresence.Details;
-                else
-                    _currentPresence.Details = presenceData.Details;
-            }
+            if (presenceData.Details is not null && FitsPresence(presenceData.Details, "Details"))
+                _currentPresence.Details = presenceData.Details == "<reset>" ? _originalPresence.Details : presenceData.Details;
 
-            if (presenceData.State is not null)
-            {
-                if (presenceData.State.Length > 128)
-                    App.Logger.WriteLine(LOG_IDENT, $"State cannot be longer than 128 characters");
-                else if (presenceData.State == "<reset>")
-                    _currentPresence.State = _originalPresence.State;
-                else
-                    _currentPresence.State = presenceData.State;
-            }
+            if (presenceData.State is not null && FitsPresence(presenceData.State, "State"))
+                _currentPresence.State = presenceData.State == "<reset>" ? _originalPresence.State : presenceData.State;
 
-            if (presenceData.TimestampStart == 0)
-                _currentPresence.Timestamps.Start = null;
-            else if (presenceData.TimestampStart is not null)
-                _currentPresence.Timestamps.StartUnixMilliseconds = presenceData.TimestampStart * 1000;
+            if (presenceData.TimestampStart is not null && TryReadTimestamp(presenceData.TimestampStart.Value, out DateTime? start))
+                _currentPresence.Timestamps.Start = start;
 
-            if (presenceData.TimestampEnd == 0)
-                _currentPresence.Timestamps.End = null;
-            else if (presenceData.TimestampEnd is not null)
-                _currentPresence.Timestamps.EndUnixMilliseconds = presenceData.TimestampEnd * 1000;
+            if (presenceData.TimestampEnd is not null && TryReadTimestamp(presenceData.TimestampEnd.Value, out DateTime? end))
+                _currentPresence.Timestamps.End = end;
 
             ulong? smallImgFetch = null;
             ulong? largeImgFetch = null;
@@ -289,7 +301,7 @@ namespace XClient.Integrations
                         }
                     }
 
-                    if (presenceData.SmallImage.HoverText is not null)
+                    if (presenceData.SmallImage.HoverText is not null && FitsPresence(presenceData.SmallImage.HoverText, "HoverText"))
                         _currentPresence.Assets.SmallImageText = presenceData.SmallImage.HoverText;
                 }
             }
@@ -324,7 +336,7 @@ namespace XClient.Integrations
                         }
                     }
 
-                    if (presenceData.LargeImage.HoverText is not null)
+                    if (presenceData.LargeImage.HoverText is not null && FitsPresence(presenceData.LargeImage.HoverText, "HoverText"))
                         _currentPresence.Assets.LargeImageText = presenceData.LargeImage.HoverText;
                 }
             }
@@ -337,7 +349,9 @@ namespace XClient.Integrations
             if (_smallImgBeingFetched != null || _largeImgBeingFetched != null)
             {
                 _fetchThumbnailsToken = new CancellationTokenSource();
-                Task.Run(() => UpdatePresenceIconsAsync(_smallImgBeingFetched, _largeImgBeingFetched, implicitUpdate, _fetchThumbnailsToken.Token));
+
+                var (smallImg, largeImg, token) = (_smallImgBeingFetched, _largeImgBeingFetched, _fetchThumbnailsToken.Token);
+                Task.Run(() => UpdatePresenceIconsAsync(smallImg, largeImg, token));
             }
         }
 
@@ -387,7 +401,7 @@ namespace XClient.Integrations
             {
                 try
                 {
-                    await UniverseDetails.FetchSingle(activity.UniverseId);
+                    activity.UniverseDetails = await UniverseDetails.Get(activity.UniverseId);
                 }
                 catch (InvalidHTTPResponseException ex)
                 {
@@ -401,8 +415,6 @@ namespace XClient.Integrations
                     Frontend.ShowMessageBox($"{Strings.ActivityWatcher_RichPresenceLoadFailed}\n\n{ex.Message}", MessageBoxImage.Warning);
                     return false;
                 }
-
-                activity.UniverseDetails = UniverseDetails.LoadFromCache(activity.UniverseId);
             }
 
             var universeDetails = activity.UniverseDetails!;
@@ -471,12 +483,12 @@ namespace XClient.Integrations
 
             _originalPresence = _currentPresence.Clone();
 
-            if (_messageQueue.Any())
+            while (_messageQueue.TryDequeue(out var message))
             {
-                App.Logger.WriteLine(LOG_IDENT, "Processing queued messages");
-                ProcessRPCMessage(_messageQueue.Dequeue(), false);
+                App.Logger.WriteLine(LOG_IDENT, "Processing queued message");
+                ProcessRPCMessage(message, false);
             }
-            
+
             UpdatePresence();
 
             return true;

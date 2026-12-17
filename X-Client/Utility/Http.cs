@@ -2,6 +2,39 @@
 {
     internal static class Http
     {
+        private const int DownloadBufferSize = 128 * 1024;
+
+        private static readonly TimeSpan StallTimeout = TimeSpan.FromSeconds(30);
+
+        public static async Task DownloadAsync(string url, Stream destination, Action<int>? progress = null, CancellationToken token = default)
+        {
+            using var stall = CancellationTokenSource.CreateLinkedTokenSource(token);
+            stall.CancelAfter(StallTimeout);
+
+            try
+            {
+                using var response = await App.HttpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, stall.Token);
+                response.EnsureSuccessStatusCode();
+
+                await using var stream = await response.Content.ReadAsStreamAsync(stall.Token);
+
+                var buffer = new byte[DownloadBufferSize];
+                int bytesRead;
+
+                while ((bytesRead = await stream.ReadAsync(buffer, stall.Token)) > 0)
+                {
+                    await destination.WriteAsync(buffer.AsMemory(0, bytesRead), token);
+                    progress?.Invoke(bytesRead);
+
+                    stall.CancelAfter(StallTimeout);
+                }
+            }
+            catch (OperationCanceledException ex) when (!token.IsCancellationRequested)
+            {
+                throw new TimeoutException($"{url} stopped responding", ex);
+            }
+        }
+
         public static async Task<T> GetJson<T>(Uri url)
         {
             var request = await App.HttpClient.GetAsync(url);

@@ -66,20 +66,9 @@ namespace XClient.UI
             };
 
             string? serverLocation = await _activityWatcher.Data.QueryServerLocation();
-            string? serverUptime;
 
             DateTime? serverTime = _activityWatcher.Data.StartTime;
-            if (serverTime is not null)
-            {
-                TimeSpan _serverUptime = DateTime.UtcNow - serverTime.Value;
-
-                if (_serverUptime.TotalMinutes == 0)
-                    serverUptime = "0 minutes";
-                else
-                    serverUptime = Time.FormatTimeSpan(_serverUptime);
-            }
-            else
-                serverUptime = Strings.Common_Unknown;
+            string serverUptime = serverTime is null ? Strings.Common_Unknown : Time.FormatTimeSpan(DateTime.UtcNow - serverTime.Value);
 
             ShowAlert(
                 title,
